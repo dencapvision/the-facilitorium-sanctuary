@@ -164,6 +164,8 @@ export async function GET(req: NextRequest) {
       userEmail = rowByEmail.email
     } else {
       // 3. กรณีเป็นผู้ใช้ใหม่เอี่ยม: สร้างบัญชีตามเดิม
+      let createdUser = null
+
       const { data: created, error: createErr } =
         await supabaseAdmin.auth.admin.createUser({
           email,
@@ -176,17 +178,52 @@ export async function GET(req: NextRequest) {
           },
         })
 
-      if (createErr || !created.user) {
-        console.error('[LINE] createUser failed:', createErr)
-        const errMsg = createErr ? encodeURIComponent(createErr.message) : 'unknown_error'
-        return NextResponse.redirect(getFailUrl(`user_creation_failed_${errMsg}`))
+      if (createErr) {
+        // หากได้รับข้อผิดพลาดว่าผู้ใช้นี้สมัครอยู่แล้ว (Already registered) ให้ดึงข้อมูลมาแทน
+        if (createErr.message.includes('already been registered') || createErr.message.includes('already registered')) {
+          console.log(`[LINE] User ${email} already exists in auth.users, retrieving list...`)
+          const { data: listData, error: listErr } = await supabaseAdmin.auth.admin.listUsers({
+            perPage: 100
+          })
+          
+          const foundUser = listData?.users?.find(u => u.email?.toLowerCase() === email.toLowerCase())
+          if (foundUser) {
+            createdUser = foundUser
+          } else {
+            console.error('[LINE] Retrieving user failed after conflict:', listErr)
+            return NextResponse.redirect(getFailUrl('user_retrieval_failed'))
+          }
+        } else {
+          console.error('[LINE] createUser failed:', createErr)
+          const errMsg = encodeURIComponent(createErr.message)
+          return NextResponse.redirect(getFailUrl(`user_creation_failed_${errMsg}`))
+        }
+      } else if (created.user) {
+        createdUser = created.user
       }
 
-      // Sync line_user_id ไปที่ public.users
-      await supabaseAdmin
+      if (!createdUser) {
+        return NextResponse.redirect(getFailUrl('user_creation_failed_unknown'))
+      }
+
+      // Sync line_user_id ไปที่ public.users (ใช้ upsert แทน เพื่อเสถียรภาพ 100% เผื่อข้อมูลฝั่ง public.users ตกหล่น)
+      const { error: syncErr } = await supabaseAdmin
         .from('users')
-        .update({ line_user_id: profile.userId, name: profile.displayName })
-        .eq('id', created.user.id)
+        .upsert({
+          id: createdUser.id,
+          email: createdUser.email!,
+          line_user_id: profile.userId,
+          name: profile.displayName
+        }, {
+          onConflict: 'id'
+        })
+
+      if (syncErr) {
+        console.error('[LINE] Failed to sync to public.users:', syncErr)
+      }
+
+      existingRow = { id: createdUser.id, email: createdUser.email! }
+      userEmail = createdUser.email!
     }
   } else {
     userEmail = existingRow.email
