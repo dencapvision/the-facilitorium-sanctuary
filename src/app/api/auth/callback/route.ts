@@ -23,13 +23,13 @@ export async function GET(request: Request) {
     const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
     
     try {
-      const verifyRes = await fetch(`${supabaseUrl}/auth/v1/verify?type=${type}`, {
+      const verifyRes = await fetch(`${supabaseUrl}/auth/v1/verify`, {
         method: 'POST',
         headers: {
           'apikey': supabaseKey,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ token_hash }),
+        body: JSON.stringify({ token_hash, type }),
       });
 
       if (!verifyRes.ok) {
