@@ -26,6 +26,20 @@ export async function updateSession(request: NextRequest) {
     return response
   }
 
+  // --- Fast Path Optimization (CAP-Vision Style) ---
+  // Check if any Supabase auth token cookie exists.
+  // If not, redirect immediately without spinning up the client or fetching user to save precious CPU limit (Error 1102/503).
+  const hasSupabaseCookie = request.cookies.getAll().some(cookie => 
+    cookie.name.startsWith('sb-') && cookie.name.includes('-auth-token')
+  )
+
+  if (!hasSupabaseCookie && isProtectedRoute) {
+    const url = request.nextUrl.clone()
+    url.pathname = '/login'
+    return NextResponse.redirect(url)
+  }
+  // -------------------------------------------------
+
   const supabase = createServerClient(
     supabaseUrl,
     supabaseKey,
