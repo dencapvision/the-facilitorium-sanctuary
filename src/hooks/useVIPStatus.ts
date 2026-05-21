@@ -3,63 +3,117 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 
+// Shared state to deduplicate database queries and realtime subscriptions across multiple hook instances
+let globalIsVIP: boolean | null = null;
+let globalLoading = true;
+let isFetching = false;
+const listeners = new Set<(state: { isVIP: boolean | null; loading: boolean }) => void>();
+let subscriptionChannel: any = null;
+
 /**
- * Custom hook to check if the current authenticated user has an active VIP subscription.
- * Queries the 'subscriptions' table for an 'active' status and non-expired membership.
+ * Fetches the user's VIP status from the subscriptions table.
+ * Only allows one active network request at a time.
  */
-export function useVIPStatus() {
-  const [isVIP, setIsVIP] = useState<boolean | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function checkStatus() {
-      try {
-        const { data: { user } } = await supabase.auth.getUser();
-        
-        if (!user) {
-          setIsVIP(false);
-          setLoading(false);
-          return;
-        }
-
-        const { data, error } = await supabase
-          .from('subscriptions')
-          .select('status, expiry_date')
-          .eq('user_id', user.id)
-          .eq('status', 'active')
-          .gt('expiry_date', new Date().toISOString())
-          .maybeSingle();
-
-        if (error) {
-          console.error('Error fetching subscription status:', error);
-          setIsVIP(false);
-        } else {
-          setIsVIP(!!data);
-        }
-      } catch (err) {
-        console.error('Unexpected error in useVIPStatus:', err);
-        setIsVIP(false);
-      } finally {
-        setLoading(false);
-      }
+async function checkStatus() {
+  if (isFetching) return;
+  isFetching = true;
+  
+  try {
+    const { data: { user } } = await supabase.auth.getUser();
+    
+    if (!user) {
+      updateState(false, false);
+      return;
     }
 
-    checkStatus();
+    const { data, error } = await supabase
+      .from('subscriptions')
+      .select('status, expiry_date')
+      .eq('user_id', user.id)
+      .eq('status', 'active')
+      .gt('expiry_date', new Date().toISOString())
+      .maybeSingle();
+
+    if (error) {
+      console.error('Error fetching subscription status:', error);
+      updateState(false, false);
+    } else {
+      updateState(!!data, false);
+    }
+  } catch (err) {
+    console.error('Unexpected error in checkStatus:', err);
+    updateState(false, false);
+  } finally {
+    isFetching = false;
+  }
+}
+
+/**
+ * Updates the global state and notifies all active listeners (hook instances).
+ */
+function updateState(isVIP: boolean | null, loading: boolean) {
+  globalIsVIP = isVIP;
+  globalLoading = loading;
+  listeners.forEach((listener) => listener({ isVIP, loading }));
+}
+
+/**
+ * Sets up a single, shared realtime subscription for all instances.
+ */
+function setupRealtime() {
+  if (subscriptionChannel) return;
+
+  subscriptionChannel = supabase
+    .channel('subscription_updates_shared')
+    .on(
+      'postgres_changes',
+      { event: '*', schema: 'public', table: 'subscriptions' },
+      () => {
+        // Clear status and refetch when a change is detected in subscriptions
+        checkStatus();
+      }
+    )
+    .subscribe();
+}
+
+/**
+ * Custom hook to check if the current authenticated user has an active VIP subscription.
+ * Shares the fetching logic and real-time subscription among all consumers (e.g. CourseCards).
+ */
+export function useVIPStatus() {
+  const [state, setState] = useState({
+    isVIP: globalIsVIP,
+    loading: globalLoading,
+  });
+
+  useEffect(() => {
+    const handleStateChange = (newState: { isVIP: boolean | null; loading: boolean }) => {
+      setState(newState);
+    };
+
+    listeners.add(handleStateChange);
+
+    // If it's the first listener or we haven't fetched yet, trigger fetch and setup realtime
+    if (globalLoading && !isFetching) {
+      checkStatus();
+    }
     
-    // Optional: Real-time listener for subscription updates
-    const subscriptionChannel = supabase
-      .channel('subscription_updates')
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'subscriptions' },
-        () => checkStatus()
-      )
-      .subscribe();
+    setupRealtime();
 
     return () => {
-      supabase.removeChannel(subscriptionChannel);
+      listeners.delete(handleStateChange);
+      
+      // Clean up realtime subscription only if there are no active consumers left
+      if (listeners.size === 0 && subscriptionChannel) {
+        supabase.removeChannel(subscriptionChannel);
+        subscriptionChannel = null;
+        // Reset states so it refetches next time it mounts
+        globalIsVIP = null;
+        globalLoading = true;
+      }
     };
   }, []);
 
-  return { isVIP, loading };
+  return { isVIP: state.isVIP, loading: state.loading };
 }
+
