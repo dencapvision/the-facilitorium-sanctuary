@@ -18,7 +18,7 @@ export async function GET(req: NextRequest) {
 
   cookieStore.set('line_oauth_state', state, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: true, // Force secure since production uses HTTPS
     sameSite: 'lax',
     maxAge: 300, // 5 minutes
     path: '/',
