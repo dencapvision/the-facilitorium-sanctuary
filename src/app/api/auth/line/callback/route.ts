@@ -52,8 +52,16 @@ export async function GET(req: NextRequest) {
   })
 
   if (!tokenRes.ok) {
-    console.error('[LINE] Token exchange failed:', await tokenRes.text())
-    return NextResponse.redirect(getFailUrl('token_exchange_failed'))
+    const errorText = await tokenRes.text()
+    console.error('[LINE] Token exchange failed:', errorText)
+    let errorDetail = 'token_exchange_failed'
+    try {
+      const errJson = JSON.parse(errorText)
+      if (errJson.error) {
+        errorDetail = `token_exchange_${errJson.error}`
+      }
+    } catch (_) {}
+    return NextResponse.redirect(getFailUrl(errorDetail))
   }
 
   const tokens: { access_token: string; id_token?: string } = await tokenRes.json()
@@ -64,8 +72,16 @@ export async function GET(req: NextRequest) {
   })
 
   if (!profileRes.ok) {
-    console.error('[LINE] Profile fetch failed:', await profileRes.text())
-    return NextResponse.redirect(getFailUrl('profile_fetch_failed'))
+    const errorText = await profileRes.text()
+    console.error('[LINE] Profile fetch failed:', errorText)
+    let errorDetail = 'profile_fetch_failed'
+    try {
+      const errJson = JSON.parse(errorText)
+      if (errJson.error) {
+        errorDetail = `profile_${errJson.error}`
+      }
+    } catch (_) {}
+    return NextResponse.redirect(getFailUrl(errorDetail))
   }
 
   const profile: { userId: string; displayName: string; pictureUrl?: string } =
