@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
-// The client-side supabase import might not work here as we need the server-side client to exchange the code
-import { createClient } from '@/utils/supabase/server'
+import { cookies } from 'next/headers'
+import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { type EmailOtpType } from '@supabase/supabase-js'
 
 export async function GET(request: Request) {
@@ -12,21 +12,51 @@ export async function GET(request: Request) {
   // default redirection should go to /lms/dashboard for this application
   const next = searchParams.get('next') ?? '/lms/dashboard'
 
-  if (token_hash) {
-    const supabase = await createClient()
-    const { error } = await supabase.auth.verifyOtp({ token_hash, type })
-    if (!error) {
-      return NextResponse.redirect(`${appUrl}${next}`)
-    } else {
-      console.error('[Auth Callback] verifyOtp failed:', error)
-    }
-  } else if (code) {
-    const supabase = await createClient()
-    const { error } = await supabase.auth.exchangeCodeForSession(code)
-    if (!error) {
-      return NextResponse.redirect(`${appUrl}${next}`)
-    } else {
-      console.error('[Auth Callback] exchangeCodeForSession failed:', error)
+  // Create the redirect response beforehand so we can attach Set-Cookie headers to it
+  const response = NextResponse.redirect(`${appUrl}${next}`)
+
+  if (token_hash || code) {
+    const cookieStore = await cookies()
+
+    // Create a Supabase server client that syncs cookie updates directly to our redirect response
+    const supabase = createServerClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      {
+        cookies: {
+          get(name: string) {
+            return cookieStore.get(name)?.value
+          },
+          set(name: string, value: string, options: CookieOptions) {
+            try {
+              cookieStore.set({ name, value, ...options })
+            } catch (_) {}
+            response.cookies.set({ name, value, ...options })
+          },
+          remove(name: string, options: CookieOptions) {
+            try {
+              cookieStore.set({ name, value: '', ...options })
+            } catch (_) {}
+            response.cookies.set({ name, value: '', ...options })
+          },
+        },
+      }
+    )
+
+    if (token_hash) {
+      const { error } = await supabase.auth.verifyOtp({ token_hash, type })
+      if (!error) {
+        return response
+      } else {
+        console.error('[Auth Callback] verifyOtp failed:', error)
+      }
+    } else if (code) {
+      const { error } = await supabase.auth.exchangeCodeForSession(code)
+      if (!error) {
+        return response
+      } else {
+        console.error('[Auth Callback] exchangeCodeForSession failed:', error)
+      }
     }
   }
 
