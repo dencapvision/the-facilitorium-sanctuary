@@ -2,28 +2,22 @@ import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
 export async function updateSession(request: NextRequest) {
-  let response = NextResponse.next({
-    request: {
-      headers: request.headers,
-    },
-  })
-
   // Protected routes logic - check this first to avoid calling Supabase on public pages
   const isProtectedRoute = 
     request.nextUrl.pathname.startsWith('/dashboard') || 
     request.nextUrl.pathname.startsWith('/admin') || 
     request.nextUrl.pathname.startsWith('/lms');
 
-  // If it's not a protected route, we skip Supabase client creation and session check
-  // to save precious CPU execution limits on Cloudflare Edge (fixing Error 1102)!
+  // If it's not a protected route, return NextResponse.next() immediately and cleanly!
+  // This drastically saves precious CPU execution limits on Cloudflare Edge (fixing Error 1102/503).
   if (!isProtectedRoute) {
-    return response
+    return NextResponse.next()
   }
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   if (!supabaseUrl || !supabaseKey) {
-    return response
+    return NextResponse.next()
   }
 
   // --- Fast Path Optimization (CAP-Vision Style) ---
@@ -39,6 +33,13 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url)
   }
   // -------------------------------------------------
+
+  // Only clone request headers when we are actually dealing with a protected route and have a valid cookie!
+  let response = NextResponse.next({
+    request: {
+      headers: request.headers,
+    },
+  })
 
   const supabase = createServerClient(
     supabaseUrl,
