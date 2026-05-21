@@ -8,6 +8,18 @@ export async function updateSession(request: NextRequest) {
     },
   })
 
+  // Protected routes logic - check this first to avoid calling Supabase on public pages
+  const isProtectedRoute = 
+    request.nextUrl.pathname.startsWith('/dashboard') || 
+    request.nextUrl.pathname.startsWith('/admin') || 
+    request.nextUrl.pathname.startsWith('/lms');
+
+  // If it's not a protected route, we skip Supabase client creation and session check
+  // to save precious CPU execution limits on Cloudflare Edge (fixing Error 1102)!
+  if (!isProtectedRoute) {
+    return response
+  }
+
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   if (!supabaseUrl || !supabaseKey) {
@@ -63,12 +75,6 @@ export async function updateSession(request: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser()
-
-  // Protected routes logic
-  const isProtectedRoute = 
-    request.nextUrl.pathname.startsWith('/dashboard') || 
-    request.nextUrl.pathname.startsWith('/admin') || 
-    request.nextUrl.pathname.startsWith('/lms');
 
   if (!user && isProtectedRoute) {
     // no user, potentially respond by redirecting the user to the login page
