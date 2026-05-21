@@ -7,12 +7,12 @@ export const dynamic = 'force-dynamic'
 export async function GET(req: NextRequest) {
   const { searchParams, origin } = new URL(req.url)
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || origin
-  const FAIL = `${appUrl}/login?error=auth_failed`
+  const getFailUrl = (reason: string) => `${appUrl}/login?error=auth_failed&reason=${reason}`
 
   // LINE error callback
   if (searchParams.get('error')) {
     console.error('[LINE] OAuth error:', searchParams.get('error_description'))
-    return NextResponse.redirect(FAIL)
+    return NextResponse.redirect(getFailUrl(`line_oauth_err_${searchParams.get('error')}`))
   }
 
   const code = searchParams.get('code')
@@ -25,8 +25,17 @@ export async function GET(req: NextRequest) {
   cookieStore.set('line_oauth_state', '', { maxAge: 0, path: '/' })
 
   if (!code || !state || state !== storedState) {
-    console.error('[LINE] State mismatch or missing code')
-    return NextResponse.redirect(FAIL)
+    console.error('[LINE] State mismatch or missing code', {
+      hasCode: !!code,
+      hasState: !!state,
+      hasStoredState: !!storedState,
+      stateMatch: state === storedState
+    })
+    return NextResponse.redirect(
+      getFailUrl(
+        !code ? 'missing_code' : !state ? 'missing_state' : !storedState ? 'missing_cookie_state' : 'state_mismatch'
+      )
+    )
   }
 
   // ── Step 1: Exchange authorization code for LINE tokens ──────────────────
@@ -44,7 +53,7 @@ export async function GET(req: NextRequest) {
 
   if (!tokenRes.ok) {
     console.error('[LINE] Token exchange failed:', await tokenRes.text())
-    return NextResponse.redirect(FAIL)
+    return NextResponse.redirect(getFailUrl('token_exchange_failed'))
   }
 
   const tokens: { access_token: string; id_token?: string } = await tokenRes.json()
@@ -56,7 +65,7 @@ export async function GET(req: NextRequest) {
 
   if (!profileRes.ok) {
     console.error('[LINE] Profile fetch failed:', await profileRes.text())
-    return NextResponse.redirect(FAIL)
+    return NextResponse.redirect(getFailUrl('profile_fetch_failed'))
   }
 
   const profile: { userId: string; displayName: string; pictureUrl?: string } =
@@ -153,7 +162,7 @@ export async function GET(req: NextRequest) {
 
       if (createErr || !created.user) {
         console.error('[LINE] createUser failed:', createErr)
-        return NextResponse.redirect(FAIL)
+        return NextResponse.redirect(getFailUrl('user_creation_failed'))
       }
 
       // Sync line_user_id ไปที่ public.users
@@ -179,7 +188,7 @@ export async function GET(req: NextRequest) {
 
   if (linkErr || !linkData?.properties?.hashed_token) {
     console.error('[LINE] generateLink failed or missing hashed_token:', linkErr)
-    return NextResponse.redirect(FAIL)
+    return NextResponse.redirect(getFailUrl('generate_link_failed'))
   }
 
   const tokenHash = linkData.properties.hashed_token

@@ -31,5 +31,5 @@ export async function GET(request: Request) {
   }
 
   // return the user to an error page with instructions
-  return NextResponse.redirect(`${appUrl}/login?error=auth_failed`)
+  return NextResponse.redirect(`${appUrl}/login?error=auth_failed&reason=verify_otp_or_code_exchange_failed`)
 }

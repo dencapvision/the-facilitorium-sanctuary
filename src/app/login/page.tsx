@@ -25,7 +25,12 @@ export default function LoginPage() {
     // Read ?error= from URL without useSearchParams (avoids Next.js Suspense requirement)
     const params = new URLSearchParams(window.location.search);
     if (params.get('error') === 'auth_failed') {
-      setError('การเข้าสู่ระบบผ่าน LINE ไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
+      const reason = params.get('reason');
+      let msg = 'การเข้าสู่ระบบผ่าน LINE ไม่สำเร็จ กรุณาลองใหม่อีกครั้ง';
+      if (reason) {
+        msg += ` [สาเหตุ: ${reason}]`;
+      }
+      setError(msg);
     }
   }, []);
 

@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
   const channelId = process.env.LINE_LOGIN_CHANNEL_ID
   if (!channelId) {
     console.error('[LINE] LINE_LOGIN_CHANNEL_ID is not set')
-    return NextResponse.redirect(`${appUrl}/login?error=auth_failed`)
+    return NextResponse.redirect(`${appUrl}/login?error=auth_failed&reason=missing_channel_id`)
   }
 
   const state = crypto.randomUUID()
