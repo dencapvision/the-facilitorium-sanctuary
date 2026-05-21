@@ -177,10 +177,15 @@ export async function GET(req: NextRequest) {
       },
     })
 
-  if (linkErr || !linkData?.properties?.action_link) {
-    console.error('[LINE] generateLink failed:', linkErr)
+  if (linkErr || !linkData?.properties?.hashed_token) {
+    console.error('[LINE] generateLink failed or missing hashed_token:', linkErr)
     return NextResponse.redirect(FAIL)
   }
 
-  return NextResponse.redirect(linkData.properties.action_link)
+  const tokenHash = linkData.properties.hashed_token
+  // Redirect to our server-side callback with token_hash and type=magiclink
+  const nextRoute = '/lms/dashboard'
+  const redirectUrl = `${appUrl}/api/auth/callback?token_hash=${tokenHash}&type=magiclink&next=${nextRoute}`
+  
+  return NextResponse.redirect(redirectUrl)
 }

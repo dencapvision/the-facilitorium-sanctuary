@@ -63,8 +63,9 @@ function updateState(isVIP: boolean | null, loading: boolean) {
 function setupRealtime() {
   if (subscriptionChannel) return;
 
+  const uniqueChannelName = `subscription_updates_shared_${Math.random().toString(36).substring(2, 15)}`;
   subscriptionChannel = supabase
-    .channel('subscription_updates_shared')
+    .channel(uniqueChannelName)
     .on(
       'postgres_changes',
       { event: '*', schema: 'public', table: 'subscriptions' },
