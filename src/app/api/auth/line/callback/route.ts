@@ -1,0 +1,186 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { cookies } from 'next/headers'
+import { createAdminClient } from '@/utils/supabase/admin'
+
+export const dynamic = 'force-dynamic'
+
+export async function GET(req: NextRequest) {
+  const { searchParams, origin } = new URL(req.url)
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || origin
+  const FAIL = `${appUrl}/login?error=auth_failed`
+
+  // LINE error callback
+  if (searchParams.get('error')) {
+    console.error('[LINE] OAuth error:', searchParams.get('error_description'))
+    return NextResponse.redirect(FAIL)
+  }
+
+  const code = searchParams.get('code')
+  const state = searchParams.get('state')
+
+  // Verify CSRF state
+  const cookieStore = await cookies()
+  const storedState = cookieStore.get('line_oauth_state')?.value
+  // Clear the state cookie
+  cookieStore.set('line_oauth_state', '', { maxAge: 0, path: '/' })
+
+  if (!code || !state || state !== storedState) {
+    console.error('[LINE] State mismatch or missing code')
+    return NextResponse.redirect(FAIL)
+  }
+
+  // ── Step 1: Exchange authorization code for LINE tokens ──────────────────
+  const tokenRes = await fetch('https://api.line.me/oauth2/v2.1/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'authorization_code',
+      code,
+      redirect_uri: `${appUrl}/api/auth/line/callback`,
+      client_id: process.env.LINE_LOGIN_CHANNEL_ID!,
+      client_secret: process.env.LINE_LOGIN_CHANNEL_SECRET!,
+    }),
+  })
+
+  if (!tokenRes.ok) {
+    console.error('[LINE] Token exchange failed:', await tokenRes.text())
+    return NextResponse.redirect(FAIL)
+  }
+
+  const tokens: { access_token: string; id_token?: string } = await tokenRes.json()
+
+  // ── Step 2: Get LINE user profile ────────────────────────────────────────
+  const profileRes = await fetch('https://api.line.me/v2/profile', {
+    headers: { Authorization: `Bearer ${tokens.access_token}` },
+  })
+
+  if (!profileRes.ok) {
+    console.error('[LINE] Profile fetch failed:', await profileRes.text())
+    return NextResponse.redirect(FAIL)
+  }
+
+  const profile: { userId: string; displayName: string; pictureUrl?: string } =
+    await profileRes.json()
+
+  // Extract email from OIDC id_token payload (only if LINE granted it)
+  let lineEmail: string | null = null
+  if (tokens.id_token) {
+    try {
+      const base64Url = tokens.id_token.split('.')[1]
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/')
+      const jsonPayload = decodeURIComponent(
+        atob(base64)
+          .split('')
+          .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+          .join('')
+      )
+      const payload = JSON.parse(jsonPayload)
+      lineEmail = payload.email ?? null
+    } catch (e) {
+      console.error('[LINE] id_token decode failed:', e)
+      // id_token decode failed — email stays null
+    }
+  }
+
+  // Use real email if available, otherwise use a stable synthetic one
+  const email = lineEmail ?? `${profile.userId}@line.facilitorium`
+
+  const supabaseAdmin = createAdminClient()
+
+  // ── Step 3: Find or create Supabase user ─────────────────────────────────
+  let userEmail = email
+
+  let { data: existingRow } = await supabaseAdmin
+    .from('users')
+    .select('id, email')
+    .eq('line_user_id', profile.userId)
+    .maybeSingle()
+
+  if (!existingRow) {
+    // 1. ถ้าไม่เจอจาก line_user_id แต่มี email จริงจาก LINE ลองเช็คว่าผู้ใช้เคยสมัครไว้แล้วหรือไม่
+    let rowByEmail = null
+    if (lineEmail) {
+      const { data: foundUser } = await supabaseAdmin
+        .from('users')
+        .select('id, email')
+        .eq('email', lineEmail)
+        .maybeSingle()
+      rowByEmail = foundUser
+    }
+
+    if (rowByEmail) {
+      // 2. กรณีพบผู้ใช้ที่มีอีเมลตรงกัน: ทำการผูกบัญชี (Link Account)
+      console.log(`[LINE] Auto-linking existing email ${lineEmail} to LINE ID ${profile.userId}`)
+      
+      // อัปเดตข้อมูล LINE ID ลงใน public.users
+      const { error: updateErr } = await supabaseAdmin
+        .from('users')
+        .update({ line_user_id: profile.userId, name: profile.displayName })
+        .eq('id', rowByEmail.id)
+        
+      if (updateErr) {
+        console.error('[LINE] Failed to update line_user_id for existing user:', updateErr)
+      }
+
+      // อัปเดต metadata บน auth.users ของ Supabase ให้สอดคล้องกัน
+      await supabaseAdmin.auth.admin.updateUserById(
+        rowByEmail.id,
+        {
+          user_metadata: {
+            sub: profile.userId,
+            full_name: profile.displayName,
+            avatar_url: profile.pictureUrl ?? null,
+            line_id: profile.userId,
+          }
+        }
+      )
+
+      existingRow = rowByEmail
+      userEmail = rowByEmail.email
+    } else {
+      // 3. กรณีเป็นผู้ใช้ใหม่เอี่ยม: สร้างบัญชีตามเดิม
+      const { data: created, error: createErr } =
+        await supabaseAdmin.auth.admin.createUser({
+          email,
+          email_confirm: true,
+          user_metadata: {
+            sub: profile.userId,          // trigger reads this → line_user_id
+            full_name: profile.displayName,
+            avatar_url: profile.pictureUrl ?? null,
+            line_id: profile.userId,
+          },
+        })
+
+      if (createErr || !created.user) {
+        console.error('[LINE] createUser failed:', createErr)
+        return NextResponse.redirect(FAIL)
+      }
+
+      // Sync line_user_id ไปที่ public.users
+      await supabaseAdmin
+        .from('users')
+        .update({ line_user_id: profile.userId, name: profile.displayName })
+        .eq('id', created.user.id)
+    }
+  } else {
+    userEmail = existingRow.email
+  }
+
+  // ── Step 4: Generate magic link → creates a Supabase session ─────────────
+  // redirectTo points at our PKCE callback so cookies are set server-side.
+  const { data: linkData, error: linkErr } =
+    await supabaseAdmin.auth.admin.generateLink({
+      type: 'magiclink',
+      email: userEmail,
+      options: {
+        redirectTo: `${appUrl}/api/auth/callback?next=/dashboard`,
+      },
+    })
+
+  if (linkErr || !linkData?.properties?.action_link) {
+    console.error('[LINE] generateLink failed:', linkErr)
+    return NextResponse.redirect(FAIL)
+  }
+
+  return NextResponse.redirect(linkData.properties.action_link)
+}

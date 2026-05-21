@@ -43,7 +43,26 @@
       "Bash(npm audit:*)",
       "Bash(npm list:*)",
       "mcp__claude_ai_Supabase__list_tables",
-      "mcp__claude_ai_Supabase__execute_sql"
+      "mcp__claude_ai_Supabase__execute_sql",
+      "Bash(vercel env:*)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3002/login)",
+      "Bash(curl:*)",
+      "Bash(robocopy \"E:\\\\00.1_ห้องพัฒนาเวบและแอพด้วย AI\\\\Anti_03.2\\) The Facilitorium\\\\node_modules\\\\@opennextjs\\\\cloudflare\\\\dist\\\\cli\\\\templates\" \"E:\\\\00.1_ห้องพัฒนาเวบและแอพด้วย AI\\\\Anti_03.2\\) The Facilitorium\\\\.open-next\\\\cloudflare-templates\" /E /NFL /NDL /NJH /NJS)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(cmd /c \"robocopy \\\\\"E:\\\\00.1_ห้องพัฒนาเวบและแอพด้วย AI\\\\Anti_03.2\\) The Facilitorium\\\\node_modules\\\\@opennextjs\\\\cloudflare\\\\dist\\\\cli\\\\templates\\\\\" \\\\\"E:\\\\00.1_ห้องพัฒนาเวบและแอพด้วย AI\\\\Anti_03.2\\) The Facilitorium\\\\.open-next\\\\cloudflare-templates\\\\\" /E /NFL /NDL /NJH /NJS /nc /ns /np\")",
+      "Bash(cmd /c \"if exist C:\\\\fac rmdir C:\\\\fac\")",
+      "Bash(cmd /c \"mklink /J C:\\\\fac \\\\\"E:\\\\00.1_ห้องพัฒนาเวบและแอพด้วย AI\\\\Anti_03.2\\) The Facilitorium\\\\\"\")",
+      "Bash(cmd /c \"dir C:\\\\fac\")",
+      "Bash(powershell:*)",
+      "Bash(printf \"y\\\\n\")",
+      "Bash(nslookup:*)",
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(SKIP_NEXT_APP_BUILD=true npx opennextjs-cloudflare build)",
+      "Bash(echo \"BUILD_EXIT:$?\")",
+      "Bash(ls:*)",
+      "Bash(cmd.exe /c \"rd /s /q .open-next 2>&1\")",
+      "Bash(taskkill /F /IM node.exe)",
+      "Bash(taskkill //F //IM node.exe)"
     ]
   }
 }

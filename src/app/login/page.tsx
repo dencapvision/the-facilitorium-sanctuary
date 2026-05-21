@@ -4,7 +4,6 @@ import React, { useState, useEffect } from 'react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { MessageCircle, ShieldCheck, Key, Loader2, AlertCircle } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
 
 const CLIENT_LOGOS = [
   { src: 'https://assets.capvisionpartner.com/media/clients%20logo/Thai_Red_Cross_Society_Logo_(2022).svg', alt: 'Thai Red Cross Society' },
@@ -30,21 +29,10 @@ export default function LoginPage() {
     }
   }, []);
 
-  const handleLineLogin = async () => {
+  const handleLineLogin = () => {
     setLoading(true);
     setError(null);
-
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'custom:line' as any,
-      options: {
-        redirectTo: `${window.location.origin}/api/auth/callback`,
-      },
-    });
-
-    if (error) {
-      setError('เกิดข้อผิดพลาดในการเข้าสู่ระบบ: ' + error.message);
-      setLoading(false);
-    }
+    window.location.href = '/api/auth/line';
   };
 
   return (
