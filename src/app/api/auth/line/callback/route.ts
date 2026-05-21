@@ -93,12 +93,7 @@ export async function GET(req: NextRequest) {
     try {
       const base64Url = tokens.id_token.split('.')[1]
       const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/')
-      const jsonPayload = decodeURIComponent(
-        atob(base64)
-          .split('')
-          .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-          .join('')
-      )
+      const jsonPayload = Buffer.from(base64, 'base64').toString('utf8')
       const payload = JSON.parse(jsonPayload)
       lineEmail = payload.email ?? null
     } catch (e) {
@@ -114,14 +109,18 @@ export async function GET(req: NextRequest) {
 
   // ── Step 3: Find or create Supabase user ─────────────────────────────────
   let userEmail = email
+  let existingRow = null
 
-  let { data: existingRow } = await supabaseAdmin
+  const { data: foundRow } = await supabaseAdmin
     .from('users')
     .select('id, email')
     .eq('line_user_id', profile.userId)
     .maybeSingle()
 
-  if (!existingRow) {
+  if (foundRow) {
+    existingRow = foundRow
+    userEmail = foundRow.email
+  } else {
     // 1. ถ้าไม่เจอจาก line_user_id แต่มี email จริงจาก LINE ลองเช็คว่าผู้ใช้เคยสมัครไว้แล้วหรือไม่
     let rowByEmail = null
     if (lineEmail) {
@@ -181,16 +180,18 @@ export async function GET(req: NextRequest) {
       if (createErr) {
         // หากได้รับข้อผิดพลาดว่าผู้ใช้นี้สมัครอยู่แล้ว (Already registered) ให้ดึงข้อมูลมาแทน
         if (createErr.message.includes('already been registered') || createErr.message.includes('already registered')) {
-          console.log(`[LINE] User ${email} already exists in auth.users, retrieving list...`)
-          const { data: listData, error: listErr } = await supabaseAdmin.auth.admin.listUsers({
-            perPage: 100
-          })
+          console.log(`[LINE] User ${email} already exists in auth.users, retrieving directly from auth schema...`)
+          const { data: authUser, error: authUserErr } = await (supabaseAdmin as any)
+            .schema('auth')
+            .from('users')
+            .select('id, email')
+            .eq('email', email)
+            .maybeSingle()
           
-          const foundUser = listData?.users?.find(u => u.email?.toLowerCase() === email.toLowerCase())
-          if (foundUser) {
-            createdUser = foundUser
+          if (!authUserErr && authUser) {
+            createdUser = { id: authUser.id, email: authUser.email } as any
           } else {
-            console.error('[LINE] Retrieving user failed after conflict:', listErr)
+            console.error('[LINE] Retrieving user from auth schema failed after conflict:', authUserErr)
             return NextResponse.redirect(getFailUrl('user_retrieval_failed'))
           }
         } else {
@@ -225,8 +226,6 @@ export async function GET(req: NextRequest) {
       existingRow = { id: createdUser.id, email: createdUser.email! }
       userEmail = createdUser.email!
     }
-  } else {
-    userEmail = existingRow.email
   }
 
   // ── Step 4: Generate magic link → creates a Supabase session ─────────────
