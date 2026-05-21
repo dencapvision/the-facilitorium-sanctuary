@@ -178,7 +178,8 @@ export async function GET(req: NextRequest) {
 
       if (createErr || !created.user) {
         console.error('[LINE] createUser failed:', createErr)
-        return NextResponse.redirect(getFailUrl('user_creation_failed'))
+        const errMsg = createErr ? encodeURIComponent(createErr.message) : 'unknown_error'
+        return NextResponse.redirect(getFailUrl(`user_creation_failed_${errMsg}`))
       }
 
       // Sync line_user_id ไปที่ public.users
