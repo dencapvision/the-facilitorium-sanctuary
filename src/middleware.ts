@@ -10,5 +10,7 @@ export const config = {
     '/dashboard/:path*',
     '/admin/:path*',
     '/lms/:path*',
+    '/profile',
+    '/profile/:path*',
   ],
 }

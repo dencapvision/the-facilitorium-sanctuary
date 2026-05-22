@@ -3,10 +3,11 @@ import { NextResponse, type NextRequest } from 'next/server'
 
 export async function updateSession(request: NextRequest) {
   // Protected routes logic - check this first to avoid calling Supabase on public pages
-  const isProtectedRoute = 
-    request.nextUrl.pathname.startsWith('/dashboard') || 
-    request.nextUrl.pathname.startsWith('/admin') || 
-    request.nextUrl.pathname.startsWith('/lms');
+  const isProtectedRoute =
+    request.nextUrl.pathname.startsWith('/dashboard') ||
+    request.nextUrl.pathname.startsWith('/admin') ||
+    request.nextUrl.pathname.startsWith('/lms') ||
+    request.nextUrl.pathname.startsWith('/profile');
 
   // If it's not a protected route, return NextResponse.next() immediately and cleanly!
   // This drastically saves precious CPU execution limits on Cloudflare Edge (fixing Error 1102/503).
