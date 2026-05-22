@@ -35,6 +35,11 @@ export default function LMSDashboardPage() {
   const [certificates, setCertificates] = useState<any[]>([]);
 
   useEffect(() => {
+    // Diagnostic logs for Cloudflare Pages build verification
+    console.log('[FA-OS Diagnostics] Dashboard - Client Supabase URL:', process.env.NEXT_PUBLIC_SUPABASE_URL);
+    console.log('[FA-OS Diagnostics] Dashboard - Client Supabase Key Length:', process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.length);
+    console.log('[FA-OS Diagnostics] Dashboard - Document Cookies:', typeof document !== 'undefined' ? document.cookie : 'N/A');
+
     async function fetchLMSData() {
       try {
         // Step 1: ดึงผู้ใช้ที่ล็อกอินจาก Supabase Auth

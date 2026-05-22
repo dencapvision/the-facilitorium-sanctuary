@@ -14,61 +14,13 @@ export async function GET(request: Request) {
   // default redirection should go to /lms/dashboard for this application
   const next = searchParams.get('next') ?? '/lms/dashboard'
 
-  // Create the redirect response beforehand so we can attach Set-Cookie headers to it
-  const response = NextResponse.redirect(`${appUrl}${next}`)
+  const cookieStore = await cookies()
 
   if (token_hash) {
-    console.log('[Auth Callback] Verifying token_hash via lightweight REST API...');
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-    const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-    
-    try {
-      const verifyRes = await fetch(`${supabaseUrl}/auth/v1/verify`, {
-        method: 'POST',
-        headers: {
-          'apikey': supabaseKey,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ token_hash, type }),
-      });
+    console.log('[Auth Callback] Verifying token_hash via standard SSR client...');
 
-      if (!verifyRes.ok) {
-        const errText = await verifyRes.text();
-        console.error('[Auth Callback] verifyOtp REST API failed:', errText);
-        return NextResponse.redirect(`${appUrl}/login?error=auth_failed&reason=verify_otp_failed_response`);
-      }
+    const response = NextResponse.redirect(`${appUrl}${next}`)
 
-      const tokenData = await verifyRes.json();
-      if (tokenData.access_token && tokenData.refresh_token) {
-        const refId = new URL(supabaseUrl).hostname.split('.')[0];
-        const cookieName = `sb-${refId}-auth-token`;
-        const sessionData = {
-          access_token: tokenData.access_token,
-          refresh_token: tokenData.refresh_token,
-          expires_at: Math.floor(Date.now() / 1000) + tokenData.expires_in,
-        };
-
-        response.cookies.set(cookieName, JSON.stringify(sessionData), {
-          path: '/',
-          httpOnly: true,
-          secure: true,
-          sameSite: 'lax',
-          maxAge: 60 * 60 * 24 * 365, // 1 year
-        });
-
-        console.log('[Auth Callback] Lightweight verifyOtp successful, session cookie set.');
-        return response;
-      } else {
-        console.error('[Auth Callback] verifyOtp response missing tokens:', tokenData);
-      }
-    } catch (err) {
-      console.error('[Auth Callback] Exception during lightweight verifyOtp:', err);
-    }
-  } else if (code) {
-    console.log('[Auth Callback] Verifying auth code via standard SSR client...');
-    const cookieStore = await cookies()
-
-    // Create a Supabase server client that syncs cookie updates directly to our redirect response
     const supabase = createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -78,9 +30,47 @@ export async function GET(request: Request) {
             return cookieStore.get(name)?.value
           },
           set(name: string, value: string, options: CookieOptions) {
+            cookieStore.set({ name, value, ...options })
             response.cookies.set({ name, value, ...options })
           },
           remove(name: string, options: CookieOptions) {
+            cookieStore.set({ name, value: '', ...options })
+            response.cookies.set({ name, value: '', ...options })
+          },
+        },
+      }
+    )
+
+    const { error } = await supabase.auth.verifyOtp({
+      token_hash,
+      type,
+    })
+
+    if (!error) {
+      console.log('[Auth Callback] Standard verifyOtp successful.');
+      return response
+    } else {
+      console.error('[Auth Callback] verifyOtp failed:', error)
+    }
+  } else if (code) {
+    console.log('[Auth Callback] Verifying auth code via standard SSR client...');
+
+    const response = NextResponse.redirect(`${appUrl}${next}`)
+
+    const supabase = createServerClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      {
+        cookies: {
+          get(name: string) {
+            return cookieStore.get(name)?.value
+          },
+          set(name: string, value: string, options: CookieOptions) {
+            cookieStore.set({ name, value, ...options })
+            response.cookies.set({ name, value, ...options })
+          },
+          remove(name: string, options: CookieOptions) {
+            cookieStore.set({ name, value: '', ...options })
             response.cookies.set({ name, value: '', ...options })
           },
         },

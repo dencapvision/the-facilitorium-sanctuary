@@ -22,6 +22,11 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    // Diagnostic logs for Cloudflare Pages build verification
+    console.log('[FA-OS Diagnostics] Client Supabase URL:', process.env.NEXT_PUBLIC_SUPABASE_URL);
+    console.log('[FA-OS Diagnostics] Client Supabase Key Length:', process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.length);
+    console.log('[FA-OS Diagnostics] Document Cookies:', typeof document !== 'undefined' ? document.cookie : 'N/A');
+
     // Read ?error= from URL without useSearchParams (avoids Next.js Suspense requirement)
     const params = new URLSearchParams(window.location.search);
     if (params.get('error') === 'auth_failed') {
@@ -37,7 +42,9 @@ export default function LoginPage() {
   const handleLineLogin = () => {
     setLoading(true);
     setError(null);
-    window.location.href = '/api/auth/line';
+    const params = new URLSearchParams(window.location.search);
+    const next = params.get('next');
+    window.location.href = next ? `/api/auth/line?next=${encodeURIComponent(next)}` : '/api/auth/line';
   };
 
   return (

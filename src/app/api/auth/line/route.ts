@@ -4,7 +4,7 @@ import { cookies } from 'next/headers'
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: NextRequest) {
-  const { origin } = new URL(req.url)
+  const { origin, searchParams } = new URL(req.url)
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || origin
 
   const channelId = process.env.LINE_LOGIN_CHANNEL_ID
@@ -14,11 +14,20 @@ export async function GET(req: NextRequest) {
   }
 
   const state = crypto.randomUUID()
+  const next = searchParams.get('next') ?? '/lms/dashboard'
   const cookieStore = await cookies()
 
   cookieStore.set('line_oauth_state', state, {
     httpOnly: true,
     secure: true, // Force secure since production uses HTTPS
+    sameSite: 'lax',
+    maxAge: 300, // 5 minutes
+    path: '/',
+  })
+
+  cookieStore.set('line_oauth_next', next, {
+    httpOnly: true,
+    secure: true,
     sameSite: 'lax',
     maxAge: 300, // 5 minutes
     path: '/',

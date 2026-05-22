@@ -21,8 +21,10 @@ export async function GET(req: NextRequest) {
   // Verify CSRF state
   const cookieStore = await cookies()
   const storedState = cookieStore.get('line_oauth_state')?.value
-  // Clear the state cookie
+  const nextRoute = cookieStore.get('line_oauth_next')?.value ?? '/lms/dashboard'
+  // Clear the state and next cookies
   cookieStore.set('line_oauth_state', '', { maxAge: 0, path: '/' })
+  cookieStore.set('line_oauth_next', '', { maxAge: 0, path: '/' })
 
   if (!code || !state || state !== storedState) {
     console.error('[LINE] State mismatch or missing code', {
@@ -235,7 +237,7 @@ export async function GET(req: NextRequest) {
       type: 'magiclink',
       email: userEmail,
       options: {
-        redirectTo: `${appUrl}/api/auth/callback?next=/dashboard`,
+        redirectTo: `${appUrl}/api/auth/callback?next=${encodeURIComponent(nextRoute)}`,
       },
     })
 
@@ -246,8 +248,7 @@ export async function GET(req: NextRequest) {
 
   const tokenHash = linkData.properties.hashed_token
   // Redirect to our server-side callback with token_hash and type=magiclink
-  const nextRoute = '/lms/dashboard'
-  const redirectUrl = `${appUrl}/api/auth/callback?token_hash=${tokenHash}&type=magiclink&next=${nextRoute}`
+  const redirectUrl = `${appUrl}/api/auth/callback?token_hash=${tokenHash}&type=magiclink&next=${encodeURIComponent(nextRoute)}`
   
   return NextResponse.redirect(redirectUrl)
 }
