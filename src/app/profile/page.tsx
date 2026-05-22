@@ -404,7 +404,7 @@ export default function ProfilePage() {
               {[
                 { label: 'ไปที่ Dashboard', href: '/lms/dashboard', icon: <GraduationCap size={14} /> },
                 { label: 'สำรวจคอร์สเรียน', href: '/lms', icon: <BookOpen size={14} /> },
-                { label: 'PLC Community', href: '/lms/community', icon: <ExternalLink size={14} /> },
+                { label: 'PLC Community', href: '/community', icon: <ExternalLink size={14} /> },
               ].map(link => (
                 <Link
                   key={link.href}

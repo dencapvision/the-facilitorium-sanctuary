@@ -33,6 +33,7 @@ export default function LMSDashboardPage() {
   const [subscription, setSubscription] = useState<any>(null);
   const [courseProgress, setCourseProgress] = useState<{ [key: string]: number }>({});
   const [certificates, setCertificates] = useState<any[]>([]);
+  const [recentDiscussions, setRecentDiscussions] = useState<any[]>([]);
 
   useEffect(() => {
     // Diagnostic logs for Cloudflare Pages build verification
@@ -77,15 +78,32 @@ export default function LMSDashboardPage() {
 
         setSubscription(sub);
 
-        // Step 4: โหลด Course Progress จาก LocalStorage (สำหรับการจดจำสถานะในฝั่ง Client)
+        // Step 4: โหลด Course Progress
         const progressData: { [key: string]: number } = {};
+        
+        // 4.1: โหลดจาก Supabase (ถ้ามี)
+        const { data: dbProgress } = await supabase
+          .from('user_progress')
+          .select('*, courses(slug)')
+          .eq('user_id', authUser.id);
+        
+        if (dbProgress && dbProgress.length > 0) {
+          dbProgress.forEach((item: any) => {
+            if (item.courses?.slug) {
+              progressData[item.courses.slug] = item.progress_percentage;
+            }
+          });
+        }
+
+        // 4.2: โหลดจาก LocalStorage (สำหรับการจดจำสถานะที่ยังไม่ซิงค์)
         COURSES.forEach(course => {
-          const savedProgress = localStorage.getItem(`lms_progress_${course.slug}`);
-          if (savedProgress !== null) {
-            progressData[course.slug] = parseInt(savedProgress, 10);
-          } else {
-            // ใช้ค่าดีฟอลต์ในตัวแปรคงที่ถ้าไม่มีข้อมูลใน localStorage
-            progressData[course.slug] = course.progress ?? 0;
+          if (progressData[course.slug] === undefined) {
+            const savedProgress = localStorage.getItem(`lms_progress_${course.slug}`);
+            if (savedProgress !== null) {
+              progressData[course.slug] = parseInt(savedProgress, 10);
+            } else {
+              progressData[course.slug] = course.progress ?? 0;
+            }
           }
         });
         setCourseProgress(progressData);
@@ -98,6 +116,15 @@ export default function LMSDashboardPage() {
         
         setCertificates(certs ?? []);
 
+        // Step 6: ดึงข้อมูล Discussions ล่าสุด
+        const { data: posts } = await supabase
+          .from('forum_posts')
+          .select('*, users(name), forum_categories(title)')
+          .order('created_at', { ascending: false })
+          .limit(3);
+        
+        setRecentDiscussions(posts ?? []);
+
       } catch (err) {
         console.error('Error fetching LMS dashboard data:', err);
       } finally {
@@ -108,13 +135,44 @@ export default function LMSDashboardPage() {
     fetchLMSData();
   }, []);
 
-  // ฟังก์ชันช่วยเหลือในการอัปเดตโปรเกรสแบบจำลอง (สำหรับการทดสอบหน้าแดชบอร์ด)
-  const simulateProgressUpdate = (courseSlug: string, newProgress: number) => {
-    localStorage.setItem(`lms_progress_${courseSlug}`, newProgress.toString());
+  // ฟังก์ชันช่วยเหลือในการอัปเดตโปรเกรส (สำหรับการทดสอบและซิงค์ข้อมูล)
+  const simulateProgressUpdate = async (courseSlug: string, newProgress: number) => {
+    // 1. อัปเดต UI ทันที (Optimistic UI)
     setCourseProgress(prev => ({
       ...prev,
       [courseSlug]: newProgress
     }));
+
+    // 2. เก็บไว้ใน LocalStorage
+    localStorage.setItem(`lms_progress_${courseSlug}`, newProgress.toString());
+
+    // 3. พยายามซิงค์ไปยัง Supabase
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+
+      // หา course_id จาก slug ใน DB
+      const { data: course } = await supabase
+        .from('courses')
+        .select('id')
+        .eq('slug', courseSlug)
+        .maybeSingle();
+
+      if (course) {
+        await supabase
+          .from('user_progress')
+          .upsert({
+            user_id: user.id,
+            course_id: course.id,
+            progress_percentage: newProgress,
+            last_accessed_at: new Date().toISOString()
+          }, { onConflict: 'user_id,course_id' });
+        
+        console.log(`Synced progress for ${courseSlug} to Supabase`);
+      }
+    } catch (err) {
+      console.error('Failed to sync progress to Supabase:', err);
+    }
   };
 
   if (loading) {
@@ -576,22 +634,71 @@ export default function LMSDashboardPage() {
               </div>
             </div>
 
-            {/* 3.5: PLC Discussion Banner */}
-            <div className="rounded-[2.5rem] bg-gradient-to-br from-royal-blue to-royal-blue/90 text-white p-6 shadow-xl relative overflow-hidden">
-              <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-gold/10 rounded-full blur-[20px] pointer-events-none"></div>
-              <div className="space-y-4 relative z-10">
-                <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-gold">
-                  <Activity size={16} />
+            {/* 3.5: Recent Discussions Widget */}
+            <div className="bg-white rounded-[2.5rem] p-6 border border-royal-blue/5 shadow-xl space-y-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center text-gold">
+                    <MessageSquare size={20} />
+                  </div>
+                  <div>
+                    <h3 className="font-serif font-black text-royal-blue">บทสนทนาล่าสุด</h3>
+                    <p className="text-[10px] text-royal-blue/40 uppercase tracking-widest font-sans font-bold">Community Feed</p>
+                  </div>
                 </div>
-                <h4 className="text-lg font-serif font-bold text-white">PLC Mastermind Community</h4>
-                <p className="text-white/60 text-xs leading-relaxed">
-                  พูดคุย แลกเปลี่ยนไอเดียการจัดกิจกรรมแก้ความท้าทายหน้างาน และปรึกษาความก้าวหน้าร่วมกับเพื่อนฝูงวิทยากรและครูเด่นในบอร์ดชุมชน
-                </p>
                 <Link 
-                  href="/lms/community" 
-                  className="inline-flex items-center gap-1.5 text-xs font-black text-gold hover:text-white uppercase tracking-widest"
+                  href="/community" 
+                  className="p-2 bg-royal-blue/5 rounded-lg text-royal-blue/40 hover:text-gold transition-colors"
+                  title="View all discussions"
                 >
-                  Join Discussions <ExternalLink size={12} />
+                  <ExternalLink size={16} />
+                </Link>
+              </div>
+
+              <div className="space-y-4">
+                {recentDiscussions.length > 0 ? (
+                  recentDiscussions.map((post) => (
+                    <Link 
+                      key={post.id}
+                      href={`/community?post=${post.id}`}
+                      className="block p-4 rounded-2xl bg-[#F8F9FA] hover:bg-white border border-transparent hover:border-gold/30 hover:shadow-md transition-all group"
+                    >
+                      <div className="flex flex-col gap-2">
+                        <div className="flex items-center justify-between">
+                          <span className="px-2 py-0.5 rounded bg-royal-blue/5 text-[8px] font-black text-royal-blue/40 uppercase">
+                            {post.forum_categories?.title ?? 'General'}
+                          </span>
+                          <span className="text-[9px] text-royal-blue/30 font-bold flex items-center gap-1">
+                            <Activity size={10} /> {post.sparks_count ?? 0} Sparks
+                          </span>
+                        </div>
+                        <h4 className="text-xs font-serif font-bold text-royal-blue group-hover:text-gold transition-colors line-clamp-2 leading-snug">
+                          {post.title}
+                        </h4>
+                        <div className="flex items-center gap-2 mt-1">
+                          <div className="w-4 h-4 rounded-full bg-gold/20 flex items-center justify-center text-[8px] font-bold text-gold">
+                            {post.users?.name?.charAt(0) ?? 'S'}
+                          </div>
+                          <span className="text-[9px] text-royal-blue/40 font-bold">{post.users?.name ?? 'Anonymous'}</span>
+                        </div>
+                      </div>
+                    </Link>
+                  ))
+                ) : (
+                  <div className="p-8 text-center border border-dashed border-royal-blue/10 rounded-2xl space-y-3 bg-royal-blue/[0.01]">
+                    <MessageSquare className="text-royal-blue/20 w-8 h-8 mx-auto" />
+                    <p className="text-xs font-bold text-royal-blue/60 leading-snug">ยังไม่มีบทสนทนาในขณะนี้</p>
+                    <p className="text-[10px] text-royal-blue/40 leading-relaxed">
+                      มาร่วมเริ่มบทสนทนาแรกของวันนี้เพื่อแลกเปลี่ยนไอเดียกับเพื่อน Facilitator กันครับ
+                    </p>
+                  </div>
+                )}
+                
+                <Link 
+                  href="/community" 
+                  className="w-full py-3 border border-royal-blue/5 rounded-xl text-[10px] font-black text-royal-blue/40 hover:text-gold hover:border-gold/30 transition-all flex items-center justify-center gap-2 uppercase tracking-widest bg-royal-blue/[0.01]"
+                >
+                  Join PLC Mastermind
                 </Link>
               </div>
             </div>

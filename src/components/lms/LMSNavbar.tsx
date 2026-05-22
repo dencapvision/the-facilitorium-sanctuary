@@ -47,7 +47,7 @@ export const LMSNavbar: React.FC = () => {
         <div className="hidden md:flex items-center gap-8">
           <Link href="/lms" className="text-sm font-bold text-royal-blue border-b-2 border-gold pb-1 px-1">Library Catalog</Link>
           <Link href="/lms/dashboard" className="text-sm font-medium text-royal-blue/60 hover:text-royal-blue transition-colors">My Learning</Link>
-          <Link href="/lms/community" className="text-sm font-medium text-royal-blue/60 hover:text-royal-blue transition-colors">Discussions</Link>
+          <Link href="/community" className="text-sm font-medium text-royal-blue/60 hover:text-royal-blue transition-colors">Discussions</Link>
         </div>
 
         {/* User Profile */}
