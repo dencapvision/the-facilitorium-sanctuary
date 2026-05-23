@@ -64,7 +64,13 @@
       "Bash(taskkill /F /IM node.exe)",
       "Bash(taskkill //F //IM node.exe)",
       "mcp__claude_ai_Supabase__list_projects",
-      "mcp__claude_ai_Supabase__apply_migration"
+      "mcp__claude_ai_Supabase__apply_migration",
+      "mcp__claude_ai_Vercel__list_deployments",
+      "mcp__claude_ai_Cloudflare_Developer_Platform__set_active_account",
+      "mcp__claude_ai_Cloudflare_Developer_Platform__workers_list",
+      "mcp__claude_ai_Cloudflare_Developer_Platform__workers_get_worker",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); [print\\(z['id'], z['name']\\) for z in d['result']]\")",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); [print\\(r['id'], r['type'], r['name'], r.get\\('content',''\\)\\) for r in d['result']]\")"
     ]
   }
 }
