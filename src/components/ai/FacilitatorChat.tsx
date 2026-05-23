@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useState } from 'react';
-import { MessageSquare, Send, X, Bot, Sparkles, Loader2 } from 'lucide-react';
+import { MessageSquare, Send, X, Compass, Sparkles, Loader2 } from 'lucide-react';
 
 export const FacilitatorChat = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
-    { role: 'assistant', content: 'สวัสดีครับ! ผมคือ Facilitator AI ยินดีที่ได้พบคุณที่ The Facilitorium ครับ มีอะไรให้ผมช่วยแนะนำเกี่ยวกับบทเรียนหรือเครื่องมือวิทยากรไหมครับ?' }
+    { role: 'assistant', content: 'สวัสดีครับ! ยินดีที่ได้พบคุณที่ The Facilitorium ครับ ผมคือเพื่อนคู่คิดในกระบวนการเรียนรู้เพื่อการเปลี่ยนแปลง (Transformative Learning Companion) ที่พร้อมร่วมออกแบบและสร้างสรรค์พื้นที่แห่งการเติบโต มีกระบวนการเรียนรู้หรือเครื่องมือวิทยากรส่วนไหนที่คุณอยากร่วมแลกเปลี่ยนในวันนี้ไหมครับ?' }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -68,12 +68,12 @@ export const FacilitatorChat = () => {
           {/* Header */}
           <div className="p-4 bg-royal-blue text-white flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gold/20 rounded-full flex items-center justify-center">
-                <Bot className="text-gold" size={24} />
+              <div className="w-10 h-10 bg-gold/20 rounded-full flex items-center justify-center animate-pulse">
+                <Compass className="text-gold" size={24} />
               </div>
               <div>
-                <h4 className="font-serif font-bold text-lg">Facilitator AI</h4>
-                <p className="text-[10px] text-gold/80 italic tracking-wider">PREMIUM ASSISTANT</p>
+                <h4 className="font-serif font-bold text-lg">The Facilitorium Companion</h4>
+                <p className="text-[10px] text-gold/80 italic tracking-wider">TRANSFORMATIVE LEARNING COMPANION</p>
               </div>
             </div>
             <button onClick={() => setIsOpen(false)} className="hover:bg-white/10 p-1 rounded-lg transition-colors">

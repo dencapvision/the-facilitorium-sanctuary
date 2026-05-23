@@ -23,14 +23,14 @@ export default function ToolsPage() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const categories = ['All', 'AI Tools', 'Workshop Deck', 'Digital Resource', 'Template'];
+  const categories = ['All', 'Process Engine', 'Workshop Deck', 'Digital Resource', 'Template'];
 
   const tools = [
     {
       id: 1,
-      title: 'Wise Brother AI',
-      category: 'AI Tools',
-      desc: 'ผู้ช่วยอัจฉริยะที่ช่วยคุณออกแบบ Workshop, กิจกรรม และ Script การสื่อสารได้ในไม่กี่วินาที',
+      title: 'The Wise Companion',
+      category: 'Process Engine',
+      desc: 'ผู้ช่วยอัจฉริยะที่จะร่วมเดินทางเพื่อออกแบบ Workshop, กิจกรรม และ Script การสื่อสารระดับมาสเตอร์ฟากับคุณ',
       icon: <Cpu className="w-6 h-6" />,
       tag: 'Member Exclusive',
       isPremium: true,
@@ -79,8 +79,8 @@ export default function ToolsPage() {
     {
       id: 6,
       title: 'Feedback Loop Generator',
-      category: 'AI Tools',
-      desc: 'เครื่องมือสร้างแบบสอบถามประเมินผล Workshop ที่วัดผลลัพธ์ได้จริง',
+      category: 'Process Engine',
+      desc: 'เครื่องมืออำนวยกระบวนการเพื่อสร้างแบบสอบถามประเมินผล Workshop ที่สะท้อนผลลัพธ์ได้จริง',
       icon: <Zap className="w-6 h-6" />,
       tag: 'Beta',
       isPremium: true,
@@ -113,7 +113,7 @@ export default function ToolsPage() {
             <span className="gold-text-gradient">ชุดเครื่องมือระดับโปร</span>
           </h1>
           <p className="text-xl text-royal-blue/60 max-w-2xl mx-auto font-light leading-relaxed">
-            ห้องสมุดรวบรวมเครื่องมือ ดิจิทัลทรัพยากร และ AI ช่วยสอน <br className="hidden md:block" />
+            ห้องสมุดรวบรวมเครื่องมือ ดิจิทัลทรัพยากร และระบบช่วยออกแบบการสอนเพื่อการเปลี่ยนแปลง <br className="hidden md:block" />
             ที่ออกแบบมาเพื่อ Facilitator มืออาชีพโดยเฉพาะ
           </p>
         </div>
@@ -233,7 +233,7 @@ export default function ToolsPage() {
         </div>
       </section>
 
-      {/* AI Tool Section */}
+      {/* Transformative Designer Section */}
       <section className="py-20 px-4">
         <div className="max-w-4xl mx-auto">
           <SessionDesigner />

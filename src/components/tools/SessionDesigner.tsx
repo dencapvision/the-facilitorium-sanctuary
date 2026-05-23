@@ -60,8 +60,8 @@ export const SessionDesigner = () => {
             <Sparkles size={24} />
           </div>
           <div>
-            <h3 className="text-2xl font-serif font-bold text-royal-blue">AI Session Designer</h3>
-            <p className="text-sm text-royal-blue/40 uppercase tracking-widest font-black">Draft your workshop in seconds</p>
+            <h3 className="text-2xl font-serif font-bold text-royal-blue">Transformative Session Designer</h3>
+            <p className="text-sm text-royal-blue/40 uppercase tracking-widest font-black">Draft your transformative workshop in seconds</p>
           </div>
         </div>
 
@@ -116,7 +116,7 @@ export const SessionDesigner = () => {
               className="w-full py-5 bg-royal-blue text-gold font-bold rounded-2xl shadow-xl hover:shadow-royal-blue/20 transition-all hover:-translate-y-1 disabled:opacity-50 disabled:translate-y-0 flex items-center justify-center gap-3"
             >
               {loading ? <Loader2 className="animate-spin" /> : <Sparkles size={20} />}
-              {loading ? 'กำลังออกแบบหลักสูตร...' : 'เริ่มออกแบบหลักสูตรด้วย AI'}
+              {loading ? 'กำลังออกแบบกระบวนการเรียนรู้...' : 'เริ่มออกแบบกระบวนการเรียนรู้เพื่อการเปลี่ยนแปลง'}
             </button>
           </div>
         ) : (

@@ -35,7 +35,7 @@ export default function MembershipPage() {
             <span className="gold-text-gradient">วิทยากรระดับพรีเมียม</span>
           </h1>
           <p className="text-xl text-royal-blue/60 max-w-2xl mx-auto font-light leading-relaxed">
-            ปลดล็อกเครื่องมือ AI ขั้นสูง คลังความรู้วิทยากรมืออาชีพ <br className="hidden md:block" />
+            ปลดล็อกเครื่องมือออกแบบการเรียนรู้เพื่อการเปลี่ยนแปลง คลังความรู้วิทยากรมืออาชีพ <br className="hidden md:block" />
             และเข้ารวมคอมมูนิตี้เฉพาะทางที่จะพาคุณเติบโตไปด้วยกัน
           </p>
         </div>
@@ -52,7 +52,7 @@ export default function MembershipPage() {
               </h2>
               <div className="space-y-6">
                 {[
-                  { title: 'AI Session Designer', desc: 'ปลดล็อกเครื่องมือ AI ช่วยออกแบบหลักสูตรแบบละเอียด ทุกขั้นตอน' },
+                  { title: 'Transformative Session Designer', desc: 'ปลดล็อกระบบช่วยออกแบบหลักสูตรเพื่อการเปลี่ยนแปลงแบบละเอียด ทุกขั้นตอน' },
                   { title: 'Advanced Course Library', desc: 'เข้าถึงคอร์สระดับ Advanced ทั้งหมดที่กลั่นกรองจากประสบการณ์จริง' },
                   { title: 'Exclusive Community', desc: 'เข้าร่วมกระทู้ถาม-ตอบ และพูดคุยเชิงลึกกับวิทยากรแถวหน้า' },
                   { title: 'Certification Support', desc: 'รับใบประกาศนียบัตรรับรองจาก The Facilitorium' },
