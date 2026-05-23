@@ -59,7 +59,8 @@ export default function LMSPlayer({ params }: { params: Promise<{ slug: string, 
     setIsAiLoading(true);
 
     try {
-      const history = aiMessages.map(m => ({
+      // Skip the initial welcome message to ensure history starts with a user message
+      const history = aiMessages.slice(1).map(m => ({
         role: m.role === 'assistant' ? 'model' : 'user',
         parts: [{ text: m.content }]
       }));

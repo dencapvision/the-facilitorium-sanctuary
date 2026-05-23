@@ -21,7 +21,8 @@ export const FacilitatorChat = () => {
 
     try {
       // Prepare history for API (mapping role names if needed)
-      const history = messages.map(m => ({
+      // Skip the initial welcome message to ensure history starts with a user message
+      const history = messages.slice(1).map(m => ({
         role: m.role === 'assistant' ? 'model' : 'user',
         parts: [{ text: m.content }]
       }));

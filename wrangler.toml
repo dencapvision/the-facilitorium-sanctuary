@@ -1,11 +1,19 @@
 name = "the-facilitorium-sanctuary"
 compatibility_date = "2026-05-01"
 compatibility_flags = ["nodejs_compat"]
-pages_build_output_dir = ".open-next/assets"
+main = ".open-next/worker.js"
+assets = { directory = ".open-next/assets", binding = "ASSETS" }
+
+[build]
+command = "npm run pages:build"
+
+[[routes]]
+pattern = "facilitorium.denmasterfa.com/*"
+zone_name = "denmasterfa.com"
 
 [vars]
 NEXT_PUBLIC_SUPABASE_URL = "https://nheppvjayzxlblkeanxs.supabase.co"
-NEXT_PUBLIC_APP_URL = "https://the-facilitorium-sanctuary.pages.dev"
+NEXT_PUBLIC_APP_URL = "https://facilitorium.denmasterfa.com"
 NEXT_PUBLIC_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5oZXBwdmpheXp4bGJsa2VhbnhzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEwNzYyMDcsImV4cCI6MjA4NjY1MjIwN30.gL5j6E9nlQH7JPfvzE0kqgjlgCFjL0e3p-hu039O6K0"
 LINE_LOGIN_CHANNEL_ID = "2010019545"
 # Sensitive keys are added via Cloudflare Dashboard/CLI as secrets
