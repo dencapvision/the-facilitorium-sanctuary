@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { LevelKey, ProgramTrack } from '@/types';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { FacilitatorChat } from '@/components/ai/FacilitatorChat';
@@ -27,8 +28,33 @@ type WorkbenchTab = 'canvas' | 'aar' | 'oracle' | 'designer';
 
 export default function ToolsPage() {
   const [activeTab, setActiveTab] = useState<WorkbenchTab>('canvas');
+  const [urlTrack, setUrlTrack] = useState<ProgramTrack>('communication');
+  const [urlPreset, setUrlPreset] = useState<LevelKey>('L1');
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const tabParam = params.get('tab');
+    const trackParam = params.get('track');
+    const presetParam = params.get('preset');
+
+    if (
+      tabParam === 'canvas' ||
+      tabParam === 'aar' ||
+      tabParam === 'oracle' ||
+      tabParam === 'designer'
+    ) {
+      setActiveTab(tabParam);
+    }
+    if (trackParam === 'communication' || trackParam === 'facilitator') {
+      setUrlTrack(trackParam);
+    }
+    if (presetParam && ['L1', 'L2', 'L3', 'L4', 'L5'].includes(presetParam)) {
+      setUrlPreset(presetParam as LevelKey);
+    }
+  }, []);
 
   const categories = ['All', 'Process Engine', 'Workshop Deck', 'Digital Resource', 'Template'];
 
@@ -198,7 +224,13 @@ export default function ToolsPage() {
 
           {/* Active Workbench Tool */}
           <div>
-            {activeTab === 'canvas' && <Template9BoxBuilder initialPreset="L1" />}
+            {activeTab === 'canvas' && (
+              <Template9BoxBuilder
+                key={`${urlTrack}-${urlPreset}`}
+                initialTrack={urlTrack}
+                initialPreset={urlPreset}
+              />
+            )}
             {activeTab === 'aar' && <AARCardTool />}
             {activeTab === 'oracle' && <SelfTalkOracleDrawer />}
             {activeTab === 'designer' && (
