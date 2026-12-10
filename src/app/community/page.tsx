@@ -232,9 +232,11 @@ export default function CommunityPage() {
           {/* Kru Den Profile Card */}
           <div className="lg:col-span-7 bg-[#0B1D3A] text-white rounded-[28px] p-6 sm:p-8 border border-[#C59B38]/30 shadow-xl flex flex-col justify-between gap-5">
             <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-              <div className="w-20 h-20 rounded-2xl bg-[#C59B38]/20 border-2 border-[#C59B38] flex items-center justify-center text-[#C59B38] font-serif font-black text-2xl shrink-0">
-                ครูเด่น
-              </div>
+              <img
+                src="/images/kru-den-masterfa.jpg"
+                alt="ครูเด่น มาสเตอร์ฟา (อนุสรณ์ หนองนา)"
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover object-top border-2 border-gold/60 shadow-lg shrink-0"
+              />
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-widest text-[#C59B38]">
                   Master Facilitator &amp; Founder • {MASTER_FA_PHILOSOPHY.role}
