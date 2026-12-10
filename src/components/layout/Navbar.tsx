@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { href: '/lms', label: 'Academy' },
   { href: '/community', label: 'Community' },
   { href: '/tools', label: 'Tools' },
+  { href: '/dashboard', label: 'Dashboard' },
 ];
 
 export const Navbar = () => {

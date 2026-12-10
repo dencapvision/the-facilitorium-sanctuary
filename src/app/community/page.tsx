@@ -15,6 +15,7 @@ import {
   listPostComments,
   togglePostReaction,
 } from '@/lib/sanctuary-storage';
+import { CONTACT_INFO, MASTER_FA_PHILOSOPHY } from '@/constants/levels';
 import { AARReflection, ForumCategory, ForumComment, ForumPost } from '@/types';
 import {
   Users,
@@ -34,6 +35,7 @@ import {
   Crown,
   ArrowRight,
   FileText,
+  ExternalLink,
 } from 'lucide-react';
 
 const FILTER_PILLS = [
@@ -228,22 +230,77 @@ export default function CommunityPage() {
       <section className="px-4 pb-12">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Kru Den Profile Card */}
-          <div className="lg:col-span-7 bg-[#0B1D3A] text-white rounded-[28px] p-6 sm:p-8 border border-[#C59B38]/30 shadow-xl flex flex-col justify-between gap-6">
+          <div className="lg:col-span-7 bg-[#0B1D3A] text-white rounded-[28px] p-6 sm:p-8 border border-[#C59B38]/30 shadow-xl flex flex-col justify-between gap-5">
             <div className="flex flex-col sm:flex-row sm:items-center gap-5">
               <div className="w-20 h-20 rounded-2xl bg-[#C59B38]/20 border-2 border-[#C59B38] flex items-center justify-center text-[#C59B38] font-serif font-black text-2xl shrink-0">
                 ครูเด่น
               </div>
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-widest text-[#C59B38]">
-                  Master Facilitator &amp; Founder
+                  Master Facilitator &amp; Founder • {MASTER_FA_PHILOSOPHY.role}
                 </span>
                 <h2 className="text-2xl font-serif font-bold mt-0.5">
-                  ครูเด่น มาสเตอร์ฟา (Den Masterfa)
+                  {MASTER_FA_PHILOSOPHY.title}
                 </h2>
                 <p className="text-xs sm:text-sm text-white/75 mt-1">
                   ผู้ก่อตั้ง CAP Vision Institute &amp; โรงเรียนวิทยากร The FACILITORIUM
                 </p>
               </div>
+            </div>
+
+            {/* Vision & Mission */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-white/5 rounded-2xl p-4 border border-white/10">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#C59B38] block mb-1">
+                  Vision
+                </span>
+                <p className="text-white/85 leading-relaxed">{MASTER_FA_PHILOSOPHY.vision}</p>
+              </div>
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#C59B38] block mb-1">
+                  Mission
+                </span>
+                <p className="text-white/85 leading-relaxed">{MASTER_FA_PHILOSOPHY.mission}</p>
+              </div>
+            </div>
+
+            {/* 6 Core Disciplines */}
+            <div className="space-y-2">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-white/55 block">
+                6 Core Disciplines
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {MASTER_FA_PHILOSOPHY.disciplines.map((d) => (
+                  <span
+                    key={d}
+                    className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/10 text-[#C59B38] border border-white/10"
+                  >
+                    {d}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Direct Social & Profile Links */}
+            <div className="flex flex-wrap gap-2">
+              {[
+                { label: 'Facebook', href: CONTACT_INFO.facebook },
+                { label: 'Instagram', href: CONTACT_INFO.instagram },
+                { label: 'TikTok', href: CONTACT_INFO.tiktok },
+                { label: 'YouTube', href: CONTACT_INFO.youtube },
+                { label: 'CAP Vision Partner', href: CONTACT_INFO.speakerProfile },
+                { label: `LINE ${CONTACT_INFO.lineOA}`, href: CONTACT_INFO.lineShortUrl },
+              ].map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#C59B38] hover:text-[#0B1D3A] text-xs font-bold text-white/90 transition"
+                >
+                  {s.label} <ExternalLink size={11} />
+                </a>
+              ))}
             </div>
 
             <div className="grid grid-cols-3 gap-3 pt-4 border-t border-white/10">

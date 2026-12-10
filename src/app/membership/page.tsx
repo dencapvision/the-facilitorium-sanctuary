@@ -15,6 +15,7 @@ import {
   FACILITATOR_B2C_BUNDLES,
   FACILITATOR_LEVELS_DATA,
   FACILITATOR_SUBSCRIPTIONS,
+  MASTER_FA_PHILOSOPHY,
   PHYSICAL_TOOLS,
 } from '@/constants/levels';
 import { ProgramTrack } from '@/types';
@@ -555,6 +556,86 @@ export default function MembershipPage() {
             </div>
           ) : (
             <div className="space-y-8">
+              {/* Kru Den Philosophy: 5 Pillars + HRD Checklist + Consultation-First CTA */}
+              <div className="rounded-[28px] bg-[#0B1D3A] text-white p-6 sm:p-8 border border-[#C59B38]/30 space-y-6">
+                <div className="space-y-2">
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#C59B38]">
+                    ปรัชญาและหลักการทำงาน • {MASTER_FA_PHILOSOPHY.title}
+                  </span>
+                  <h3 className="font-serif font-bold text-2xl sm:text-3xl">
+                    5 Pillars: จากการเข้าใจปัญหา สู่การเปลี่ยนผ่านองค์กร
+                  </h3>
+                  <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
+                    {MASTER_FA_PHILOSOPHY.coreBelief}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
+                  {MASTER_FA_PHILOSOPHY.pillars.map((pillar) => (
+                    <div
+                      key={pillar.code}
+                      className="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-1.5"
+                    >
+                      <div className="text-[10px] font-bold text-[#C59B38] tracking-wider">
+                        {pillar.code}
+                      </div>
+                      <div className="font-serif font-bold text-sm">{pillar.title}</div>
+                      <div className="text-[11px] text-[#C59B38]/90 font-medium">
+                        {pillar.tagline}
+                      </div>
+                      <p className="text-[11px] text-white/70 leading-relaxed">{pillar.desc}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 border-t border-white/10 items-center">
+                  <div className="lg:col-span-7 space-y-3">
+                    <h4 className="font-serif font-bold text-base text-[#C59B38]">
+                      สำหรับ HRD / HR / CEO / L&amp;D / OD — องค์กรของคุณกำลังเจอสิ่งเหล่านี้อยู่หรือไม่?
+                    </h4>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-white/85">
+                      {MASTER_FA_PHILOSOPHY.hrdChecklist.map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2">
+                          <CheckCircle2 size={14} className="text-[#C59B38] shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="lg:col-span-5 bg-white/5 border border-[#C59B38]/40 rounded-2xl p-5 space-y-4">
+                    <p className="text-xs italic text-white/85 leading-relaxed">
+                      {MASTER_FA_PHILOSOPHY.consultationQuote}
+                    </p>
+                    <p className="text-xs font-bold text-[#C59B38]">
+                      ไม่จำเป็นต้องเริ่มจากการซื้อหลักสูตร — เริ่มจากการคุยกันว่าองค์กรของคุณกำลังเจออะไร?
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openTicketModal(
+                            'ปรึกษาออกแบบการเรียนรู้ระดับองค์กร (Consultation-First)',
+                            'องค์กรเอกชน (In-house Training)'
+                          )
+                        }
+                        className="flex-1 py-2.5 px-4 rounded-xl bg-[#C59B38] text-[#0B1D3A] font-bold text-xs hover:brightness-105 transition"
+                      >
+                        นัดคุยโจทย์องค์กร
+                      </button>
+                      <a
+                        href={CONTACT_INFO.lineShortUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 transition"
+                      >
+                        <MessageCircle size={14} /> LINE OA
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               {/* B2B Rate Card Table */}
               <div className="rounded-2xl border border-[#0F2347]/10 overflow-hidden">
                 <div className="bg-[#0F2347] text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">

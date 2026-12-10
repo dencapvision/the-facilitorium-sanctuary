@@ -143,7 +143,7 @@ export default function Home() {
             </section>
 
             {/* Free Exploration Section */}
-            <section className="space-y-10">
+            <section id="exploration" className="scroll-mt-24 space-y-10">
               <div className="flex items-end justify-between border-b border-[#0F2347]/10 pb-6">
                 <div>
                   <h2 className="text-4xl font-serif font-bold text-[#0F2347]">สัมผัสประสบการณ์ฟรี</h2>

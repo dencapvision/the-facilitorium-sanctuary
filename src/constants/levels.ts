@@ -75,8 +75,14 @@ export const PROGRAM_TRACKS_META: Record<ProgramTrack, ProgramTrackMeta> = {
 export const CONTACT_INFO = {
   lineOA: '@denmasterfa',
   lineUrl: 'https://line.me/R/ti/p/@denmasterfa',
+  lineShortUrl: 'https://lin.ee/raRYLmH',
   tel: '093-223-5919',
   email: 'dencapvision@gmail.com',
+  instagram: 'https://www.instagram.com/denmasterfa',
+  facebook: 'https://www.facebook.com/share/1Z9UxC8iLf/',
+  tiktok: 'https://www.tiktok.com/@denmasterfa',
+  youtube: 'https://youtube.com/@thecapvision',
+  speakerProfile: 'https://capvisionpartner.com/speakers/den-masterfa',
 } as const;
 
 export const COMMUNICATION_LEVELS_DATA: AcademyLevel[] = [
@@ -803,3 +809,70 @@ export const FACILITATOR_CANVAS_PRESETS: Record<LevelKey, Canvas9BoxData> = {
     evaluation: 'ส่งมอบ 60-Day Strategic Impact Project → Certified Master Leader Credentials',
   },
 };
+
+// ============================================================
+// Kru Den Masterfa Philosophy & Core Pillars
+// ============================================================
+
+export const MASTER_FA_PHILOSOPHY = {
+  title: 'ครูเด่น มาสเตอร์ฟา (อนุสรณ์ หนองนา)',
+  role: 'นักออกแบบการเรียนรู้เพื่อการเปลี่ยนแปลง',
+  coreBelief:
+    'การพัฒนาคนที่ดี ไม่ควรจบเพียง “การจัดอบรม” แต่ควรเริ่มจาก เข้าใจคน → เข้าใจปัญหา → ออกแบบการเรียนรู้ → ทดลองใช้ → ทบทวน → สร้างการเปลี่ยนแปลง',
+  vision:
+    'สร้างการเรียนรู้ที่ทำให้ “คนเปลี่ยนแปลงได้จริง” และนำไปสู่การเติบโตของทีมและองค์กรอย่างยั่งยืน',
+  mission:
+    'ให้คำปรึกษา พัฒนาคน ออกแบบการเรียนรู้ และสร้างระบบการสื่อสารในองค์กร',
+  disciplines: [
+    'Human Psychology',
+    'Human Communication',
+    'Transformative Learning',
+    'Facilitation & Coaching',
+    'People & Organizational Development',
+    'AI & Future Skills',
+  ],
+  pillars: [
+    {
+      code: '01 | CONSULTATION',
+      title: 'เข้าใจรากปัญหาและบริบทจริงขององค์กร',
+      tagline: 'เริ่มจากการฟังและวินิจฉัย ก่อนออกแบบคำตอบ',
+      desc: 'วิเคราะห์โจทย์จริงของผู้นำ ทีม และวัฒนธรรมองค์กร เพื่อระบุ Pain Point และจุดคานงัดที่สร้างผลลัพธ์ได้สูงสุด',
+    },
+    {
+      code: '02 | PEOPLE DEVELOPMENT',
+      title: 'พัฒนาศักยภาพคนจากภายในสู่พฤติกรรมจริง',
+      tagline: 'ไม่ใช่แค่รู้ แต่ทำได้และอยากทำต่อเนื่อง',
+      desc: 'ยกระดับ Mindset ความมั่นใจ และทักษะการทำงานร่วมกันผ่านการโค้ชและกระบวนการเรียนรู้ที่เคารพตัวตนของผู้เรียน',
+    },
+    {
+      code: '03 | LEARNING DESIGN',
+      title: 'ออกแบบสถาปัตยกรรมการเรียนรู้ที่เปลี่ยนคนได้จริง',
+      tagline: 'Tailor-Made Design ด้วย CAP × DMF × ADIDS × 4D',
+      desc: 'เปลี่ยนห้องเรียนจากการบรรยายทางเดียวเป็นประสบการณ์ที่ปลอดภัย มีส่วนร่วม และวัดผลการเปลี่ยนแปลงได้จริง',
+    },
+    {
+      code: '04 | HUMAN COMMUNICATION',
+      title: 'สร้างระบบการสื่อสารที่เชื่อมใจและลดความขัดแย้ง',
+      tagline: 'ฟังลึก พูดชัด นำเสวนาเป็น และสื่อสารวิสัยทัศน์มีพลัง',
+      desc: 'พัฒนาทักษะการพูด นำเสนอ พิธีกร และ Meaningful Dialogue เพื่อให้คนในองค์กรสื่อสารอย่างเข้าใจและไว้ใจกัน',
+    },
+    {
+      code: '05 | ORGANIZATION TRANSFORMATION',
+      title: 'ต่อยอดสู่การเปลี่ยนแปลงวัฒนธรรมและผลลัพธ์องค์กร',
+      tagline: 'ติดตามผล 7 วัน – 60 วัน จนเกิดระบบนิเวศการเรียนรู้',
+      desc: 'เชื่อมโยงโครงการฝึกอบรมเข้ากับ Action Commitment, Internal Facilitator และโครงการเชิงกลยุทธ์ขององค์กร',
+    },
+  ],
+  hrdChecklist: [
+    'ต้องการออกแบบหลักสูตร In-house ที่แก้ปัญหาจริง ไม่ใช่หลักสูตรสำเร็จรูป',
+    'ต้องการพัฒนาหัวหน้างานและผู้จัดการให้สื่อสาร โค้ช และบริหารความขัดแย้งเป็น',
+    'ต้องการสร้างทีมวิทยากรภายใน (Internal Trainer & Facilitator) ที่มีมาตรฐาน',
+    'ต้องการยกระดับบรรยากาศการทำงานและ Psychological Safety ในองค์กร',
+    'ต้องการระบบติดตามผลหลังการอบรม (AAR & 7-Day / 60-Day Action Commitment)',
+    'ต้องการที่ปรึกษาที่เข้าใจทั้งจิตวิทยาคน การสื่อสาร และบริบทธุรกิจ',
+    'ต้องการผสมผสาน Human Skills เข้ากับ AI & Future Skills อย่างสมดุล',
+    'ต้องการเริ่มต้นจากการปรึกษาโจทย์องค์กรก่อนตัดสินใจเลือกโปรแกรม',
+  ],
+  consultationQuote:
+    '“ไม่มีหลักสูตรสำเร็จรูปที่ดีที่สุดสำหรับทุกองค์กร แต่มีการเรียนรู้ที่ออกแบบให้เหมาะกับคนและบริบทของแต่ละองค์กรได้”',
+} as const;

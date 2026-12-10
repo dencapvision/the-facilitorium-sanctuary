@@ -52,9 +52,13 @@ export const LMSNavbar: React.FC = () => {
 
         {/* User Profile */}
         <div className="flex items-center gap-4">
-          <button className="p-2 text-royal-blue/40 hover:text-royal-blue transition-colors">
+          <Link
+            href="/lms"
+            aria-label="Search courses"
+            className="p-2 text-royal-blue/40 hover:text-royal-blue transition-colors"
+          >
             <Search size={20} />
-          </button>
+          </Link>
           <div className="w-px h-6 bg-royal-blue/5 mx-2"></div>
           <Link
             href="/profile"
