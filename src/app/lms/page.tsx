@@ -145,6 +145,27 @@ export default function LMSCatalog() {
           ))}
         </div>
 
+        {/* Featured Special Workshop Banner: Fa วิถีธรรม */}
+        <section className="bg-[#0B1D3A] text-white rounded-[28px] border-2 border-[#C59B38]/60 p-6 sm:p-8 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-[#C59B38] text-[#0B1D3A] px-3 py-1 rounded-full">
+              <Sparkles size={12} /> Special Experiential Workshop
+            </span>
+            <h2 className="text-xl sm:text-2xl font-serif font-bold">
+              เปิดรับสมัครรุ่นพิเศษ: หลักสูตรเชิงปฏิบัติการ Fa วิถีธรรม (26 ธ.ค. 2569 • จำกัด 20 ท่าน • 999 บาท)
+            </h2>
+            <p className="text-xs sm:text-sm text-white/75">
+              &ldquo;สภาวะสำคัญกว่าความรู้ แค่นิ่งดูก็รู้เอง&rdquo; — นำกระบวนการโดย ครูเด่น มาสเตอร์ฟา (อนุสรณ์ หนองนา)
+            </p>
+          </div>
+          <Link
+            href="/workshops/fa-vithitham"
+            className="px-6 py-3.5 rounded-2xl bg-[#C59B38] text-[#0B1D3A] font-bold text-xs sm:text-sm hover:brightness-105 transition inline-flex items-center gap-2 shrink-0 self-start lg:self-center"
+          >
+            ดูรายละเอียด &amp; ลงทะเบียน <ArrowRight size={16} />
+          </Link>
+        </section>
+
         {/* Section 1: 2 Parallel 5-Level Programs */}
         <section className="space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">

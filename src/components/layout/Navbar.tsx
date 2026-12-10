@@ -7,6 +7,7 @@ import { Menu, X } from 'lucide-react';
 const NAV_LINKS = [
   { href: '/', label: 'Exploration' },
   { href: '/lms', label: 'Academy' },
+  { href: '/workshops/fa-vithitham', label: 'Workshop' },
   { href: '/community', label: 'Community' },
   { href: '/tools', label: 'Tools' },
   { href: '/dashboard', label: 'Dashboard' },

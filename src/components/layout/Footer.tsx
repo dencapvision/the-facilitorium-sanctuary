@@ -50,6 +50,7 @@ export const Footer = () => {
               {[
                 { label: 'Home', href: '/' },
                 { label: 'Course Catalog', href: '/lms' },
+                { label: 'Workshop พิเศษ: Fa วิถีธรรม', href: '/workshops/fa-vithitham' },
                 { label: 'Success Stories', href: '/community' },
                 { label: 'Join FA-OS', href: '/join' },
               ].map((item) => (
