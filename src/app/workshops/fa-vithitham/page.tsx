@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { FaVithithamDetails } from '@/components/workshops/FaVithithamDetails';
 import {
   Sparkles,
   Calendar,
@@ -98,7 +99,7 @@ export default function FaVithithamWorkshopPage() {
       setSeatNumber(data.seatNumber);
       setRemainingSeats(data.remainingSeats);
       setStep('payment');
-      const el = document.getElementById('register-box');
+      const el = document.getElementById('workshop-register-form');
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'เกิดข้อผิดพลาดในการลงทะเบียน');
@@ -209,7 +210,7 @@ export default function FaVithithamWorkshopPage() {
                     ครูเด่น มาสเตอร์ฟา (อนุสรณ์ หนองนา) ผู้อำนวยการสถาบัน CAP Vision Institute
                   </div>
                   <a
-                    href="#register-box"
+                    href="#workshop-register-form"
                     className="px-6 py-3.5 rounded-2xl bg-[#C59B38] text-[#0B1D3A] font-bold text-sm hover:brightness-105 transition text-center shrink-0"
                   >
                     ลงทะเบียนสำรองที่นั่งเลย
@@ -287,7 +288,7 @@ export default function FaVithithamWorkshopPage() {
 
             {/* Right 6 Cols: Registration Form & QR Payment */}
             <div
-              id="register-box"
+              id="workshop-register-form"
               className="lg:col-span-6 scroll-mt-24 bg-white rounded-[28px] border-2 border-[#C59B38]/40 shadow-xl overflow-hidden"
             >
               {/* Step Switcher Header */}
@@ -523,6 +524,15 @@ export default function FaVithithamWorkshopPage() {
               )}
             </div>
           </div>
+
+          {/* Interactive 6-Section Workshop Details */}
+          <FaVithithamDetails
+            onRegisterClick={() => {
+              document
+                .getElementById('workshop-register-form')
+                ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+          />
         </div>
       </div>
 
