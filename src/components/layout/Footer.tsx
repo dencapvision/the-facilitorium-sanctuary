@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Mail, Phone, MapPin, Facebook, Instagram, Youtube, Linkedin, ArrowRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Facebook, Instagram, Youtube, Linkedin, ArrowRight, MessageCircle } from 'lucide-react';
 
 export const Footer = () => {
   return (
@@ -69,7 +69,18 @@ export const Footer = () => {
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-gold shrink-0" />
-                <span>093-223-5919</span>
+                <a href="tel:0932235919" className="hover:text-gold transition-colors">093-223-5919</a>
+              </div>
+              <div className="flex items-center gap-3">
+                <MessageCircle className="w-5 h-5 text-gold shrink-0" />
+                <a
+                  href="https://line.me/R/ti/p/@denmasterfa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-gold transition-colors"
+                >
+                  LINE OA: @denmasterfa
+                </a>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-gold shrink-0" />

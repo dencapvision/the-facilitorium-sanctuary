@@ -1,130 +1,358 @@
-"use client";
+'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-import { supabase } from '@/lib/supabase';
-import { ForumPost, ForumCategory } from '@/types';
-import { 
-  Users, 
-  MessageSquare, 
-  Lightbulb, 
-  BookOpen, 
-  ArrowRight, 
-  Sparkles, 
-  Share2, 
+import { FacilitatorChat } from '@/components/ai/FacilitatorChat';
+import {
+  createCommunityPost,
+  createPostComment,
+  formatAARForCommunityPost,
+  listAARReflections,
+  listCommunityCategories,
+  listCommunityPosts,
+  listPostComments,
+  togglePostReaction,
+} from '@/lib/sanctuary-storage';
+import { AARReflection, ForumCategory, ForumComment, ForumPost } from '@/types';
+import {
+  Users,
+  MessageSquare,
+  Lightbulb,
+  BookOpen,
+  Sparkles,
   MessageCircle,
-  Eye,
   Plus,
-  Loader2
+  Loader2,
+  Award,
+  Mic,
+  Building2,
+  X,
+  Heart,
+  Send,
+  Crown,
+  ArrowRight,
+  FileText,
 } from 'lucide-react';
-import Link from 'next/link';
+
+const FILTER_PILLS = [
+  { slug: 'all', label: 'ทั้งหมด' },
+  { slug: 'aar-reflections', label: 'AAR สะท้อนคิด' },
+  { slug: 'speaking-pitch', label: 'เทคนิคการพูด & Pitch' },
+  { slug: 'mc-stage', label: 'งานพิธีกร & เวที' },
+  { slug: 'leadership', label: 'ภาวะผู้นำ' },
+];
 
 export default function CommunityPage() {
   const [loading, setLoading] = useState(true);
   const [categories, setCategories] = useState<ForumCategory[]>([]);
   const [posts, setPosts] = useState<ForumPost[]>([]);
+  const [activeCategorySlug, setActiveCategorySlug] = useState('all');
+  const [sortBy, setSortBy] = useState<'latest' | 'trending'>('latest');
+
+  // Post Composer Modal
+  const [composerOpen, setComposerOpen] = useState(false);
+  const [postTitle, setPostTitle] = useState('');
+  const [postContent, setPostContent] = useState('');
+  const [postCategoryId, setPostCategoryId] = useState('');
+  const [selectedAarId, setSelectedAarId] = useState<string>('');
+  const [myAars, setMyAars] = useState<AARReflection[]>([]);
+  const [submittingPost, setSubmittingPost] = useState(false);
+  const [composerError, setComposerError] = useState<string | null>(null);
+
+  // Post Detail & Comments Modal
+  const [activePost, setActivePost] = useState<ForumPost | null>(null);
+  const [comments, setComments] = useState<ForumComment[]>([]);
+  const [loadingComments, setLoadingComments] = useState(false);
+  const [newComment, setNewComment] = useState('');
+  const [submittingComment, setSubmittingComment] = useState(false);
+
+  const loadFeed = useCallback(async () => {
+    setLoading(true);
+    const [cats, feed] = await Promise.all([
+      listCommunityCategories(),
+      listCommunityPosts({ categorySlug: activeCategorySlug, sortBy }),
+    ]);
+    setCategories(cats);
+    if (cats.length > 0 && !postCategoryId) {
+      setPostCategoryId(cats[0].id);
+    }
+    setPosts(feed);
+    setLoading(false);
+  }, [activeCategorySlug, sortBy, postCategoryId]);
 
   useEffect(() => {
-    async function fetchCommunityData() {
-      // Fetch Categories
-      const { data: catData } = await supabase.from('forum_categories').select('*');
-      if (catData) setCategories(catData);
+    loadFeed();
+  }, [loadFeed]);
 
-      // Fetch Posts with Author and Category
-      const { data: postData } = await supabase
-        .from('forum_posts')
-        .select(`
-          *,
-          author:users(name, avatar_url),
-          category:forum_categories(title)
-        `)
-        .order('created_at', { ascending: false });
-      
-      if (postData) setPosts(postData);
-      setLoading(false);
+  const openComposer = async () => {
+    setComposerError(null);
+    setComposerOpen(true);
+    const aars = await listAARReflections();
+    setMyAars(aars);
+  };
+
+  const handleImportAar = (aarId: string) => {
+    setSelectedAarId(aarId);
+    const found = myAars.find((a) => a.id === aarId);
+    if (!found) return;
+    const formatted = formatAARForCommunityPost(found);
+    setPostTitle(formatted.title);
+    setPostContent(formatted.content);
+    const aarCat = categories.find((c) => c.slug === 'aar-reflections');
+    if (aarCat) setPostCategoryId(aarCat.id);
+  };
+
+  const handleCreatePost = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setComposerError(null);
+    if (!postTitle.trim() || !postContent.trim()) return;
+    setSubmittingPost(true);
+    try {
+      const targetCatId = postCategoryId || categories[0]?.id;
+      if (!targetCatId) {
+        throw new Error('ยังไม่มีหมวดหมู่ในระบบ กรุณาติดต่อผู้ดูแลระบบ');
+      }
+      await createCommunityPost({
+        category_id: targetCatId,
+        title: postTitle.trim(),
+        content: postContent.trim(),
+        aar_id: selectedAarId || undefined,
+      });
+      setPostTitle('');
+      setPostContent('');
+      setSelectedAarId('');
+      setComposerOpen(false);
+      await loadFeed();
+    } catch (err) {
+      setComposerError(
+        err instanceof Error ? err.message : 'กรุณาเข้าสู่ระบบก่อนโพสต์ข้อความครับ'
+      );
+    } finally {
+      setSubmittingPost(false);
     }
+  };
 
-    fetchCommunityData();
-  }, []);
+  const handleToggleReaction = async (postId: string) => {
+    try {
+      const result = await togglePostReaction(postId);
+      setPosts((prev) =>
+        prev.map((p) =>
+          p.id === postId
+            ? {
+                ...p,
+                has_reacted: result.reacted,
+                sparks_count: Math.max(0, (p.sparks_count ?? 0) + (result.reacted ? 1 : -1)),
+              }
+            : p
+        )
+      );
+      if (activePost?.id === postId) {
+        setActivePost((prev) =>
+          prev
+            ? {
+                ...prev,
+                has_reacted: result.reacted,
+                sparks_count: Math.max(0, (prev.sparks_count ?? 0) + (result.reacted ? 1 : -1)),
+              }
+            : null
+        );
+      }
+    } catch {
+      // User not signed in — prompt via login or ignore silently
+    }
+  };
+
+  const openPostDetail = async (post: ForumPost) => {
+    setActivePost(post);
+    setLoadingComments(true);
+    const data = await listPostComments(post.id);
+    setComments(data);
+    setLoadingComments(false);
+  };
+
+  const handleAddComment = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!activePost || !newComment.trim()) return;
+    setSubmittingComment(true);
+    try {
+      const created = await createPostComment(activePost.id, newComment.trim());
+      setComments((prev) => [...prev, created]);
+      setNewComment('');
+    } catch {
+      // Ignore if unauthenticated
+    } finally {
+      setSubmittingComment(false);
+    }
+  };
 
   const getIcon = (name: string) => {
     switch (name) {
-      case 'Lightbulb': return <Lightbulb className="w-8 h-8" />;
-      case 'BookOpen': return <BookOpen className="w-6 h-6" />;
-      case 'Users': return <Users className="w-6 h-6" />;
-      default: return <MessageSquare className="w-6 h-6" />;
+      case 'Lightbulb':
+        return <Lightbulb className="w-7 h-7" />;
+      case 'BookOpen':
+        return <BookOpen className="w-6 h-6" />;
+      case 'Users':
+        return <Users className="w-6 h-6" />;
+      default:
+        return <MessageSquare className="w-6 h-6" />;
     }
   };
 
   return (
-    <main className="min-h-screen bg-[#FDFDFD] relative selection:bg-gold/30">
+    <main className="min-h-screen bg-[#F8FAFC] relative selection:bg-gold/30">
       <div className="fixed inset-0 sanctuary-grain z-0 opacity-[0.03] pointer-events-none"></div>
-      
+
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 px-8">
+      <section className="relative pt-28 pb-14 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto flex flex-col items-center text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/20 text-gold text-[10px] font-bold tracking-[0.2em] uppercase mb-8">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#C59B38]/10 border border-[#C59B38]/25 text-[#C59B38] text-[10px] font-bold tracking-[0.2em] uppercase mb-6">
             <Sparkles size={14} />
-            The PLC Sanctuary
+            The PLC Sanctuary • Facilitator for Thailand
           </div>
-          <h1 className="text-5xl md:text-7xl font-serif font-black text-royal-blue leading-tight mb-6">
+          <h1 className="text-4xl md:text-6xl font-serif font-black text-[#0F2347] leading-tight mb-5">
             พื้นที่แบ่งปัน <br />
             <span className="gold-text-gradient">ทางปัญญาของวิทยากร</span>
           </h1>
-          <p className="text-xl text-royal-blue/60 max-w-2xl mx-auto font-light leading-relaxed">
-            เชื่อมต่อกับกัลยาณมิตรวิทยากร ร่วมกันสร้างสังคมแห่งการเรียนรู้ (PLC) <br className="hidden md:block" />
-            เพื่อยกระดับขีดความสามารถและสร้างผลกระทบที่ยั่งยืน
+          <p className="text-lg sm:text-xl text-[#0F2347]/65 max-w-2xl mx-auto font-light leading-relaxed">
+            เชื่อมต่อกับกัลยาณมิตรวิทยากร แลกเปลี่ยนบทเรียน AAR และสร้างสังคมแห่งการเรียนรู้ (PLC)
+            เพื่อผลกระทบที่ยั่งยืน
           </p>
         </div>
       </section>
 
-      {/* Categories Bento Grid */}
-      <section className="py-20 px-4 bg-royal-blue/[0.02]">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {categories.map((cat, i) => (
-              <div 
-                key={cat.id} 
-                className="group relative p-8 rounded-[2.5rem] glass-morphism border border-white/40 transition-all duration-500 hover:shadow-premium hover:-translate-y-2 flex flex-col h-full"
-              >
-                <div className="absolute inset-0 bg-gold/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-[2.5rem]"></div>
-                
-                <div className="relative z-10 flex justify-between items-start mb-6">
-                  <div className={`p-4 rounded-2xl bg-royal-blue/5 ${cat.color === 'gold' ? 'text-gold' : 'text-royal-blue'} group-hover:bg-royal-blue group-hover:text-gold transition-all duration-500`}>
-                    {getIcon(cat.icon_name)}
-                  </div>
-                  <span className="px-4 py-1.5 rounded-full bg-gold/10 text-gold border border-gold/20 text-[10px] font-bold tracking-widest uppercase">
-                    PLC SPACE
-                  </span>
-                </div>
-
-                <div className="relative z-10 flex-grow">
-                  <h3 className="text-2xl font-serif font-bold text-royal-blue mb-3 group-hover:text-gold transition-colors">{cat.title}</h3>
-                  <p className="text-royal-blue/50 text-sm leading-relaxed font-light">{cat.description}</p>
-                </div>
-
-                <div className="relative z-10 mt-8 flex items-center gap-2 text-gold font-bold text-xs tracking-widest uppercase translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                  <span>Enter Space</span>
-                  <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                </div>
+      {/* Kru Den Masterfa Profile + VIP Sanctuary Banner */}
+      <section className="px-4 pb-12">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Kru Den Profile Card */}
+          <div className="lg:col-span-7 bg-[#0B1D3A] text-white rounded-[28px] p-6 sm:p-8 border border-[#C59B38]/30 shadow-xl flex flex-col justify-between gap-6">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+              <div className="w-20 h-20 rounded-2xl bg-[#C59B38]/20 border-2 border-[#C59B38] flex items-center justify-center text-[#C59B38] font-serif font-black text-2xl shrink-0">
+                ครูเด่น
               </div>
-            ))}
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#C59B38]">
+                  Master Facilitator &amp; Founder
+                </span>
+                <h2 className="text-2xl font-serif font-bold mt-0.5">
+                  ครูเด่น มาสเตอร์ฟา (Den Masterfa)
+                </h2>
+                <p className="text-xs sm:text-sm text-white/75 mt-1">
+                  ผู้ก่อตั้ง CAP Vision Institute &amp; โรงเรียนวิทยากร The FACILITORIUM
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-3 pt-4 border-t border-white/10">
+              <div className="bg-white/5 rounded-2xl p-3.5 text-center">
+                <Award className="w-5 h-5 text-[#C59B38] mx-auto mb-1" />
+                <div className="font-serif font-bold text-lg">18+ ปี</div>
+                <div className="text-[10px] text-white/60">ประสบการณ์วิทยากร</div>
+              </div>
+              <div className="bg-white/5 rounded-2xl p-3.5 text-center">
+                <Mic className="w-5 h-5 text-[#C59B38] mx-auto mb-1" />
+                <div className="font-serif font-bold text-lg">1,000+</div>
+                <div className="text-[10px] text-white/60">เวทีระดับประเทศ</div>
+              </div>
+              <div className="bg-white/5 rounded-2xl p-3.5 text-center">
+                <Building2 className="w-5 h-5 text-[#C59B38] mx-auto mb-1" />
+                <div className="font-serif font-bold text-lg">100+</div>
+                <div className="text-[10px] text-white/60">องค์กรพันธมิตร</div>
+              </div>
+            </div>
+          </div>
+
+          {/* VIP Sanctuary Banner */}
+          <div className="lg:col-span-5 bg-white rounded-[28px] p-6 sm:p-8 border border-[#0F2347]/10 shadow-sm flex flex-col justify-between gap-5">
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-[#C59B38]/15 text-[#C59B38] px-3 py-1 rounded-full">
+                <Crown size={13} /> VIP Sanctuary Access
+              </span>
+              <h3 className="text-2xl font-serif font-bold text-[#0F2347]">
+                เข้าร่วมวง PLC Mastermind &amp; Case Study Vault
+              </h3>
+              <p className="text-xs sm:text-sm text-[#0F2347]/65 leading-relaxed">
+                สมาชิก VIP (฿590/เดือน) เข้าถึง AI Coach &quot;Wise Brother&quot; 24 ชม., คลังกรณีศึกษาจริง,
+                และการดูแลใกล้ชิดผ่าน LINE
+              </p>
+            </div>
+            <Link
+              href="/membership"
+              className="w-full py-3.5 px-5 rounded-2xl bg-[#0F2347] text-[#C59B38] font-bold text-sm flex items-center justify-center gap-2 hover:bg-[#0B1D3A] transition"
+            >
+              ดูสิทธิพิเศษ VIP Membership <ArrowRight size={16} />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Collaboration CTA */}
-      <div className="max-w-7xl mx-auto px-4 -mt-12 relative z-10">
-        <div className="bg-royal-blue rounded-3xl p-10 flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-gold/10 blur-[100px] rounded-full -mr-32 -mt-32"></div>
-          <div className="relative z-10">
-            <h2 className="text-2xl md:text-3xl font-serif font-bold text-white mb-2">มีไอเดียหรือเคสการสอนที่น่าสนใจ?</h2>
-            <p className="text-white/60 font-sans">ร่วมเป็นส่วนหนึ่งในการสร้างสังคมแห่งการแบ่งปันกับเรา</p>
+      {/* Categories Bento Grid (if present in DB) */}
+      {categories.length > 0 && (
+        <section className="py-8 px-4">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {categories.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setActiveCategorySlug(cat.slug)}
+                  className={`text-left group p-6 rounded-[24px] border transition-all duration-300 flex flex-col justify-between ${
+                    activeCategorySlug === cat.slug
+                      ? 'bg-[#0F2347] text-white border-[#C59B38] shadow-lg'
+                      : 'bg-white text-[#0F2347] border-[#0F2347]/10 hover:border-[#C59B38]/50'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <div
+                      className={`p-3 rounded-xl ${
+                        activeCategorySlug === cat.slug
+                          ? 'bg-[#C59B38]/20 text-[#C59B38]'
+                          : 'bg-[#0F2347]/5 text-[#0F2347]'
+                      }`}
+                    >
+                      {getIcon(cat.icon_name)}
+                    </div>
+                    <span className="text-[10px] font-bold uppercase tracking-widest opacity-60">
+                      PLC Space
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className="font-serif font-bold text-lg">{cat.title}</h3>
+                    <p
+                      className={`text-xs mt-1 line-clamp-2 ${
+                        activeCategorySlug === cat.slug ? 'text-white/70' : 'text-[#0F2347]/60'
+                      }`}
+                    >
+                      {cat.description}
+                    </p>
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
-          <button className="relative z-10 px-8 py-4 bg-gold text-royal-blue font-bold rounded-2xl shadow-xl hover:bg-white transition-all flex items-center gap-3 active:scale-95">
+        </section>
+      )}
+
+      {/* Collaboration CTA */}
+      <div className="max-w-7xl mx-auto px-4 pt-6 relative z-10">
+        <div className="bg-[#0F2347] rounded-[28px] p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#C59B38]/10 blur-[100px] rounded-full -mr-32 -mt-32"></div>
+          <div className="relative z-10">
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-white mb-1.5">
+              มีไอเดีย บทเรียน AAR หรือเคสการสอนที่น่าสนใจ?
+            </h2>
+            <p className="text-white/70 text-sm">
+              แบ่งปันเข้าสู่วงสุนทรียสนทนา หรือดึงข้อมูลจาก AAR Card ของคุณได้ทันที
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={openComposer}
+            className="relative z-10 px-7 py-4 bg-[#C59B38] text-[#0B1D3A] font-bold rounded-2xl shadow-xl hover:brightness-105 transition-all flex items-center gap-2.5 shrink-0"
+          >
             <Plus size={20} />
             แบ่งปันเรื่องราวของคุณ
           </button>
@@ -132,88 +360,336 @@ export default function CommunityPage() {
       </div>
 
       {/* Discussion Feed */}
-      <section className="py-24 px-4">
-        <div className="max-w-4xl mx-auto">
-          <div className="flex items-center justify-between mb-12">
-            <h3 className="text-2xl font-serif font-bold text-royal-blue flex items-center gap-3">
-              <MessageSquare className="text-gold" /> Dialogue Feed
-            </h3>
-            <div className="text-xs font-bold text-royal-blue/40 uppercase tracking-widest flex gap-6">
-              <button className="text-gold border-b-2 border-gold pb-1 font-black">Latest</button>
-              <button className="hover:text-royal-blue transition-colors">Trending</button>
-              <button className="hover:text-royal-blue transition-colors">Cases</button>
+      <section className="py-16 px-4">
+        <div className="max-w-5xl mx-auto space-y-8">
+          {/* Filter Pills & Sort */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-2">
+              {FILTER_PILLS.map((pill) => (
+                <button
+                  key={pill.slug}
+                  type="button"
+                  onClick={() => setActiveCategorySlug(pill.slug)}
+                  className={`px-4 py-2 rounded-full text-xs font-bold transition ${
+                    activeCategorySlug === pill.slug
+                      ? 'bg-[#0F2347] text-[#C59B38] shadow-sm'
+                      : 'bg-white text-[#0F2347]/70 border border-[#0F2347]/10 hover:bg-[#0F2347]/5'
+                  }`}
+                >
+                  {pill.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="text-xs font-bold text-[#0F2347]/45 uppercase tracking-widest flex gap-5 self-start md:self-auto">
+              <button
+                type="button"
+                onClick={() => setSortBy('latest')}
+                className={
+                  sortBy === 'latest'
+                    ? 'text-[#C59B38] border-b-2 border-[#C59B38] pb-1 font-black'
+                    : 'hover:text-[#0F2347] transition-colors'
+                }
+              >
+                Latest
+              </button>
+              <button
+                type="button"
+                onClick={() => setSortBy('trending')}
+                className={
+                  sortBy === 'trending'
+                    ? 'text-[#C59B38] border-b-2 border-[#C59B38] pb-1 font-black'
+                    : 'hover:text-[#0F2347] transition-colors'
+                }
+              >
+                Trending
+              </button>
             </div>
           </div>
 
-          <div className="space-y-8">
+          <div className="space-y-6">
             {loading ? (
               <div className="py-20 text-center">
-                <Loader2 className="animate-spin text-gold mx-auto mb-4" size={40} />
-                <p className="text-royal-blue/40 font-serif">กำลังรวมพลังความคิด...</p>
+                <Loader2 className="animate-spin text-[#C59B38] mx-auto mb-4" size={40} />
+                <p className="text-[#0F2347]/50 font-serif">กำลังรวมพลังความคิด...</p>
               </div>
-            ) : posts.length > 0 ? posts.map((post) => (
-              <div key={post.id} className="group p-8 rounded-[2rem] bg-white border border-charcoal/5 hover:border-gold/30 hover:shadow-premium transition-all duration-500">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 rounded-full border-2 border-gold/20 bg-royal-blue/5 flex items-center justify-center text-royal-blue font-bold overflow-hidden">
-                    {post.author?.avatar_url ? <img src={post.author.avatar_url} alt={post.author.name} /> : post.author?.name?.[0]}
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-royal-blue flex items-center gap-2">
-                      {post.author?.name}
-                    </h4>
-                    <p className="text-[10px] text-charcoal/40 font-bold uppercase tracking-widest">
-                      {new Date(post.created_at).toLocaleDateString('th-TH')}
+            ) : posts.length > 0 ? (
+              posts.map((post) => {
+                const authorName = post.author_name || post.author?.name || 'Sanctuary Member';
+                const authorAvatar = post.author_avatar || post.author?.avatar_url;
+                return (
+                  <div
+                    key={post.id}
+                    className="group p-6 sm:p-8 rounded-[28px] bg-white border border-[#0F2347]/10 hover:border-[#C59B38]/40 hover:shadow-premium transition-all duration-300"
+                  >
+                    <div className="flex items-center justify-between gap-4 mb-4">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-11 h-11 rounded-full border-2 border-[#C59B38]/30 bg-[#0F2347]/5 flex items-center justify-center text-[#0F2347] font-bold overflow-hidden">
+                          {authorAvatar ? (
+                            <img
+                              src={authorAvatar}
+                              alt={authorName}
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            authorName.charAt(0)
+                          )}
+                        </div>
+                        <div>
+                          <div className="font-bold text-sm text-[#0F2347]">{authorName}</div>
+                          <div className="text-[11px] text-[#0F2347]/45">
+                            {new Date(post.created_at).toLocaleDateString('th-TH', {
+                              day: 'numeric',
+                              month: 'short',
+                              year: 'numeric',
+                            })}
+                          </div>
+                        </div>
+                      </div>
+                      {post.category?.title && (
+                        <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#C59B38]/10 text-[#C59B38]">
+                          {post.category.title}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="font-serif font-bold text-xl text-[#0F2347] mb-2">
+                      {post.title}
+                    </h3>
+                    <p className="text-sm text-[#0F2347]/75 whitespace-pre-line leading-relaxed line-clamp-4">
+                      {post.content}
                     </p>
-                  </div>
-                  <div className="ml-auto">
-                    <span className="px-3 py-1 bg-royal-blue/5 text-royal-blue/60 rounded-full text-[9px] font-black uppercase tracking-widest">
-                      {post.tag || 'General'}
-                    </span>
-                  </div>
-                </div>
 
-                <div className="space-y-4">
-                  <h3 className="text-xl font-serif font-bold text-royal-blue leading-tight group-hover:text-gold transition-colors">
-                    {post.title}
-                  </h3>
-                  <p className="text-sm text-charcoal/60 leading-relaxed line-clamp-2 italic">
-                    "{post.content.substring(0, 150)}..."
-                  </p>
-                </div>
-
-                <div className="mt-8 pt-6 border-t border-charcoal/5 flex items-center justify-between">
-                  <div className="flex items-center gap-6">
-                    <div className="flex items-center gap-2 text-charcoal/40 group/stat hover:text-gold transition-colors cursor-pointer">
-                      <Eye size={16} />
-                      <span className="text-[11px] font-bold">{post.views_count}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-charcoal/40 group/stat hover:text-red-400 transition-colors cursor-pointer">
-                      <Sparkles size={16} />
-                      <span className="text-[11px] font-bold">{post.sparks_count}</span>
+                    <div className="mt-6 pt-4 border-t border-[#0F2347]/10 flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleReaction(post.id)}
+                          className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl transition ${
+                            post.has_reacted
+                              ? 'bg-[#C59B38]/20 text-[#C59B38]'
+                              : 'bg-[#F8FAFC] text-[#0F2347]/60 hover:text-[#C59B38]'
+                          }`}
+                        >
+                          <Heart
+                            size={15}
+                            className={post.has_reacted ? 'fill-[#C59B38]' : ''}
+                          />
+                          <span>Resonance ({post.sparks_count ?? 0})</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openPostDetail(post)}
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F2347]/65 hover:text-[#0F2347] transition"
+                        >
+                          <MessageCircle size={15} />
+                          <span>แสดงความคิดเห็น</span>
+                        </button>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => openPostDetail(post)}
+                        className="text-xs font-bold text-[#C59B38] hover:underline"
+                      >
+                        อ่านฉบับเต็ม →
+                      </button>
                     </div>
                   </div>
-                  <button className="flex items-center gap-2 text-[10px] font-black text-gold uppercase tracking-[0.2em] hover:translate-x-1 transition-transform">
-                    Read More <ArrowRight size={14} />
-                  </button>
-                </div>
-              </div>
-            )) : (
-              <div className="py-20 text-center bg-white rounded-[2rem] border border-dashed border-royal-blue/10">
-                <p className="text-royal-blue/40 italic">ยังไม่มีบทสนทนาในขณะนี้ เริ่มต้นแบ่งปันเรื่องราวของคุณได้เลย</p>
+                );
+              })
+            ) : (
+              <div className="bg-white rounded-[28px] p-12 text-center border border-[#0F2347]/10">
+                <MessageSquare size={40} className="mx-auto text-[#0F2347]/20 mb-3" />
+                <p className="font-serif font-bold text-[#0F2347]">
+                  ยังไม่มีโพสต์ในหมวดหมู่นี้ มาเริ่มต้นแบ่งปันกันเถอะ!
+                </p>
+                <button
+                  type="button"
+                  onClick={openComposer}
+                  className="mt-4 px-5 py-2.5 rounded-xl bg-[#0F2347] text-[#C59B38] text-xs font-bold"
+                >
+                  เขียนโพสต์แรก
+                </button>
               </div>
             )}
           </div>
-
-          {!loading && posts.length > 0 && (
-            <div className="mt-16 text-center">
-               <button className="px-10 py-4 rounded-2xl border border-royal-blue/10 text-royal-blue font-bold hover:bg-royal-blue hover:text-gold transition-all shadow-sm">
-                 Load More Wisdom
-               </button>
-            </div>
-          )}
         </div>
       </section>
 
+      {/* Post Composer Modal */}
+      {composerOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1D3A]/80 backdrop-blur-sm p-4 overflow-y-auto">
+          <div className="bg-white rounded-[28px] max-w-xl w-full overflow-hidden shadow-2xl border border-[#0F2347]/10 my-8">
+            <div className="bg-[#0F2347] text-white p-6 relative">
+              <button
+                type="button"
+                onClick={() => setComposerOpen(false)}
+                aria-label="ปิดหน้าต่าง"
+                className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center"
+              >
+                <X size={16} />
+              </button>
+              <span className="text-xs font-bold text-[#C59B38] uppercase tracking-wider">
+                The PLC Sanctuary
+              </span>
+              <h3 className="font-serif text-xl font-bold mt-1">แบ่งปันเข้าสู่วงสุนทรียสนทนา</h3>
+            </div>
+
+            <form onSubmit={handleCreatePost} className="p-6 space-y-4">
+              {myAars.length > 0 && (
+                <div className="p-3.5 rounded-2xl bg-[#C59B38]/10 border border-[#C59B38]/30 space-y-2">
+                  <label className="flex items-center gap-1.5 text-xs font-bold text-[#0F2347]">
+                    <FileText size={14} className="text-[#C59B38]" /> นำเข้าจาก AAR Card ของคุณ
+                  </label>
+                  <select
+                    value={selectedAarId}
+                    onChange={(e) => handleImportAar(e.target.value)}
+                    className="w-full bg-white border border-[#0F2347]/15 rounded-xl px-3 py-2 text-xs text-[#0F2347]"
+                  >
+                    <option value="">-- เลือก AAR ที่ต้องการแชร์ (ไม่บังคับ) --</option>
+                    {myAars.map((a) => (
+                      <option key={a.id} value={a.id}>
+                        {a.session_title} ({a.framework})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              <div>
+                <label className="block text-xs font-bold text-[#0F2347] mb-1">หมวดหมู่</label>
+                <select
+                  value={postCategoryId}
+                  onChange={(e) => setPostCategoryId(e.target.value)}
+                  className="w-full bg-[#F8FAFC] border border-[#0F2347]/15 rounded-xl px-3.5 py-2.5 text-sm text-[#0F2347]"
+                >
+                  {categories.map((cat) => (
+                    <option key={cat.id} value={cat.id}>
+                      {cat.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-[#0F2347] mb-1">หัวข้อ *</label>
+                <input
+                  type="text"
+                  required
+                  value={postTitle}
+                  onChange={(e) => setPostTitle(e.target.value)}
+                  placeholder="สรุปประเด็นสำคัญหรือชื่อบทเรียน..."
+                  className="w-full bg-[#F8FAFC] border border-[#0F2347]/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C59B38]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-[#0F2347] mb-1">เนื้อหา *</label>
+                <textarea
+                  rows={5}
+                  required
+                  value={postContent}
+                  onChange={(e) => setPostContent(e.target.value)}
+                  placeholder="แบ่งปันสิ่งที่ได้เรียนรู้ เทคนิคที่ทดลองใช้ หรือคำถามชวนคิด..."
+                  className="w-full bg-[#F8FAFC] border border-[#0F2347]/15 rounded-xl p-3 text-sm focus:outline-none focus:border-[#C59B38]"
+                />
+              </div>
+
+              {composerError && (
+                <p className="text-xs text-red-600 font-medium">{composerError}</p>
+              )}
+
+              <button
+                type="submit"
+                disabled={submittingPost}
+                className="w-full py-3 rounded-xl bg-[#0F2347] text-[#C59B38] font-bold text-sm hover:bg-[#0B1D3A] transition disabled:opacity-50"
+              >
+                {submittingPost ? 'กำลังเผยแพร่...' : 'เผยแพร่เข้าสู่ Community'}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Post Detail & Comments Modal */}
+      {activePost && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1D3A]/80 backdrop-blur-sm p-4 overflow-y-auto">
+          <div className="bg-white rounded-[28px] max-w-2xl w-full overflow-hidden shadow-2xl border border-[#0F2347]/10 my-8">
+            <div className="bg-[#0F2347] text-white p-6 relative">
+              <button
+                type="button"
+                onClick={() => setActivePost(null)}
+                aria-label="ปิดหน้าต่าง"
+                className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center"
+              >
+                <X size={16} />
+              </button>
+              <span className="text-xs font-bold text-[#C59B38]">
+                {activePost.category?.title || 'PLC Dialogue'}
+              </span>
+              <h3 className="font-serif text-xl sm:text-2xl font-bold mt-1 pr-8">
+                {activePost.title}
+              </h3>
+            </div>
+
+            <div className="p-6 space-y-6 max-h-[70vh] overflow-y-auto">
+              <p className="text-sm text-[#0F2347]/85 whitespace-pre-line leading-relaxed">
+                {activePost.content}
+              </p>
+
+              <div className="pt-4 border-t border-[#0F2347]/10 space-y-4">
+                <h4 className="font-serif font-bold text-base text-[#0F2347]">
+                  ความคิดเห็น ({comments.length})
+                </h4>
+
+                {loadingComments ? (
+                  <div className="py-4 text-center text-xs text-[#0F2347]/50">กำลังโหลด...</div>
+                ) : comments.length > 0 ? (
+                  <div className="space-y-3">
+                    {comments.map((c) => (
+                      <div
+                        key={c.id}
+                        className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#0F2347]/5 space-y-1"
+                      >
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-bold text-[#0F2347]">
+                            {c.author_name || c.author?.name || 'Sanctuary Member'}
+                          </span>
+                          <span className="text-[10px] text-[#0F2347]/45">
+                            {new Date(c.created_at).toLocaleDateString('th-TH')}
+                          </span>
+                        </div>
+                        <p className="text-xs text-[#0F2347]/80 whitespace-pre-line">{c.content}</p>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-xs text-[#0F2347]/45 italic">ยังไม่มีความคิดเห็น</p>
+                )}
+
+                <form onSubmit={handleAddComment} className="flex gap-2 pt-2">
+                  <input
+                    type="text"
+                    value={newComment}
+                    onChange={(e) => setNewComment(e.target.value)}
+                    placeholder="ร่วมแลกเปลี่ยนมุมมองของคุณ..."
+                    className="flex-1 bg-[#F8FAFC] border border-[#0F2347]/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C59B38]"
+                  />
+                  <button
+                    type="submit"
+                    disabled={submittingComment || !newComment.trim()}
+                    className="px-4 py-2.5 rounded-xl bg-[#0F2347] text-[#C59B38] font-bold text-xs inline-flex items-center gap-1.5 disabled:opacity-50"
+                  >
+                    <Send size={14} /> ส่ง
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <FacilitatorChat />
       <Footer />
     </main>
   );
