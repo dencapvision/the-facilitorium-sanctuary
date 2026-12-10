@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE FACILITORIUM | FA-OS System — Community & Learning HUB</title>
+    <!-- Google Fonts: Prompt (UI/Headers), Sarabun (Body), Cinzel (Editorial Serif Crest) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Prompt:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royal: {
+                            950: '#071327',
+                            900: '#0B1D3A',
+                            850: '#0F2347',
+                            800: '#132D58',
+                            700: '#1E3F75',
+                        },
+                        gold: {
+                            700: '#9A7422',
+                            600: '#B58B2E',
+                            500: '#C59B38',
+                            400: '#DDB756',
+                            300: '#EBD082',
+                            100: '#FBF5E4',
+                            50: '#FDFBF4',
+                        },
+                        bronze: {
+                            700: '#5C4D33',
+                            600: '#6B5B3E',
+                            500: '#7D6B4B',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Prompt', 'sans-serif'],
+                        body: ['Sarabun', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #F8FAFC;
+            background-image: radial-gradient(#E2E8F0 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+            color: #0F2347;
+        }
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Prompt', sans-serif;
+        }
+        .font-crest {
+            font-family: 'Cinzel', serif;
+        }
+        /* Subtle Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8FAFC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C59B38;
+        }
+        /* Golden Top Spotlight Rays for Hero Crest */
+        .sanctuary-rays {
+            background: radial-gradient(ellipse 55% 65% at 50% 0%, rgba(221, 183, 86, 0.28) 0%, rgba(197, 155, 56, 0.08) 45%, rgba(11, 29, 58, 0) 80%);
+        }
+        /* Floating White Pill Shadow matching screenshot */
+        .pill-header-shadow {
+            box-shadow: 0 10px 30px -5px rgba(15, 35, 71, 0.06), 0 4px 12px -2px rgba(15, 35, 71, 0.03);
+        }
+        .hero-card-shadow {
+            box-shadow: 0 25px 50px -12px rgba(11, 29, 58, 0.28);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-100 selection:text-royal-850 pb-20">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-24 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 1. FLOATING WHITE PILL TOP NAVIGATION BAR (EXACT MATCH TO SCREENSHOT) -->
+    <header class="sticky top-3 z-40 px-3 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto bg-white/95 backdrop-blur-md border border-slate-100/90 rounded-[22px] pill-header-shadow px-4 sm:px-7 py-3">
+            <div class="flex items-center justify-between">
+                <!-- Left Brand Crest & Typography -->
+                <a href="#top" class="flex items-center gap-3.5 group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white border border-slate-100 shadow-sm flex items-center justify-center p-1.5 group-hover:border-gold-400/60 transition">
+                        <img src="https://res.cloudinary.com/dmo4kq7ej/image/upload/v1796829539/Logo_The_Facilitorium_dpnbrh.png"
+                             alt="The Facilitorium Logo"
+                             class="w-full h-full object-contain"
+                             onerror="this.src='https://placehold.co/48x48/0F2347/C59B38?text=TF'">
+                    </div>
+                    <div class="leading-none">
+                        <div class="font-heading font-bold text-base sm:text-xl tracking-tight">
+                            <span class="text-royal-850">THE</span>
+                            <span class="text-gold-500 ml-1">FACILITORIUM</span>
+                        </div>
+                        <div class="font-heading font-semibold text-[10px] sm:text-[11px] text-gold-600 tracking-[0.26em] uppercase mt-1">
+                            FA-OS SYSTEM
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Center Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-heading font-medium text-royal-850/80">
+                    <a href="#exploration" class="hover:text-gold-600 transition py-1">Exploration</a>
+                    <a href="#academy" class="hover:text-gold-600 transition py-1">Academy (4+1)</a>
+                    <a href="#tools" class="hover:text-gold-600 transition py-1 flex items-center gap-1.5">
+                        <span>Tools</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
+                    </a>
+                    <a href="#community" class="hover:text-gold-600 transition py-1">Community</a>
+                    <a href="#pricing" class="hover:text-gold-600 transition py-1">Pricing</a>
+                </nav>
+
+                <!-- Right Action Buttons & Hamburger Icon -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <button onclick="openBookingModal('เข้าสู่ระบบ FA-OS / สมัครสมาชิก Sanctuary')"
+                            class="hidden sm:inline-flex items-center gap-2 bg-royal-850 hover:bg-royal-800 text-white font-heading font-medium text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition">
+                        <span class="text-gold-400">✦</span>
+                        <span>Join Sanctuary</span>
+                    </button>
+                    <button id="menu-toggle-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu"
+                            class="p-2.5 rounded-xl text-royal-850 hover:bg-slate-100 transition flex items-center justify-center">
+                        <i data-lucide="menu" class="w-6 h-6 stroke-[2.2]"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Expandable Navigation Drawer (Works for both mobile & desktop quick menu) -->
+            <div id="mobile-menu" class="hidden mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 font-heading text-xs sm:text-sm">
+                <a href="#exploration" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-gold-50 text-royal-850 hover:text-gold-700 font-medium flex items-center gap-2">
+                    <i data-lucide="compass" class="w-4 h-4 text-gold-500"></i> Exploration & Quick Starts
+                </a>
+                <a href="#academy" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-gold-50 text-royal-850 hover:text-gold-700 font-medium flex items-center gap-2">
+                    <i data-lucide="graduation-cap" class="w-4 h-4 text-gold-500"></i> Academy 4+1 Levels
+                </a>
+                <a href="#tools" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-gold-50 text-royal-850 hover:text-gold-700 font-medium flex items-center gap-2">
+                    <i data-lucide="layout-grid" class="w-4 h-4 text-gold-500"></i> Template 9 ช่อง Builder
+                </a>
+                <a href="#community" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-gold-50 text-royal-850 hover:text-gold-700 font-medium flex items-center gap-2">
+                    <i data-lucide="users" class="w-4 h-4 text-gold-500"></i> Sanctuary & ครูเด่น
+                </a>
+                <a href="#pricing" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl bg-royal-850 text-white font-medium flex items-center justify-center gap-2">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-gold-400"></i> แพ็กเกจ & สมัครเรียน
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO BANNER CARD (EXACT ARCHITECTURAL & VISUAL MATCH TO SCREENSHOT) -->
+    <section id="top" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+        <div class="relative rounded-[28px] overflow-hidden bg-royal-900 hero-card-shadow border border-royal-800/80 text-white">
+
+            <!-- PART A: TOP CREST SECTION WITH GOLDEN RAYS & CENTERED EMBLEM -->
+            <div class="relative pt-10 pb-8 sm:pt-12 sm:pb-10 px-6 text-center sanctuary-rays bg-gradient-to-b from-royal-950 via-royal-900 to-royal-850">
+                <!-- Subtle Diagonal Sunbeam Overlay -->
+                <div class="absolute inset-0 opacity-30 pointer-events-none"
+                     style="background: conic-gradient(from 155deg at 50% -10%, transparent 0deg, rgba(221,183,86,0.35) 18deg, transparent 36deg, rgba(221,183,86,0.25) 52deg, transparent 70deg);"></div>
+
+                <div class="relative z-10 flex flex-col items-center">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-royal-950/60 border border-gold-400/35 p-2.5 shadow-xl shadow-black/40 backdrop-blur-sm flex items-center justify-center">
+                        <img src="https://res.cloudinary.com/dmo4kq7ej/image/upload/v1796829539/Logo_The_Facilitorium_dpnbrh.png"
+                             alt="The Facilitorium Emblem"
+                             class="w-full h-full object-contain drop-shadow-[0_4px_12px_rgba(197,155,56,0.45)]"
+                             onerror="this.src='https://placehold.co/96x96/0B1D3A/C59B38?text=TF'">
+                    </div>
+                    <div class="font-crest text-lg sm:text-2xl tracking-[0.18em] text-gold-300/95 mt-4 font-semibold uppercase">
+                        THE FACILITORIUM
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART B: MIDDLE PANORAMIC SANCTUARY INTERIOR BAND -->
+            <div class="relative h-56 sm:h-72 md:h-80 w-full overflow-hidden border-y border-gold-400/20">
+                <img src="https://res.cloudinary.com/dmo4kq7ej/image/upload/v1786514258/CFD69FA1-EC97-4DAF-9224-584A091F6BD6_zapxnn.png"
+                     alt="The Facilitorium Sanctuary Interior"
+                     class="w-full h-full object-cover object-center scale-[1.01]"
+                     onerror="this.src='https://placehold.co/1200x420/132D58/C59B38?text=The+Facilitorium+Sanctuary'">
+                <!-- Soft vignette for seamless transition into top & bottom navy bands -->
+                <div class="absolute inset-0 bg-gradient-to-b from-royal-900/45 via-transparent to-royal-900/80"></div>
+
+                <!-- Floating "✨ ESTABLISHED 2024" Bronze-Gold Pill Badge overlapping bottom-left -->
+                <div class="absolute bottom-4 left-5 sm:bottom-6 sm:left-10 z-20">
+                    <div class="inline-flex items-center gap-2 bg-bronze-600/90 backdrop-blur-md border border-gold-300/35 text-gold-100 px-4 py-1.5 rounded-full shadow-lg">
+                        <span class="text-gold-300 text-xs">✨</span>
+                        <span class="font-heading font-semibold text-[11px] sm:text-xs tracking-[0.2em] uppercase">ESTABLISHED 2024</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART C: BOTTOM ROYAL NAVY BASE WITH NEURAL NETWORK LINES & HERO COPY -->
+            <div class="relative bg-gradient-to-br from-royal-900 via-royal-850 to-royal-800 px-6 py-8 sm:px-10 sm:py-10 overflow-hidden">
+                <!-- Decorative Golden Neural Network SVG Pattern (Left & Right Corners matching screenshot) -->
+                <svg class="absolute inset-y-0 left-0 h-full w-64 text-gold-300/15 pointer-events-none" viewBox="0 0 260 260" fill="none">
+                    <circle cx="40" cy="60" r="3" fill="currentColor"/>
+                    <circle cx="120" cy="40" r="2.5" fill="currentColor"/>
+                    <circle cx="95" cy="130" r="4" fill="currentColor"/>
+                    <circle cx="30" cy="190" r="3" fill="currentColor"/>
+                    <circle cx="165" cy="180" r="2.5" fill="currentColor"/>
+                    <circle cx="210" cy="95" r="2" fill="currentColor"/>
+                    <path d="M-10 20 L40 60 L120 40 L210 95 M40 60 L95 130 L30 190 M95 130 L165 180 L240 240 M120 40 L95 130 M30 190 L-10 230" stroke="currentColor" stroke-width="1"/>
+                </svg>
+                <svg class="absolute inset-y-0 right-0 h-full w-72 text-gold-300/15 pointer-events-none" viewBox="0 0 280 260" fill="none">
+                    <circle cx="220" cy="55" r="3" fill="currentColor"/>
+                    <circle cx="150" cy="90" r="2.5" fill="currentColor"/>
+                    <circle cx="195" cy="155" r="4" fill="currentColor"/>
+                    <circle cx="245" cy="210" r="3" fill="currentColor"/>
+                    <circle cx="110" cy="195" r="2.5" fill="currentColor"/>
+                    <path d="M290 25 L220 55 L150 90 L90 45 M220 55 L195 155 L245 210 M195 155 L110 195 L40 250 M150 90 L195 155" stroke="currentColor" stroke-width="1"/>
+                </svg>
+
+                <div class="relative z-10 max-w-5xl mx-auto">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+                        <div class="space-y-3">
+                            <!-- Main Title Matching Screenshot -->
+                            <h1 class="font-heading font-bold text-4xl sm:text-5xl lg:text-[54px] leading-none tracking-tight">
+                                <span class="text-white">The</span>
+                                <span class="text-gold-400 ml-1.5">Facilitorium</span>
+                            </h1>
+                            <!-- Spaced Uppercase Subtitle -->
+                            <p class="font-heading font-medium text-xs sm:text-sm md:text-base text-gold-300/90 tracking-[0.28em] sm:tracking-[0.34em] uppercase pt-1">
+                                FACILITATION OPERATING SYSTEM
+                            </p>
+                            <!-- Thai Positioning Copy -->
+                            <p class="text-slate-200 text-sm sm:text-base md:text-lg max-w-2xl pt-2 leading-relaxed">
+                                <strong class="text-white">ปลุกพลังวิทยากร ผู้สร้างการเปลี่ยนแปลง</strong> — พื้นที่ศักดิ์สิทธิ์สำหรับการบ่มเพาะนักสื่อสาร วิทยากร และผู้นำองค์กร ผ่าน <span class="text-gold-300 font-medium">CAP Communication Mastery Pathway (4+1 Levels)</span> โดย <strong class="text-white">ครูเด่น มาสเตอร์ฟา</strong>
+                            </p>
+                        </div>
+
+                        <!-- Dual CTA Buttons -->
+                        <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 shrink-0">
+                            <button onclick="openBookingModal('สมัครเข้าสู่ระบบ FA-OS / เข้าร่วม Sanctuary')"
+                                    class="bg-gold-500 hover:bg-gold-400 text-royal-950 font-heading font-bold text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-gold-500/25 transition flex items-center justify-center gap-2">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                <span>สมัครเข้าสู่ระบบ FA-OS</span>
+                            </button>
+                            <a href="#academy"
+                               class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-heading font-medium text-sm px-6 py-3.5 rounded-2xl transition flex items-center justify-center gap-2">
+                                <span>สำรวจหลักสูตร 4+1 ระดับ</span>
+                                <i data-lucide="arrow-down-right" class="w-4 h-4 text-gold-400"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Philosophy & Trust Strip inside Hero -->
+                    <div class="mt-8 pt-6 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs sm:text-sm">
+                        <div class="flex items-center gap-2.5 text-gold-300 font-heading">
+                            <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                            <span>“สภาวะสำคัญกว่าความรู้ แค่นิ่งดูก็รู้เอง — Transform People, Transform Organization”</span>
+                        </div>
+                        <div class="flex items-center gap-5 text-slate-300 font-heading">
+                            <span><strong class="text-white">18+</strong> ปีประสบการณ์</span>
+                            <span><strong class="text-white">1,000+</strong> เวที</span>
+                            <span><strong class="text-white">100+</strong> องค์กรชั้นนำ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. WHY THE FACILITORIUM & FREE EXPERIENCE (EXPLORATION) -->
+    <section id="exploration" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+        <!-- Why The Facilitorium: 4 Pillars -->
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="text-xs font-heading font-semibold uppercase tracking-widest text-gold-600 bg-gold-50 px-3.5 py-1 rounded-full border border-gold-200">
+                Why The Facilitorium?
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-royal-850 mt-3">ระบบนิเวศการเรียนรู้สำหรับนักสื่อสารและกระบวนกรยุคใหม่</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+            <div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-md hover:border-gold-300 transition">
+                <div class="w-11 h-11 rounded-2xl bg-royal-850 text-gold-400 flex items-center justify-center mb-4">
+                    <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-heading font-bold text-base text-royal-850">Knowledge Library</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">เข้าถึงคลังวิดีโอ บทความเชิงลึก และศาสตร์ CAP Theory + DMF Framework ที่หาไม่ได้จากที่อื่น</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-md hover:border-gold-300 transition">
+                <div class="w-11 h-11 rounded-2xl bg-gold-500 text-white flex items-center justify-center mb-4">
+                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-heading font-bold text-base text-royal-850">Advanced Tools</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">เครื่องมือ Facilitation, Template 9 ช่อง, Brainwave Tracker และระบบออกแบบการสอนที่ประหยัดเวลา</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-md hover:border-gold-300 transition">
+                <div class="w-11 h-11 rounded-2xl bg-royal-850 text-gold-400 flex items-center justify-center mb-4">
+                    <i data-lucide="users" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-heading font-bold text-base text-royal-850">Vibrant Community</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">เครือข่ายวิทยากรและผู้นำ Facilitator for Thailand (FFT) กว่า 1,200+ คนเพื่อเติบโตไปด้วยกัน</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-md hover:border-gold-300 transition">
+                <div class="w-11 h-11 rounded-2xl bg-gold-500 text-white flex items-center justify-center mb-4">
+                    <i data-lucide="award" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-heading font-bold text-base text-royal-850">Trusted Standards</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">หลักสูตรมาตรฐาน CAP Vision Institute ที่ผ่านการพิสูจน์จริงในองค์กรชั้นนำระดับประเทศกว่า 18 ปี</p>
+            </div>
+        </div>
+
+        <!-- Free Experience Cards (Matching Screenshot's "สัมผัสประสบการณ์ฟรี") -->
+        <div class="bg-white rounded-[28px] border border-slate-100 shadow-sm p-6 sm:p-8 lg:p-10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slate-100">
+                <div>
+                    <span class="text-xs font-heading font-bold text-gold-600 uppercase tracking-wider">Free Exploration</span>
+                    <h3 class="text-2xl font-bold text-royal-850 mt-1">สัมผัสประสบการณ์ฟรีใน The Facilitorium</h3>
+                    <p class="text-sm text-slate-600 mt-1">เริ่มต้นสำรวจคลังความรู้พื้นฐาน เครื่องมือช่วยออกแบบการพูด และพื้นที่สนทนา Sanctuary ได้ทันที</p>
+                </div>
+                <button onclick="openAiDrawer()" class="self-start sm:self-center inline-flex items-center gap-2 text-xs sm:text-sm font-heading font-semibold text-royal-850 bg-gold-50 hover:bg-gold-100 border border-gold-200 px-4 py-2.5 rounded-xl transition">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-gold-600"></i>
+                    <span>ประเมินระดับการสื่อสารฟรี</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                <!-- Card 1: Featured Content -->
+                <div class="rounded-2xl bg-slate-50/80 border border-slate-200/70 p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[10px] font-heading font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-royal-850 text-gold-400">Featured Content</span>
+                        <h4 class="font-heading font-bold text-lg text-royal-850 mt-3">Facilitation Quick Starts</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                            5 เทคนิคลับการเปิดวงคุยและสูตรเปิดการพูด 10 วินาทีแรก เพื่อสร้างความไว้เนื้อเชื่อใจ (Safety) ให้ผู้ฟังเปิดใจตั้งแต่นาทีแรก
+                        </p>
+                    </div>
+                    <button onclick="openQuickStartModal()" class="mt-5 w-full py-2.5 rounded-xl bg-white hover:bg-royal-850 text-royal-850 hover:text-white border border-slate-200 font-heading text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                        <span>เริ่มเรียนเลย (อ่านสรุป 5 เทคนิค)</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- Card 2: Free Tool -->
+                <div class="rounded-2xl bg-gold-50/60 border border-gold-200/80 p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[10px] font-heading font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-gold-500 text-white">Free Tool</span>
+                        <h4 class="font-heading font-bold text-lg text-royal-850 mt-3">Transformative Session Designer</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                            ทดลองใช้งานระบบ <strong>Template 9 ช่อง (Lesson Canvas)</strong> ช่วยร่างโครงสร้างบทพูดและหลักสูตรเพื่อการเปลี่ยนแปลงภายใน 3 นาที
+                        </p>
+                    </div>
+                    <a href="#tools" class="mt-5 w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-heading text-xs font-semibold transition flex items-center justify-center gap-1.5 shadow-sm">
+                        <span>เปิดใช้งาน Template 9 ช่อง</span>
+                        <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+
+                <!-- Card 3: Free Guest -->
+                <div class="rounded-2xl bg-slate-50/80 border border-slate-200/70 p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[10px] font-heading font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-200 text-royal-850">Free Guest</span>
+                        <h4 class="font-heading font-bold text-lg text-royal-850 mt-3">Community Access (Sanctuary)</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                            เข้ามาร่วมรับชมกระทู้ตกผลึกยอดนิยม กรณีศึกษาศิษย์เก่า และแบ่งปัน AAR ในฐานะผู้มาเยือน Sanctuary
+                        </p>
+                    </div>
+                    <a href="#community" class="mt-5 w-full py-2.5 rounded-xl bg-white hover:bg-royal-850 text-royal-850 hover:text-white border border-slate-200 font-heading text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                        <span>เข้าสู่วงสนทนา Sanctuary</span>
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ACADEMY: CAP COMMUNICATION MASTERY PATHWAY (4+1 LEVELS) -->
+    <section id="academy" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="text-xs font-heading font-semibold uppercase tracking-widest text-gold-600 bg-gold-50 px-3.5 py-1 rounded-full border border-gold-200">
+                CAP Communication Mastery Pathway
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-royal-850 mt-3">หลักสูตรพัฒนาทักษะการสื่อสารในที่สาธารณะ 4+1 ระดับ</h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                ออกแบบจากประสบการณ์ 18 ปี กว่า 1,000 เวทีของ <strong class="text-royal-850">ครูเด่น มาสเตอร์ฟา</strong> ผสาน <strong class="text-royal-850">DMF Framework (รู้ เห็น รู้สึก สัมผัส สอดคล้อง)</strong> คลิกที่แต่ละระดับเพื่อดูแผนการสอน 5 ขั้นฉบับเต็ม
+            </p>
+        </div>
+
+        <!-- Level Filter Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-10">
+            <button onclick="filterLevels('all', this)" class="level-filter-btn active bg-royal-850 text-white font-heading text-xs sm:text-sm px-4 py-2 rounded-full shadow-sm transition">ทั้งหมด (5 ระดับ)</button>
+            <button onclick="filterLevels('lv1', this)" class="level-filter-btn bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 font-heading text-xs sm:text-sm px-4 py-2 rounded-full transition">Level 1: เริ่มต้น</button>
+            <button onclick="filterLevels('lv2', this)" class="level-filter-btn bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 font-heading text-xs sm:text-sm px-4 py-2 rounded-full transition">Level 2: มืออาชีพ</button>
+            <button onclick="filterLevels('lv3', this)" class="level-filter-btn bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 font-heading text-xs sm:text-sm px-4 py-2 rounded-full transition">Level 3: พิธีกรเวที</button>
+            <button onclick="filterLevels('lv4', this)" class="level-filter-btn bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 font-heading text-xs sm:text-sm px-4 py-2 rounded-full transition">Level 4: เชี่ยวชาญเฉพาะ</button>
+            <button onclick="filterLevels('special', this)" class="level-filter-btn bg-white text-gold-700 hover:bg-gold-50 border border-gold-300 font-heading text-xs sm:text-sm px-4 py-2 rounded-full transition flex items-center gap-1.5">
+                <i data-lucide="crown" class="w-3.5 h-3.5 text-gold-600"></i> Special: ผู้บริหารองค์กร
+            </button>
+        </div>
+
+        <!-- 4+1 Levels Cards Grid -->
+        <div id="levels-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dynamically Populated -->
+        </div>
+
+        <!-- FA-OS Online Courses (LMS Catalog) -->
+        <div class="mt-16 pt-12 border-t border-slate-200/80">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-heading font-semibold uppercase tracking-widest text-gold-600 bg-gold-50 px-3.5 py-1 rounded-full border border-gold-200">
+                        <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> FA-OS Online Courses (LMS)
+                    </span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-royal-850 mt-2.5">หลักสูตรเรียนออนไลน์ผ่านระบบ LMS</h3>
+                    <p class="text-slate-600 mt-1 text-sm">เรียนรู้ได้ทุกที่ทุกเวลา พร้อมวิดีโอบทเรียน โครงสร้าง Modules และใบรับรองในระบบ FA-OS</p>
+                </div>
+                <button onclick="openBookingModal('สมัครสมาชิก FA-OS VIP Membership (฿590/เดือน)')" class="self-start md:self-auto inline-flex items-center gap-2 text-xs font-heading font-bold bg-royal-850 hover:bg-royal-800 text-gold-400 px-4 py-2.5 rounded-xl shadow-sm transition">
+                    <i data-lucide="crown" class="w-4 h-4"></i> เข้าเรียนไม่จำกัดด้วย VIP Membership (฿590/ด.)
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Online Course 1: Facilitation Mastery -->
+                <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-lg transition p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-heading font-semibold text-royal-850 bg-slate-100 px-2.5 py-1 rounded-full">Facilitation</span>
+                            <span class="text-[11px] font-heading font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Intermediate</span>
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-royal-850 leading-snug">Facilitation Mastery: ศิลปะการสร้างบรรยากาศแห่งการเรียนรู้</h4>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                            เรียนรู้เทคนิคการเป็น Facilitator ระดับมืออาชีพ ตั้งแต่การสร้าง Cognitive Safety ไปจนถึงการใช้คำถามเพื่อปลุกพลังทีม
+                        </p>
+                        <div class="mt-3 flex flex-wrap items-center gap-3 text-[11px] font-heading text-slate-500">
+                            <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-gold-600"></i> 6h 30m</span>
+                            <span class="inline-flex items-center gap-1"><i data-lucide="book-open" class="w-3.5 h-3.5 text-gold-600"></i> 24 บทเรียน</span>
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-slate-100 space-y-2 text-[11px] text-slate-600">
+                            <div>
+                                <div class="font-heading font-semibold text-royal-850">Module 1: The Core of Facilitation</div>
+                                <div class="text-slate-500">บทนำ: Facilitator คือใครในโลกยุคใหม่?, ความลับของ Cognitive Safety, การเตรียมตัวก่อนเข้า 'Sanctuary'</div>
+                            </div>
+                            <div>
+                                <div class="font-heading font-semibold text-royal-850">Module 2: Process Design Fundamentals</div>
+                                <div class="text-slate-500">DFA Model: หัวใจของการจัดกระบวนการ, ก้าวข้ามกำแพงแห่งความเงียบ</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <div>
+                            <div class="text-[11px] text-slate-500">ครูเด่น DenMasterFa, Master Facilitator</div>
+                            <div class="font-heading text-xl font-bold text-gold-600">฿4,900</div>
+                        </div>
+                        <button onclick="openBookingModal('สมัครเรียนออนไลน์: Facilitation Mastery (฿4,900)')" class="px-4 py-2 rounded-xl bg-royal-850 hover:bg-royal-800 text-white font-heading text-xs font-semibold transition shrink-0">
+                            ลงทะเบียนเรียน
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Online Course 2: AI for Change-Makers -->
+                <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-lg transition p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-heading font-semibold text-royal-850 bg-slate-100 px-2.5 py-1 rounded-full">AI &amp; Education</span>
+                            <span class="text-[11px] font-heading font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">Beginner</span>
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-royal-850 leading-snug">AI for Change-Makers: พลิกโฉมการศึกษาด้วยปัญญาประดิษฐ์</h4>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                            เจาะลึกการใช้ AI ช่วยออกแบบหลักสูตร สร้างสื่อการสอน และประเมินผลการเรียนรู้แบบ Hi-Touch &amp; Hi-Tech
+                        </p>
+                        <div class="mt-3 flex flex-wrap items-center gap-3 text-[11px] font-heading text-slate-500">
+                            <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-gold-600"></i> 4h 45m</span>
+                            <span class="inline-flex items-center gap-1"><i data-lucide="book-open" class="w-3.5 h-3.5 text-gold-600"></i> 15 บทเรียน</span>
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-slate-100 space-y-2 text-[11px] text-slate-600">
+                            <div>
+                                <div class="font-heading font-semibold text-royal-850">Introduction to AI in Learning</div>
+                                <div class="text-slate-500">Prompt Engineering สำหรับวิทยากร, เครื่องมือ AI ยอดนิยมในปี 2026</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <div>
+                            <div class="text-[11px] text-slate-500">TechGuru AI, Innovation Consultant</div>
+                            <div class="font-heading text-xl font-bold text-emerald-600">ฟรี (฿0)</div>
+                        </div>
+                        <button onclick="openBookingModal('สมัครเรียนออนไลน์: AI for Change-Makers (ฟรี ฿0)')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading text-xs font-semibold transition shrink-0">
+                            เข้าเรียนฟรี
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Online Course 3: Leadership Wisdom -->
+                <div class="bg-royal-900 text-white rounded-3xl border border-royal-800 shadow-sm hover:shadow-lg transition p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-heading font-semibold text-gold-300 bg-white/10 px-2.5 py-1 rounded-full">Leadership</span>
+                            <span class="text-[11px] font-heading font-semibold text-gold-400 bg-gold-500/20 border border-gold-500/30 px-2.5 py-0.5 rounded-full">Advanced</span>
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-white leading-snug">Leadership Wisdom: ผู้นำที่คนอยากติดตาม</h4>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                            ขัดเกลาทัศนคติและทักษะการนำทีมในยุคแห่งความผันผวน (VUCA World) ผ่านมุมมองจิตวิทยาและการโค้ช
+                        </p>
+                        <div class="mt-3 flex flex-wrap items-center gap-3 text-[11px] font-heading text-slate-300">
+                            <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-gold-400"></i> 8h 20m</span>
+                            <span class="inline-flex items-center gap-1"><i data-lucide="book-open" class="w-3.5 h-3.5 text-gold-400"></i> 32 บทเรียน</span>
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-white/10 text-[11px] text-slate-300">
+                            <span class="inline-flex items-center gap-1.5 text-gold-300 font-heading font-medium">
+                                <i data-lucide="crown" class="w-3.5 h-3.5"></i> รวมอยู่ในสิทธิ์ FA-OS VIP Membership (฿590/เดือน)
+                            </span>
+                        </div>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                        <div>
+                            <div class="text-[11px] text-slate-400">DenMasterFa, Executive Coach</div>
+                            <div class="font-heading text-xl font-bold text-gold-400">฿7,500</div>
+                        </div>
+                        <button onclick="openBookingModal('สมัครเรียนออนไลน์: Leadership Wisdom (฿7,500)')" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-royal-950 font-heading text-xs font-bold transition shrink-0">
+                            ลงทะเบียนเรียน
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. INTERACTIVE TOOL: TEMPLATE 9 ช่อง (LESSON & SPEECH CANVAS BUILDER) -->
+    <section id="tools" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-royal-900 text-white rounded-[28px] p-6 sm:p-10 lg:p-12 hero-card-shadow border border-royal-800 relative overflow-hidden">
+            <!-- Subtle Gold Accent Glow -->
+            <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-heading font-semibold uppercase tracking-wider text-gold-400 bg-gold-500/15 px-3.5 py-1 rounded-full border border-gold-500/30">
+                            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Signature Tool • Lesson & Speech Canvas
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-bold text-white mt-3">เครื่องมือออกแบบการพูด & หลักสูตร: Template 9 ช่อง</h2>
+                        <p class="text-slate-300 mt-2 max-w-2xl text-sm sm:text-base">
+                            “เปลี่ยนประสบการณ์ → เป็นหลักสูตรและบทพูดที่ขายได้จริง ด้วยกระดาษเพียง 1 แผ่น” เลือกโหลดตัวอย่างต้นแบบทั้ง 5 ระดับ หรือพิมพ์ออกแบบแผนของคุณเองได้ทันที
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2.5">
+                        <button onclick="clearCanvas()" class="bg-white/10 hover:bg-white/20 text-slate-200 font-heading text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-white/15 transition flex items-center gap-1.5">
+                            <i data-lucide="eraser" class="w-4 h-4"></i> ล้างกระดาน
+                        </button>
+                        <button onclick="copyCanvasBlueprint()" class="bg-gold-500 hover:bg-gold-400 text-royal-950 font-heading font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-gold-500/20 transition flex items-center gap-1.5">
+                            <i data-lucide="copy" class="w-4 h-4"></i> คัดลอกพิมพ์เขียว 9 ช่อง
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Preset Selector Strip -->
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 text-xs sm:text-sm font-heading text-gold-300">
+                        <i data-lucide="wand-2" class="w-4 h-4 shrink-0"></i>
+                        <span>เลือกดูตัวอย่างพิมพ์เขียวสำเร็จรูป:</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="loadCanvasPreset('lv1')" class="text-xs font-heading bg-royal-850 hover:bg-gold-500 hover:text-royal-950 text-slate-200 border border-white/15 px-3 py-1.5 rounded-lg transition">Lv.1 พูดมั่นใจ 10 วิ</button>
+                        <button onclick="loadCanvasPreset('lv2')" class="text-xs font-heading bg-royal-850 hover:bg-gold-500 hover:text-royal-950 text-slate-200 border border-white/15 px-3 py-1.5 rounded-lg transition">Lv.2 Pitch ปิดดีล 4P</button>
+                        <button onclick="loadCanvasPreset('lv3')" class="text-xs font-heading bg-royal-850 hover:bg-gold-500 hover:text-royal-950 text-slate-200 border border-white/15 px-3 py-1.5 rounded-lg transition">Lv.3 พิธีกร & เสวนา</button>
+                        <button onclick="loadCanvasPreset('lv4')" class="text-xs font-heading bg-royal-850 hover:bg-gold-500 hover:text-royal-950 text-slate-200 border border-white/15 px-3 py-1.5 rounded-lg transition">Lv.4 Speaker DNA</button>
+                        <button onclick="loadCanvasPreset('special')" class="text-xs font-heading bg-royal-850 hover:bg-gold-500 hover:text-royal-950 text-gold-300 border border-gold-500/40 px-3 py-1.5 rounded-lg transition">Special: ผู้นำวิสัยทัศน์ 3P</button>
+                    </div>
+                </div>
+
+                <!-- 2-Part Framework Banner -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 mb-5 text-xs font-heading">
+                    <div class="lg:col-span-4 bg-sky-500/15 border border-sky-400/30 text-sky-200 px-4 py-2.5 rounded-xl flex items-center justify-between">
+                        <span>ส่วนที่ 1 (ช่อง 1–4): เข้าใจผู้เรียน/ผู้ฟัง</span>
+                        <span class="font-bold text-sky-300">60% ของเวลาคิด</span>
+                    </div>
+                    <div class="lg:col-span-8 bg-gold-500/15 border border-gold-400/30 text-gold-200 px-4 py-2.5 rounded-xl flex items-center justify-between">
+                        <span>ส่วนที่ 2 (ช่อง 5–9): ออกแบบบทพูดและกระบวนการเรียนรู้ (Delivery & Flow)</span>
+                        <span class="font-bold text-gold-300">40% ของเวลาคิด</span>
+                    </div>
+                </div>
+
+                <!-- 9-Box Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-royal-850/90 border border-sky-400/30 rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-heading font-bold text-sm text-sky-300">1. WHO (กลุ่มเป้าหมาย)</span>
+                            <span class="text-[10px] bg-sky-500/20 text-sky-200 px-2 py-0.5 rounded">เข้าใจผู้ฟัง</span>
+                        </div>
+                        <textarea id="box-1" rows="3" placeholder="ผู้ฟังของคุณคือใคร? ตำแหน่งอะไร? พื้นฐานเป็นอย่างไร?" class="w-full bg-royal-950/75 border border-white/10 focus:border-gold-400 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none resize-none"></textarea>
+                    </div>
+
+                    <div class="bg-royal-850/90 border border-sky-400/30 rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-heading font-bold text-sm text-sky-300">2. WHY (วัตถุประสงค์ / Pain)</span>
+                            <span class="text-[10px] bg-sky-500/20 text-sky-200 px-2 py-0.5 rounded">เข้าใจผู้ฟัง</span>
+                        </div>
+                        <textarea id="box-2" rows="3" placeholder="ทำไมเขาต้องฟังคุณ? เขากำลังเจอปัญหาอะไร?" class="w-full bg-royal-950/75 border border-white/10 focus:border-gold-400 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none resize-none"></textarea>
+                    </div>
+
+                    <div class="bg-royal-850/90 border border-sky-400/30 rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-heading font-bold text-sm text-sky-300">3. WHAT (ผลลัพธ์ที่ต้องการ)</span>
+                            <span class="text-[10px] bg-sky-500/20 text-sky-200 px-2 py-0.5 rounded">เข้าใจผู้ฟัง</span>
+                        </div>
+                        <textarea id="box-3" rows="3" placeholder="ฟังจบแล้วเขาจะได้อะไร? นำไปทำอะไรได้ทันที?" class="w-full bg-royal-950/75 border border-white/10 focus:border-gold-400 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none resize-none"></textarea>
+                    </div>
+
+                    <div class="bg-royal-850/90 border border-sky-400/30 rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-heading font-bold text-sm text-sky-300">4. OBSTACLE (ตัดไฟต้นลม)</span>
+                            <span class="text-[10px] bg-sky-500/20 text-sky-200 px-2 py-0.5 rounded">เข้าใจผู้ฟัง</span>
+                        </div>
+                        <textarea id="box-4" rows="3" placeholder="ความกังวล ข้อโต้แย้ง หรืออุปสรรคในใจผู้ฟังคืออะไร?" class="w-full bg-royal-950/75 border border-white/10 focus:border-gold-400 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none resize-none"></textarea>
+                    </div>
+
+                    <div class="bg-royal-850/90 border border-gold-500/35 rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-heading font-bold text-sm text-gold-400">5. CONTENT (ประเด็นหลัก 3 ข้อ)</span>
+                            <span class="text-[10px] bg-gold-500/20 text-gold-300 px-2 py-0.5 rounded">ออกแบบบทพูด</span>
+                        </div>
+                        <textarea id="box-5" rows="3" placeholder="แก่นเนื้อหาสำคัญ 3 ประเด็นหลักที่จะถ่ายทอดคืออะไร?" class="w-full bg-royal-950/75 border border-white/10 focus:border-gold-400 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none resize-none"></textarea>
+                    </div>
+
+                    <div class="bg-royal-850/90 border border-gold-500/35 rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-heading font-bold text-sm text-gold-400">6. ACTIVITY (กิจกรรม / ส่วนร่วม)</span>
+                            <span class="text-[10px] bg-gold-500/20 text-gold-300 px-2 py-0.5 rounded">ออกแบบบทพูด</span>
+                        </div>
+                        <textarea id="box-6" rows="3" placeholder="คำถามเปิดพื้นที่ กิจกรรม หรือการมีส่วนร่วมระหว่างพูด?" class="w-full bg-royal-950/75 border border-white/10 focus:border-gold-400 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none resize-none"></textarea>
+                    </div>
+
+                    <div class="bg-royal-850/90 border border-gold-500/35 rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-heading font-bold text-sm text-gold-400">7. EXAMPLE (เรื่องเล่า / ตัวอย่าง)</span>
+                            <span class="text-[10px] bg-gold-500/20 text-gold-300 px-2 py-0.5 rounded">ออกแบบบทพูด</span>
+                        </div>
+                        <textarea id="box-7" rows="3" placeholder="เรื่องเล่าจริง (StorySelling) ภาพเปรียบเทียบ หรือหลักฐาน?" class="w-full bg-royal-950/75 border border-white/10 focus:border-gold-400 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none resize-none"></textarea>
+                    </div>
+
+                    <div class="bg-royal-850/90 border border-gold-500/35 rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-heading font-bold text-sm text-gold-400">8. METHOD (รูปแบบและเครื่องมือ)</span>
+                            <span class="text-[10px] bg-gold-500/20 text-gold-300 px-2 py-0.5 rounded">ออกแบบบทพูด</span>
+                        </div>
+                        <textarea id="box-8" rows="3" placeholder="ใช้กระบวนการใด? (เช่น Circle Dialogue, Oracle Cards, 4P)" class="w-full bg-royal-950/75 border border-white/10 focus:border-gold-400 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none resize-none"></textarea>
+                    </div>
+
+                    <div class="bg-royal-850/90 border border-gold-500/35 rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-heading font-bold text-sm text-gold-400">9. EVALUATION (วัดผล & AAR)</span>
+                            <span class="text-[10px] bg-gold-500/20 text-gold-300 px-2 py-0.5 rounded">ออกแบบบทพูด</span>
+                        </div>
+                        <textarea id="box-9" rows="3" placeholder="วัดผลอย่างไร? (เช่น AAR What-So What-Now What, Action Plan)" class="w-full bg-royal-950/75 border border-white/10 focus:border-gold-400 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none resize-none"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FA-OS Toolkit Sanctuary Offerings -->
+        <div class="mt-10 bg-white rounded-[28px] border border-slate-200/80 shadow-sm p-6 sm:p-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-heading font-semibold uppercase tracking-widest text-gold-600 bg-gold-50 px-3.5 py-1 rounded-full border border-gold-200">
+                        <i data-lucide="wrench" class="w-3.5 h-3.5"></i> FA-OS Toolkit Sanctuary
+                    </span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-royal-850 mt-2.5">คลังเครื่องมือและเฟรมเวิร์กสำหรับ Facilitator</h3>
+                    <p class="text-slate-600 mt-1 text-sm">ชุดเครื่องมือดิจิทัล แผนการสอน และ AI Process Engine สำหรับออกแบบ Workshop และกระบวนการเรียนรู้</p>
+                </div>
+                <button onclick="openBookingModal('สมัครสมาชิก FA-OS VIP Membership (฿590/เดือน)')" class="self-start md:self-auto inline-flex items-center gap-1.5 text-xs font-heading font-bold bg-gold-500 hover:bg-gold-400 text-royal-950 px-4 py-2.5 rounded-xl transition">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> ปลดล็อกเครื่องมือทั้งหมดด้วย VIP
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Tool 1 -->
+                <div class="rounded-2xl bg-royal-900 text-white border border-royal-800 p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-heading font-semibold text-slate-300 bg-white/10 px-2.5 py-0.5 rounded-md">Process Engine</span>
+                            <span class="text-[11px] font-heading font-bold text-gold-400 bg-gold-500/20 px-2.5 py-0.5 rounded-full">Member Exclusive</span>
+                        </div>
+                        <h4 class="font-heading font-bold text-base text-white">The Wise Companion (Wise Brother AI)</h4>
+                        <p class="text-xs text-slate-300 mt-1.5">AI Coach อัจฉริยะตลอด 24 ชม. ช่วยออกแบบ Workshop, กิจกรรม และ Script การสื่อสาร</p>
+                    </div>
+                    <button onclick="openBookingModal('สมัครสมาชิก FA-OS VIP Membership (฿590/เดือน)')" class="mt-4 w-full py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-royal-950 font-heading text-xs font-bold transition">
+                        ปลดล็อกด้วย VIP Membership
+                    </button>
+                </div>
+
+                <!-- Tool 2 -->
+                <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-heading font-semibold text-royal-850 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md">Workshop Deck • Digital Download</span>
+                            <span class="text-[11px] font-heading font-bold text-gold-700 bg-gold-50 border border-gold-200 px-2.5 py-0.5 rounded-full">Member Exclusive</span>
+                        </div>
+                        <h4 class="font-heading font-bold text-base text-royal-850">Facilitation Activity Cards</h4>
+                        <p class="text-xs text-slate-600 mt-1.5">การ์ดกิจกรรมสร้างบรรยากาศและการตั้งคำถามเพื่อกระตุ้นการมีส่วนร่วมในห้องเรียนและองค์กร</p>
+                    </div>
+                    <button onclick="openBookingModal('สมัครสมาชิก FA-OS VIP Membership (฿590/เดือน)')" class="mt-4 w-full py-2 rounded-xl bg-white border border-royal-850 text-royal-850 hover:bg-royal-850 hover:text-white font-heading text-xs font-semibold transition">
+                        ปลดล็อกด้วย VIP Membership
+                    </button>
+                </div>
+
+                <!-- Tool 3 -->
+                <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-heading font-semibold text-royal-850 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md">Template • Framework: 6D CPS Model</span>
+                            <span class="text-[11px] font-heading font-bold text-gold-700 bg-gold-50 border border-gold-200 px-2.5 py-0.5 rounded-full">Member Exclusive</span>
+                        </div>
+                        <h4 class="font-heading font-bold text-base text-royal-850">Session Architect Pro</h4>
+                        <p class="text-xs text-slate-600 mt-1.5">เครื่องมือวางโครงสร้าง Session ระดับมืออาชีพด้วย 6D CPS Model พร้อม Transformative Session Designer</p>
+                    </div>
+                    <button onclick="openBookingModal('สมัครสมาชิก FA-OS VIP Membership (฿590/เดือน)')" class="mt-4 w-full py-2 rounded-xl bg-white border border-royal-850 text-royal-850 hover:bg-royal-850 hover:text-white font-heading text-xs font-semibold transition">
+                        ปลดล็อกด้วย VIP Membership
+                    </button>
+                </div>
+
+                <!-- Tool 4 -->
+                <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-heading font-semibold text-royal-850 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md">Digital Resource • Assets</span>
+                            <span class="text-[11px] font-heading font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">Free</span>
+                        </div>
+                        <h4 class="font-heading font-bold text-base text-royal-850">Visual Facilitation Kit</h4>
+                        <p class="text-xs text-slate-600 mt-1.5">คลังภาพประกอบ ไอคอน และเทมเพลต Visual สำหรับใช้สื่อสารและสรุปประเด็นบนกระดาน</p>
+                    </div>
+                    <button onclick="openBookingModal('ขอรับเครื่องมือฟรี: Visual Facilitation Kit')" class="mt-4 w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading text-xs font-semibold transition">
+                        ดาวน์โหลด / ขอรับฟรี
+                    </button>
+                </div>
+
+                <!-- Tool 5 -->
+                <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-heading font-semibold text-royal-850 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md">Template • Free Tool</span>
+                            <span class="text-[11px] font-heading font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">Free</span>
+                        </div>
+                        <h4 class="font-heading font-bold text-base text-royal-850">Outcome-Driven Checklist</h4>
+                        <p class="text-xs text-slate-600 mt-1.5">เช็กลิสต์เตรียมความพร้อมก่อนขึ้นเวทีและจัดกระบวนการให้บรรลุผลลัพธ์ตามเป้าหมาย</p>
+                    </div>
+                    <button onclick="openBookingModal('ขอรับเครื่องมือฟรี: Outcome-Driven Checklist')" class="mt-4 w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading text-xs font-semibold transition">
+                        ดาวน์โหลด / ขอรับฟรี
+                    </button>
+                </div>
+
+                <!-- Tool 6 -->
+                <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-heading font-semibold text-royal-850 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md">Process Engine • Beta</span>
+                            <span class="text-[11px] font-heading font-bold text-gold-700 bg-gold-50 border border-gold-200 px-2.5 py-0.5 rounded-full">Member Exclusive</span>
+                        </div>
+                        <h4 class="font-heading font-bold text-base text-royal-850">Feedback Loop Generator</h4>
+                        <p class="text-xs text-slate-600 mt-1.5">ระบบช่วยออกแบบคำถามสะท้อนคิด (AAR) และสรุป Feedback เพื่อยกระดับการเรียนรู้หลังจบ Session</p>
+                    </div>
+                    <button onclick="openBookingModal('สมัครสมาชิก FA-OS VIP Membership (฿590/เดือน)')" class="mt-4 w-full py-2 rounded-xl bg-white border border-royal-850 text-royal-850 hover:bg-royal-850 hover:text-white font-heading text-xs font-semibold transition">
+                        ปลดล็อกด้วย VIP Membership
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SANCTUARY COMMUNITY & MASTER FACILITATOR PROFILE -->
+    <section id="community" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-heading font-semibold uppercase tracking-wider text-gold-600 bg-gold-50 px-3.5 py-1 rounded-full border border-gold-200">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Sanctuary Community • Facilitator for Thailand (FFT)
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-royal-850 mt-3">วงสุนทรียสนทนา & คลังปัญญาชาว Facilitorium</h2>
+                <p class="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
+                    พื้นที่ปลอดภัยสำหรับแลกเปลี่ยนบทเรียนการสื่อสาร กรณีศึกษาศิษย์เก่า และสะท้อนคิด (AAR: What – So What – Now What) ร่วมกับครูเด่นและเครือข่ายวิทยากร
+                </p>
+            </div>
+
+            <!-- Elite Community Badge -->
+            <div class="bg-white rounded-2xl border border-slate-200/80 px-5 py-3.5 shadow-sm flex items-center gap-4">
+                <img src="https://res.cloudinary.com/dmo4kq7ej/image/upload/v1784901492/cap_vision_logo_rjidzq.png"
+                     alt="CAP Vision Institute"
+                     class="w-11 h-11 rounded-xl object-contain bg-slate-50 p-1 border border-slate-100"
+                     onerror="this.src='https://placehold.co/44x44/0F2347/C59B38?text=CAP'">
+                <div>
+                    <div class="font-heading font-bold text-sm text-royal-850">โรงเรียนวิทยากร The FACILITORIUM</div>
+                    <div class="text-xs text-gold-600 font-heading font-medium">1.2k+ Followers • Active Sanctuary</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left 7 Cols: Interactive Sanctuary Reflection Feed -->
+            <div class="lg:col-span-7 space-y-6">
+                <!-- Composer Box -->
+                <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-2xl bg-royal-850 text-gold-400 flex items-center justify-center font-heading font-bold shrink-0">
+                            คุณ
+                        </div>
+                        <div class="flex-1 space-y-3">
+                            <input id="post-author" type="text" placeholder="ชื่อของคุณ / บทบาท (เช่น โค้ชเอ, หัวหน้าทีมฝ่ายขาย)" class="w-full sm:w-2/3 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-gold-500">
+                            <textarea id="post-content" rows="2" placeholder="แบ่งปันสิ่งที่ได้ตกผลึก (AAR: What - So What - Now What) หรือตั้งคำถามในพื้นที่ปลอดภัย..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:border-gold-500 resize-none"></textarea>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <select id="post-category" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-heading text-royal-850 focus:outline-none focus:border-gold-500">
+                                    <option value="Flow & Mindset">หมวด: Flow & Mindset</option>
+                                    <option value="Pitch & Storytelling">หมวด: Pitch & Storytelling</option>
+                                    <option value="Stage MC">หมวด: Stage MC & Facilitation</option>
+                                    <option value="Speaker DNA">หมวด: Speaker DNA & Branding</option>
+                                    <option value="Leadership">หมวด: Leadership Speaking</option>
+                                </select>
+                                <button onclick="createCommunityPost()" class="bg-royal-850 hover:bg-royal-800 text-white font-heading text-xs sm:text-sm font-medium px-4 py-2 rounded-xl transition flex items-center gap-1.5">
+                                    <i data-lucide="send" class="w-3.5 h-3.5 text-gold-400"></i>
+                                    <span>แบ่งปันเข้าสู่วงสนทนา</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Topic Filter Tabs -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterPosts('ทั้งหมด', this)" class="post-filter-btn active bg-gold-500 text-white font-heading text-xs px-3.5 py-1.5 rounded-full transition">ทั้งหมด</button>
+                    <button onclick="filterPosts('Flow & Mindset', this)" class="post-filter-btn bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-heading text-xs px-3.5 py-1.5 rounded-full transition">Flow & Mindset</button>
+                    <button onclick="filterPosts('Pitch & Storytelling', this)" class="post-filter-btn bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-heading text-xs px-3.5 py-1.5 rounded-full transition">Pitch & Storytelling</button>
+                    <button onclick="filterPosts('Speaker DNA', this)" class="post-filter-btn bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-heading text-xs px-3.5 py-1.5 rounded-full transition">Speaker DNA</button>
+                    <button onclick="filterPosts('Leadership', this)" class="post-filter-btn bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-heading text-xs px-3.5 py-1.5 rounded-full transition">Leadership</button>
+                </div>
+
+                <!-- Feed Container -->
+                <div id="community-feed" class="space-y-4">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Right 5 Cols: Master Facilitator Profile Card & Workshop Action Photo -->
+            <div class="lg:col-span-5 space-y-6">
+                <!-- Kru Den Portrait & Bio Card -->
+                <div class="bg-white rounded-[28px] border border-slate-200/80 overflow-hidden shadow-sm">
+                    <div class="relative bg-gradient-to-br from-royal-900 to-royal-800 p-6 text-white">
+                        <div class="flex items-center gap-4">
+                            <img src="https://res.cloudinary.com/dmo4kq7ej/image/upload/v1786824025/b61c8175-85ec-4cd8-8c23-ef68ed8ecb47_gecnhc.png"
+                                 alt="ครูเด่น มาสเตอร์ฟา (อนุสรณ์ หนองนา)"
+                                 class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover object-top border-2 border-gold-400 shadow-lg shrink-0"
+                                 onerror="this.src='https://placehold.co/96x96/0F2347/C59B38?text=Kru+Den'">
+                            <div>
+                                <span class="inline-block text-[10px] font-heading font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gold-500 text-royal-950 mb-1">
+                                    Master Facilitator
+                                </span>
+                                <h3 class="font-heading font-bold text-lg sm:text-xl text-white">ครูเด่น มาสเตอร์ฟา</h3>
+                                <p class="text-xs text-gold-300 font-heading">อนุสรณ์ หนองนา • ผู้อำนวยการ CAP Vision Institute</p>
+                                <p class="text-[11px] text-slate-300 mt-1">ผู้ก่อตั้ง Facilitator for Thailand (FFT)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 space-y-4">
+                        <div class="bg-gold-50 border border-gold-200/80 rounded-2xl p-4">
+                            <p class="font-heading font-semibold text-sm text-royal-850 italic">
+                                “สภาวะสำคัญกว่าความรู้ แค่นิ่งดูก็รู้เอง”
+                            </p>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                ผู้คิดค้น <strong>CAP Theory</strong> และ <strong>DMF Framework (รู้ เห็น รู้สึก สัมผัส สอดคล้อง)</strong> ผสานศาสตร์สมอง จิตวิทยา การฟังลึก และเครื่องมือสมัยใหม่ เพื่อสร้างการเปลี่ยนแปลงจากภายในสู่พฤติกรรมที่ยั่งยืน
+                            </p>
+                        </div>
+
+                        <!-- Workshop Live Photo -->
+                        <div class="relative rounded-2xl overflow-hidden h-48 border border-slate-200">
+                            <img src="https://res.cloudinary.com/dmo4kq7ej/image/upload/v1788199810/1787733149434_cjlynw.jpg"
+                                 alt="บรรยากาศเวิร์กชอปครูเด่น มาสเตอร์ฟา"
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://placehold.co/600x360/0F2347/C59B38?text=Workshop+Action'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-royal-950/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-3 left-4 right-4 text-white">
+                                <span class="text-[10px] font-heading uppercase tracking-wider text-gold-400">Transformative Learning & Play to Learn</span>
+                                <p class="font-heading font-semibold text-xs sm:text-sm">บรรยากาศจริงในเวิร์กชอปพัฒนาการสื่อสารและภาวะผู้นำ</p>
+                            </div>
+                        </div>
+
+                        <!-- Signature Tools Pills -->
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                            <div class="bg-slate-50 border border-slate-200/70 rounded-xl p-2.5">
+                                <div class="font-heading font-bold text-royal-850">Brainwave</div>
+                                <div class="text-[10px] text-slate-500">วัดคลื่นสมองโฟกัส</div>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200/70 rounded-xl p-2.5">
+                                <div class="font-heading font-bold text-royal-850">Oracle Cards</div>
+                                <div class="text-[10px] text-slate-500">การ์ดสะท้อนคิด</div>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200/70 rounded-xl p-2.5">
+                                <div class="font-heading font-bold text-royal-850">Self-Talk</div>
+                                <div class="text-[10px] text-slate-500">ปรับเสียงในหัว</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. PRICING TIERS (B2C & CORPORATE B2B) -->
+    <section id="pricing" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-[28px] border border-slate-200/80 shadow-sm p-6 sm:p-10 lg:p-12">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-heading font-semibold uppercase tracking-widest text-gold-600 bg-gold-50 px-3.5 py-1 rounded-full border border-gold-200">
+                    Investment & Rate Card
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-royal-850 mt-3">แพ็กเกจการเรียนรู้และอัตราค่าบริการ</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">เลือกรูปแบบการพัฒนาที่ตอบโจทย์ทั้งบุคคลทั่วไป (Public Workshop / 1:1 Coaching) และองค์กร (Corporate In-house)</p>
+
+                <!-- Toggle Switch B2C vs B2B -->
+                <div class="inline-flex bg-slate-100 p-1.5 rounded-2xl border border-slate-200/80 mt-6">
+                    <button id="tab-b2c" onclick="switchPricingTab('b2c')" class="font-heading text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl bg-royal-850 text-white shadow-sm transition">
+                        บุคคลทั่วไป (B2C Public & Coaching)
+                    </button>
+                    <button id="tab-b2b" onclick="switchPricingTab('b2b')" class="font-heading text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl text-slate-600 hover:text-royal-850 transition">
+                        องค์กร & หน่วยงาน (Corporate B2B)
+                    </button>
+                </div>
+            </div>
+
+            <!-- B2C Pricing Tab -->
+            <div id="pricing-b2c" class="space-y-8">
+                <!-- Featured: FA-OS VIP Membership — Full Sanctuary Access -->
+                <div class="rounded-3xl bg-royal-900 text-white border-2 border-gold-500 p-6 sm:p-8 shadow-lg relative overflow-hidden">
+                    <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-gold-500/15 blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div class="space-y-3 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="inline-flex items-center gap-1.5 text-[11px] font-heading font-bold uppercase tracking-wider bg-gold-500 text-royal-950 px-3 py-1 rounded-full">
+                                    <i data-lucide="crown" class="w-3.5 h-3.5"></i> FA-OS Service Program
+                                </span>
+                                <span class="text-xs font-heading text-gold-300 bg-white/10 px-3 py-1 rounded-full border border-white/10">
+                                    ยกเลิกได้ตลอดเวลา • ชำระเงินปลอดภัยผ่าน Stripe
+                                </span>
+                            </div>
+                            <h3 class="font-heading text-2xl sm:text-3xl font-bold text-white">VIP Membership — Full Sanctuary Access (FA-OS Ecosystem)</h3>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-200 pt-1">
+                                <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i><span>เข้าเรียนคอร์สออนไลน์ระดับ Advanced ทั้งหมด (อัปเดตต่อเนื่อง เรียนซ้ำได้ไม่จำกัด)</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i><span>ปลดล็อก <strong>Transformative Session Designer</strong> &amp; <strong>Session Architect Pro (6D CPS Model)</strong></span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i><span><strong>AI Coach "Wise Brother" (The Wise Companion)</strong> ตลอด 24 ชั่วโมง ช่วยออกแบบ Workshop, กิจกรรม และ Script การสื่อสาร</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i><span><strong>Exclusive Community (PLC Sanctuary)</strong> — Ideas &amp; Creative Teaching, Case Study Vault, PLC Mastermind</span></li>
+                                <li class="flex items-start gap-2 sm:col-span-2"><i data-lucide="check-circle" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i><span>การดูแลผ่าน <strong>LINE</strong> แบบใกล้ชิดจากทีม CAP Vision + ระบบติดตามความก้าวหน้า (Learning Progress) + <strong>ใบ Certificate รับรองการเรียนรู้</strong></span></li>
+                            </ul>
+                        </div>
+                        <div class="bg-royal-950/70 border border-gold-500/30 rounded-2xl p-5 lg:w-72 shrink-0 text-center lg:text-left">
+                            <span class="text-xs font-heading text-gold-300 uppercase tracking-wider">รายเดือน (30 วัน)</span>
+                            <div class="mt-1 flex items-baseline justify-center lg:justify-start gap-1.5">
+                                <span class="font-heading text-3xl sm:text-4xl font-bold text-gold-400">฿590</span>
+                                <span class="text-xs text-slate-300">/ เดือน (30 วัน)</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">เข้าถึงทั้งคอร์สออนไลน์ + Toolkit + AI Coach</p>
+                            <button onclick="openBookingModal('สมัครสมาชิก FA-OS VIP Membership (฿590/เดือน)')" class="mt-4 w-full py-3 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-royal-950 font-heading text-xs sm:text-sm font-bold shadow-lg shadow-gold-500/20 transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i> สมัคร VIP Membership
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <!-- Lv 1 -->
+                    <div class="rounded-2xl bg-slate-50/70 border border-slate-200/80 p-5 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-heading font-semibold text-slate-500">Level 1 • 1 Day (6 ชม.)</span>
+                            <h3 class="font-heading font-bold text-lg text-royal-850 mt-1">Speak with Confidence</h3>
+                            <div class="mt-3 flex items-baseline gap-2">
+                                <span class="font-heading text-2xl font-bold text-gold-600">4,900.-</span>
+                                <span class="text-xs text-slate-400 line-through">6,900.-</span>
+                            </div>
+                            <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>ใบงาน 10-Sec Hook & Shift Focus</span></li>
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>ฝึกพูดจริง + วิดีโอประเมินผล</span></li>
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>ติดตามผล 7-Day Action Plan</span></li>
+                            </ul>
+                        </div>
+                        <button onclick="openBookingModal('สมัครเรียน Level 1: Speak with Confidence (4,900.-)')" class="mt-6 w-full py-2.5 rounded-xl bg-white border border-royal-850 text-royal-850 hover:bg-royal-850 hover:text-white font-heading text-xs font-semibold transition">
+                            สมัคร Level 1
+                        </button>
+                    </div>
+
+                    <!-- Lv 2 -->
+                    <div class="rounded-2xl bg-slate-50/70 border border-slate-200/80 p-5 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-heading font-semibold text-slate-500">Level 2 • 1 Day (6 ชม.)</span>
+                            <h3 class="font-heading font-bold text-lg text-royal-850 mt-1">Professional Pitch</h3>
+                            <div class="mt-3 flex items-baseline gap-2">
+                                <span class="font-heading text-2xl font-bold text-gold-600">7,900.-</span>
+                                <span class="text-xs text-slate-400 line-through">9,900.-</span>
+                            </div>
+                            <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>ชุดเครื่องมือ 4P & StorySelling</span></li>
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>ฝึก Pitch 2 นาทีต่อหน้าผู้เชี่ยวชาญ</span></li>
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>สิทธิ์ตรวจ Pitch Deck 1 ชุด</span></li>
+                            </ul>
+                        </div>
+                        <button onclick="openBookingModal('สมัครเรียน Level 2: Professional Pitch (7,900.-)')" class="mt-6 w-full py-2.5 rounded-xl bg-white border border-royal-850 text-royal-850 hover:bg-royal-850 hover:text-white font-heading text-xs font-semibold transition">
+                            สมัคร Level 2
+                        </button>
+                    </div>
+
+                    <!-- Lv 3 -->
+                    <div class="rounded-2xl bg-slate-50/70 border border-slate-200/80 p-5 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-heading font-semibold text-slate-500">Level 3 • 1 Day (6 ชม.)</span>
+                            <h3 class="font-heading font-bold text-lg text-royal-850 mt-1">Mastery Stage MC</h3>
+                            <div class="mt-3 flex items-baseline gap-2">
+                                <span class="font-heading text-2xl font-bold text-gold-600">9,900.-</span>
+                                <span class="text-xs text-slate-400 line-through">12,900.-</span>
+                            </div>
+                            <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>คู่มือ Cue Sheet & Crisis Cards</span></li>
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>จำลองเวทีเสวนาสด (Live Panel)</span></li>
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>คลังสคริปต์พิธีกรงานองค์กร</span></li>
+                            </ul>
+                        </div>
+                        <button onclick="openBookingModal('สมัครเรียน Level 3: Mastery Stage MC (9,900.-)')" class="mt-6 w-full py-2.5 rounded-xl bg-white border border-royal-850 text-royal-850 hover:bg-royal-850 hover:text-white font-heading text-xs font-semibold transition">
+                            สมัคร Level 3
+                        </button>
+                    </div>
+
+                    <!-- Lv 4 -->
+                    <div class="rounded-2xl bg-gold-50/60 border-2 border-gold-500 p-5 flex flex-col justify-between relative shadow-md">
+                        <span class="absolute -top-3 right-4 bg-gold-500 text-royal-950 text-[10px] font-heading font-bold uppercase px-2.5 py-0.5 rounded-full">ยอดนิยม</span>
+                        <div>
+                            <span class="text-xs font-heading font-semibold text-gold-700">Level 4 • 2 Days + 1:1</span>
+                            <h3 class="font-heading font-bold text-lg text-royal-850 mt-1">Signature & Branding</h3>
+                            <div class="mt-3 flex items-baseline gap-2">
+                                <span class="font-heading text-2xl font-bold text-gold-600">18,900.-</span>
+                                <span class="text-xs text-slate-400 line-through">25,000.-</span>
+                            </div>
+                            <ul class="mt-4 space-y-2 text-xs text-slate-700">
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-4 h-4 text-gold-600 shrink-0"></i><span>Speaker DNA + Template 9 ช่อง</span></li>
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-4 h-4 text-gold-600 shrink-0"></i><span>ทำ Portfolio & Rate Card พร้อมขาย</span></li>
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-4 h-4 text-gold-600 shrink-0"></i><span><strong>ฟรี! โค้ชส่วนตัว 1:1 (60 นาที)</strong></span></li>
+                            </ul>
+                        </div>
+                        <button onclick="openBookingModal('สมัครเรียน Level 4: Signature & Branding (18,900.-)')" class="mt-6 w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-royal-950 font-heading text-xs font-bold transition">
+                            สมัคร Level 4
+                        </button>
+                    </div>
+
+                    <!-- Special Level -->
+                    <div class="rounded-2xl bg-royal-900 text-white border border-royal-800 p-5 flex flex-col justify-between shadow-md">
+                        <div>
+                            <span class="text-xs font-heading font-semibold text-gold-400">Special • จำกัด 12 ท่าน</span>
+                            <h3 class="font-heading font-bold text-lg text-white mt-1">Executive Leadership</h3>
+                            <div class="mt-3 flex items-baseline gap-2">
+                                <span class="font-heading text-2xl font-bold text-gold-400">22,900.-</span>
+                                <span class="text-xs text-slate-400 line-through">29,000.-</span>
+                            </div>
+                            <ul class="mt-4 space-y-2 text-xs text-slate-300">
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-4 h-4 text-gold-400 shrink-0"></i><span>โครงสร้าง 3P Vision & Dialogue</span></li>
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-4 h-4 text-gold-400 shrink-0"></i><span>จำลองแถลงวิสัยทัศน์ & แก้ขัดแย้ง</span></li>
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-4 h-4 text-gold-400 shrink-0"></i><span>ตรวจวัดคลื่นสมอง Brainwave</span></li>
+                            </ul>
+                        </div>
+                        <button onclick="openBookingModal('สมัครเรียน Special Level: Executive Leadership (22,900.-)')" class="mt-6 w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-royal-950 font-heading text-xs font-bold transition">
+                            สมัคร Executive Class
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bundle & VIP Coaching -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+                    <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-5 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[11px] font-heading font-bold text-royal-850 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md">Bundle Pathway 1</span>
+                            <h4 class="font-heading font-bold text-base text-royal-850 mt-2">Confident Communicator (Lv.1 + Lv.2)</h4>
+                            <p class="text-xs text-slate-600 mt-1">ปูพื้นฐานความมั่นใจ 10 วินาทีแรก ต่อยอดสู่การ Pitch งานและการเล่าเรื่อง StorySelling</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between">
+                            <div>
+                                <span class="font-heading text-lg font-bold text-royal-850">11,500.-</span>
+                                <span class="text-xs text-slate-400 line-through ml-1">16,800.-</span>
+                            </div>
+                            <button onclick="openBookingModal('จองแพ็กเกจ Pathway 1: Lv.1 + Lv.2 (11,500.-)')" class="text-xs font-heading font-semibold text-gold-600 hover:text-gold-700 flex items-center gap-1">
+                                จองแพ็กเกจ <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-5 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[11px] font-heading font-bold text-gold-700 bg-gold-50 border border-gold-200 px-2.5 py-0.5 rounded-md">Bundle Pathway 2</span>
+                            <h4 class="font-heading font-bold text-base text-royal-850 mt-2">Pro Speaker & MC (Lv.2 + Lv.3 + Lv.4)</h4>
+                            <p class="text-xs text-slate-600 mt-1">ครบเครื่องสู่อาชีพวิทยากรและพิธีกรมืออาชีพ พร้อมสิทธิ์เข้าร่วมเครือข่าย Facilitator for Thailand</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between">
+                            <div>
+                                <span class="font-heading text-lg font-bold text-royal-850">32,900.-</span>
+                                <span class="text-xs text-slate-400 line-through ml-1">47,800.-</span>
+                            </div>
+                            <button onclick="openBookingModal('จองแพ็กเกจ Pathway 2: Lv.2+3+4 (32,900.-)')" class="text-xs font-heading font-semibold text-gold-600 hover:text-gold-700 flex items-center gap-1">
+                                จองแพ็กเกจ <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-royal-900 text-white border border-royal-800 p-5 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[11px] font-heading font-bold text-gold-400 bg-gold-500/20 px-2.5 py-0.5 rounded-md">VIP Mentoring</span>
+                            <h4 class="font-heading font-bold text-base text-white mt-2">VIP Private Coaching 1:1 กับครูเด่น</h4>
+                            <p class="text-xs text-slate-300 mt-1">โค้ชเชิงลึก 60–90 นาที สำหรับผู้บริหารหรือวิทยากรที่ต้องการปั้น Keynote / หลักสูตรเร่งด่วน</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
+                            <div>
+                                <span class="font-heading text-base font-bold text-gold-400">7,500 - 10,000.-</span>
+                                <span class="block text-[10px] text-slate-400">แพ็กเกจ 3 ครั้ง: 25,000.-</span>
+                            </div>
+                            <button onclick="openBookingModal('นัดหมาย VIP Private Coaching 1:1 กับครูเด่น')" class="text-xs font-heading font-bold bg-gold-500 text-royal-950 px-3.5 py-2 rounded-xl hover:bg-gold-400 transition">
+                                นัดหมาย 1:1
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- B2B Corporate Pricing Tab -->
+            <div id="pricing-b2b" class="hidden space-y-8">
+                <div class="rounded-2xl border border-slate-200 overflow-hidden">
+                    <div class="bg-royal-900 text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-heading font-bold text-lg">Corporate In-house Training Rate Card</h3>
+                            <p class="text-xs text-slate-300">สำหรับผู้เข้าอบรมมาตรฐาน 25–35 ท่าน / รุ่น (ปรับเนื้อหาตามบริบทองค์กรฟรี)</p>
+                        </div>
+                        <span class="text-xs font-heading bg-gold-500/20 text-gold-300 border border-gold-500/30 px-3 py-1 rounded-full self-start sm:self-center">ฟรีค่าเดินทางใน กทม. และปริมณฑล</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 font-heading text-royal-850">
+                                    <th class="py-4 px-6">ประเภทองค์กร / ระดับหลักสูตร</th>
+                                    <th class="py-4 px-6">ครึ่งวัน (3 ชม.)</th>
+                                    <th class="py-4 px-6">เต็มวัน (6 ชม.)</th>
+                                    <th class="py-4 px-6">สิ่งที่รวมในแพ็กเกจ</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr>
+                                    <td class="py-4 px-6 font-medium text-royal-850">หน่วยงานภาครัฐ / สถาบันการศึกษา</td>
+                                    <td class="py-4 px-6 font-heading font-semibold text-slate-700">15,000 บาท</td>
+                                    <td class="py-4 px-6 font-heading font-bold text-gold-600">25,000 – 35,000 บาท</td>
+                                    <td class="py-4 px-6 text-xs text-slate-600">ปรับเนื้อหาตามบริบทหน่วยงาน + อุปกรณ์การ์ดกิจกรรม</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-6 font-medium text-royal-850">องค์กรเอกชน (Level 1 – Level 3)</td>
+                                    <td class="py-4 px-6 font-heading font-semibold text-slate-700">25,000 บาท</td>
+                                    <td class="py-4 px-6 font-heading font-bold text-gold-600">45,000 – 55,000 บาท</td>
+                                    <td class="py-4 px-6 text-xs text-slate-600">วิเคราะห์ผู้เรียน Who-Why-What-Obstacle + รายงานสรุปผล</td>
+                                </tr>
+                                <tr class="bg-gold-50/50">
+                                    <td class="py-4 px-6 font-bold text-royal-850">องค์กรเอกชน (Special Level: Executive)</td>
+                                    <td class="py-4 px-6 font-heading font-semibold text-slate-700">35,000 บาท</td>
+                                    <td class="py-4 px-6 font-heading font-bold text-gold-600">65,000 – 90,000 บาท</td>
+                                    <td class="py-4 px-6 text-xs text-slate-700">Tailor-made Case + Brainwave Tracker + Executive Summary</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-heading font-bold text-royal-850 bg-white border border-slate-200 px-2.5 py-1 rounded-md">Package A • 1 เดือน</span>
+                            <h4 class="font-heading font-bold text-lg text-royal-850 mt-2">Team Communication Booster</h4>
+                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">อบรมเชิงปฏิบัติการเต็มวัน 2 รุ่น (เช่น Lv.1 + Lv.2) พร้อมระบบติดตามผล 7-Day Action Commitment เพื่อยกระดับการสื่อสารทั้งทีม</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200/70">
+                            <div class="font-heading text-xl font-bold text-royal-850">85,000 – 110,000 บาท</div>
+                            <button onclick="openBookingModal('ขอใบเสนอราคา Package A: Team Communication Booster')" class="mt-3 w-full py-2.5 rounded-xl bg-royal-850 hover:bg-royal-800 text-white font-heading text-xs font-semibold transition">
+                                ขอใบเสนอราคา Package A
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-gold-50/60 border-2 border-gold-500 p-6 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-heading font-bold text-gold-700 bg-white border border-gold-200 px-2.5 py-1 rounded-md">Package B • 2 เดือน</span>
+                            <h4 class="font-heading font-bold text-lg text-royal-850 mt-2">Internal Speaker & Facilitator Academy</h4>
+                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">ปั้นวิทยากรและพิธีกรภายในองค์กร (Lv.3 + Lv.4) 3 วันเต็ม + เวิร์กชอปออกแบบหลักสูตร 9 ช่อง + โค้ชชิ่งตรวจการสอนจริง</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-gold-200/70">
+                            <div class="font-heading text-xl font-bold text-gold-700">135,000 – 165,000 บาท</div>
+                            <button onclick="openBookingModal('ขอใบเสนอราคา Package B: Internal Speaker Academy')" class="mt-3 w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-royal-950 font-heading text-xs font-bold transition">
+                                ขอใบเสนอราคา Package B
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-royal-900 text-white border border-royal-800 p-6 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-heading font-bold text-gold-400 bg-gold-500/20 px-2.5 py-1 rounded-md">Package C • 3–6 เดือน</span>
+                            <h4 class="font-heading font-bold text-lg text-white mt-2">Executive & Org Synergy Partner</h4>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">สำรวจความพร้อมองค์กร (TNA) + อบรมผู้บริหาร Special Level + อบรมหัวหน้างาน + โค้ชชิ่งผู้บริหารรายบุคคล 6 ครั้ง</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/10">
+                            <div class="font-heading text-xl font-bold text-gold-400">250,000 – 450,000 บาท</div>
+                            <button onclick="openBookingModal('ขอใบเสนอราคา Package C: Executive & Org Synergy Partner')" class="mt-3 w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-royal-950 font-heading text-xs font-bold transition">
+                                นัดคุยรายละเอียดโครงการ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <div class="bg-royal-950 text-slate-300 rounded-[28px] p-8 sm:p-12 border border-royal-800 hero-card-shadow">
+            <!-- Trusted Clients Strip -->
+            <div class="pb-8 mb-8 border-b border-white/10 text-center">
+                <p class="text-xs font-heading uppercase tracking-widest text-gold-400 mb-4">ได้รับความไว้วางใจจากองค์กรชั้นนำกว่า 100 แห่งทั่วประเทศ</p>
+                <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-xs font-heading text-slate-200">
+                    <span class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10">Toyota Motor Thailand</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10">Dell Technologies</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10">Land & Houses</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10">Central Food Retail (Tops)</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10">ปูนซีเมนต์นครหลวง</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10">กรมสรรพากร</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10">สสส. (SOOK Enterprise)</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <img src="https://res.cloudinary.com/dmo4kq7ej/image/upload/v1796829539/Logo_The_Facilitorium_dpnbrh.png" alt="The Facilitorium" class="h-12 w-12 rounded-2xl bg-white p-1.5">
+                        <img src="https://res.cloudinary.com/dmo4kq7ej/image/upload/v1784901492/cap_vision_logo_rjidzq.png" alt="CAP Vision Institute" class="h-12 w-12 rounded-2xl bg-white p-1.5">
+                        <div>
+                            <div class="font-heading font-bold text-lg text-white">THE FACILITORIUM × CAP VISION</div>
+                            <div class="text-xs text-gold-400">“Transform People, Transform Organization”</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+                        พื้นที่ศักดิ์สิทธิ์สำหรับการบ่มเพาะนักสื่อสาร วิทยากร และผู้นำองค์กร นำโดย <strong class="text-white">ครูเด่น มาสเตอร์ฟา (อนุสรณ์ หนองนา)</strong> ประสบการณ์กว่า 18 ปี มากกว่า 1,000 เวทีทั่วประเทศ
+                    </p>
+                    <p class="text-xs text-slate-500">
+                        สถาบันแคป วิชั่น: 60/319 หมู่บ้านพฤกษ์ลดา 2 ต.ลาดสวาย อ.ลำลูกกา จ.ปทุมธานี 12150
+                    </p>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h4 class="font-heading font-semibold text-white text-sm">หลักสูตร 4+1 ระดับ</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><a href="#academy" onclick="openLevelModal('lv1')" class="hover:text-gold-400 transition">Level 1: Speak with Confidence & Flow</a></li>
+                        <li><a href="#academy" onclick="openLevelModal('lv2')" class="hover:text-gold-400 transition">Level 2: Professional Pitch & Connection</a></li>
+                        <li><a href="#academy" onclick="openLevelModal('lv3')" class="hover:text-gold-400 transition">Level 3: Mastery MC & Stage Facilitation</a></li>
+                        <li><a href="#academy" onclick="openLevelModal('lv4')" class="hover:text-gold-400 transition">Level 4: Signature & Personal Branding</a></li>
+                        <li><a href="#academy" onclick="openLevelModal('special')" class="hover:text-gold-400 transition">Special: Executive Leadership Speaking</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h4 class="font-heading font-semibold text-white text-sm">ติดต่อครูเด่น & ทีมงานสถาบัน</h4>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-gold-400"></i><a href="tel:0932235919" class="hover:text-gold-400">093-223-5919</a></li>
+                        <li class="flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4 text-gold-400"></i><span>LINE OA: <strong class="text-white">@denmasterfa</strong> (dencapvision)</span></li>
+                        <li class="flex items-center gap-2"><i data-lucide="globe" class="w-4 h-4 text-gold-400"></i><a href="https://facilitorium.denmasterfa.com/" target="_blank" class="hover:text-gold-400">facilitorium.denmasterfa.com</a></li>
+                        <li class="flex items-center gap-2"><i data-lucide="external-link" class="w-4 h-4 text-gold-400"></i><a href="https://opl.to/dencapvision" target="_blank" class="hover:text-gold-400">opl.to/dencapvision</a></li>
+                    </ul>
+                    <div class="pt-2 flex flex-wrap gap-2 text-[11px] font-heading">
+                        <a href="https://facebook.com/cheumkon" target="_blank" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-gold-500 hover:text-royal-950 transition">FB: @cheumkon</a>
+                        <a href="https://youtube.com/@thecapvision" target="_blank" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-gold-500 hover:text-royal-950 transition">YT: @thecapvision</a>
+                        <a href="https://tiktok.com/@denmasterfa" target="_blank" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-gold-500 hover:text-royal-950 transition">TikTok: @denmasterfa</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <p>© 2026 THE FACILITORIUM (FA-OS SYSTEM) • CAP Vision Institute. All rights reserved.</p>
+                <p>Designed with CAP Theory & DMF Framework by Kru Den Masterfa</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 9. FLOATING BOTTOM-RIGHT SPARKLE FAB BUTTON (EXACT MATCH TO SCREENSHOT) -->
+    <button onclick="openAiDrawer()" aria-label="FA-OS AI Navigator"
+            class="fixed bottom-6 right-6 z-40 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-royal-850 hover:bg-royal-800 text-gold-400 shadow-2xl shadow-royal-950/40 border-2 border-gold-400/30 flex items-center justify-center transition-transform hover:scale-105 group">
+        <!-- Custom 4-Point Sparkle SVG matching screenshot -->
+        <svg class="w-7 h-7 sm:w-8 sm:h-8 text-gold-400 group-hover:rotate-12 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+            <path d="M5 3v4M3 5h4"/>
+        </svg>
+    </button>
+
+    <!-- DRAWER: FA-OS AI LEARNING NAVIGATOR & SELF-ASSESSMENT QUIZ -->
+    <div id="ai-drawer" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-end bg-royal-950/70 backdrop-blur-sm">
+        <div class="bg-white w-full sm:max-w-md h-[88vh] sm:h-full sm:rounded-l-3xl rounded-t-3xl shadow-2xl border-l border-slate-200 flex flex-col justify-between overflow-hidden">
+            <!-- Drawer Header -->
+            <div class="bg-royal-900 text-white p-6 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-royal-850 border border-gold-400/40 flex items-center justify-center text-gold-400">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-base text-white">FA-OS Learning Navigator</h3>
+                        <p class="text-xs text-gold-300">ประเมินสภาวะและค้นหาหลักสูตร 4+1 ที่ใช่</p>
+                    </div>
+                </div>
+                <button onclick="closeAiDrawer()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Drawer Body: 3-Question Diagnostic Quiz -->
+            <div class="p-6 overflow-y-auto flex-1 space-y-5">
+                <div class="bg-gold-50 border border-gold-200 rounded-2xl p-3.5 text-xs text-royal-850">
+                    เลือกคำตอบที่ตรงกับคุณมากที่สุด ระบบ FA-OS จะวิเคราะห์ระดับการสื่อสาร (Level 1 – Special Level) ที่เหมาะกับคุณทันทีครับ
+                </div>
+
+                <!-- Q1 -->
+                <div class="space-y-2">
+                    <label class="block font-heading font-semibold text-xs text-royal-850">1. บทบาทหลักของคุณในปัจจุบัน?</label>
+                    <div class="space-y-1.5" id="quiz-q1">
+                        <button type="button" onclick="selectQuizOption('q1', 'starter', this)" class="quiz-btn w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-gold-500 text-xs transition flex items-center justify-between">
+                            <span>ผู้เริ่มต้น / พนักงานทั่วไป / นักศึกษา</span>
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-500 opacity-0 check-icon"></i>
+                        </button>
+                        <button type="button" onclick="selectQuizOption('q1', 'pro', this)" class="quiz-btn w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-gold-500 text-xs transition flex items-center justify-between">
+                            <span>นักขาย / การตลาด / เจ้าของธุรกิจ</span>
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-500 opacity-0 check-icon"></i>
+                        </button>
+                        <button type="button" onclick="selectQuizOption('q1', 'mc', this)" class="quiz-btn w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-gold-500 text-xs transition flex items-center justify-between">
+                            <span>พิธีกร / ผู้นำประชุม / วิทยากรภายใน</span>
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-500 opacity-0 check-icon"></i>
+                        </button>
+                        <button type="button" onclick="selectQuizOption('q1', 'expert', this)" class="quiz-btn w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-gold-500 text-xs transition flex items-center justify-between">
+                            <span>โค้ช / ที่ปรึกษา / วิทยากร / ครีเอเตอร์</span>
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-500 opacity-0 check-icon"></i>
+                        </button>
+                        <button type="button" onclick="selectQuizOption('q1', 'exec', this)" class="quiz-btn w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-gold-500 text-xs transition flex items-center justify-between">
+                            <span>ผู้บริหารระดับสูง / ผู้อำนวยการ / หัวหน้าทีม</span>
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-500 opacity-0 check-icon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="space-y-2">
+                    <label class="block font-heading font-semibold text-xs text-royal-850">2. ความท้าทายหลักที่อยากปลดล็อก?</label>
+                    <div class="space-y-1.5" id="quiz-q2">
+                        <button type="button" onclick="selectQuizOption('q2', 'fear', this)" class="quiz-btn w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-gold-500 text-xs transition flex items-center justify-between">
+                            <span>ตื่นเวที ใจสั่น เริ่มพูดไม่ถูก เรียบเรียงไม่ได้</span>
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-500 opacity-0 check-icon"></i>
+                        </button>
+                        <button type="button" onclick="selectQuizOption('q2', 'pitch', this)" class="quiz-btn w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-gold-500 text-xs transition flex items-center justify-between">
+                            <span>นำเสนอแล้วคนฟังไม่อิน ปิดดีล/ขออนุมัติยาก</span>
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-500 opacity-0 check-icon"></i>
+                        </button>
+                        <button type="button" onclick="selectQuizOption('q2', 'stage', this)" class="quiz-btn w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-gold-500 text-xs transition flex items-center justify-between">
+                            <span>คุมจังหวะเวที/เสวนา และแก้ปัญหาสดไม่คล่อง</span>
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-500 opacity-0 check-icon"></i>
+                        </button>
+                        <button type="button" onclick="selectQuizOption('q2', 'brand', this)" class="quiz-btn w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-gold-500 text-xs transition flex items-center justify-between">
+                            <span>มีของดีแต่อยากปั้นแบรนด์ สร้างคอร์ส & รายได้</span>
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-500 opacity-0 check-icon"></i>
+                        </button>
+                        <button type="button" onclick="selectQuizOption('q2', 'lead', this)" class="quiz-btn w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-gold-500 text-xs transition flex items-center justify-between">
+                            <span>สื่อสารวิสัยทัศน์ จูงใจทีม และลดความขัดแย้ง</span>
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-500 opacity-0 check-icon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Quiz Result Box -->
+                <div id="quiz-result-box" class="hidden bg-royal-900 text-white rounded-2xl p-4 border border-gold-400/50 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-heading font-bold uppercase px-2 py-0.5 rounded bg-gold-500 text-royal-950">แนะนำสำหรับคุณ</span>
+                        <span id="quiz-rec-badge" class="text-[11px] text-gold-300 font-heading"></span>
+                    </div>
+                    <h4 id="quiz-rec-title" class="font-heading font-bold text-base text-white"></h4>
+                    <p id="quiz-rec-desc" class="text-xs text-slate-300"></p>
+                    <button id="quiz-jump-btn" onclick="" class="w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-royal-950 font-heading font-bold text-xs transition">
+                        เปิดดูแผนการสอนหลักสูตรนี้
+                    </button>
+                </div>
+            </div>
+
+            <!-- Drawer Footer -->
+            <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between">
+                <button onclick="resetQuiz()" class="text-xs font-heading text-slate-500 hover:text-royal-850 flex items-center gap-1">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> รีเซ็ตคำตอบ
+                </button>
+                <button onclick="closeAiDrawer(); openBookingModal('ปรึกษาเส้นทางการเรียนกับทีมงาน CAP Vision');" class="text-xs font-heading font-semibold text-gold-600 hover:text-gold-700">
+                    คุยกับทีมงานโดยตรง →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 1: COURSE SYLLABUS & 5-STEP LESSON PLAN MODAL -->
+    <div id="syllabus-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-royal-950/80 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 my-8">
+            <div class="bg-royal-900 text-white p-6 sm:p-8 relative">
+                <button onclick="closeLevelModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div class="flex items-center gap-2 mb-2">
+                    <span id="modal-level-badge" class="bg-gold-500 text-royal-950 text-xs font-heading font-bold px-3 py-0.5 rounded-full"></span>
+                    <span id="modal-dmf-badge" class="bg-white/10 text-gold-300 text-xs font-heading px-3 py-0.5 rounded-full border border-white/15"></span>
+                </div>
+                <h3 id="modal-title" class="font-heading text-2xl sm:text-3xl font-bold text-white"></h3>
+                <p id="modal-subtitle" class="text-gold-300 text-sm mt-1"></p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6 max-h-[68vh] overflow-y-auto">
+                <div class="bg-gold-50 border border-gold-200 rounded-2xl p-4">
+                    <div class="text-xs font-heading font-bold text-gold-700 uppercase mb-1">เป้าหมายผลลัพธ์การเรียนรู้ (Course Learning Outcome)</div>
+                    <p id="modal-clo" class="text-sm text-royal-850 font-medium"></p>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-royal-850 text-base mb-3 flex items-center gap-2">
+                        <i data-lucide="book-open" class="w-4 h-4 text-gold-600"></i> 4 โมดูลเนื้อหาและเวิร์กชอปหลัก
+                    </h4>
+                    <div id="modal-modules" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-royal-850 text-base mb-3 flex items-center gap-2">
+                        <i data-lucide="clock" class="w-4 h-4 text-gold-600"></i> ตารางกระบวนการสอน 5 ขั้น (09.00 – 16.00 น.)
+                    </h4>
+                    <div id="modal-schedule" class="space-y-2.5"></div>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs text-slate-500 block">ค่าลงทะเบียน (Early Bird / ปกติ)</span>
+                    <span id="modal-price" class="font-heading text-xl font-bold text-royal-850"></span>
+                </div>
+                <div class="flex gap-3 w-full sm:w-auto">
+                    <button id="modal-load-canvas-btn" onclick="" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-royal-850 font-heading text-xs font-semibold transition">
+                        ดูใน Template 9 ช่อง
+                    </button>
+                    <button id="modal-enroll-btn" onclick="" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-royal-950 font-heading text-xs sm:text-sm font-bold shadow-md transition">
+                        สมัครเรียน / ขอใบเสนอราคา
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: QUICK STARTS FREE LESSON MODAL -->
+    <div id="quickstart-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-royal-950/80 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 my-8">
+            <div class="bg-royal-900 text-white p-6 relative">
+                <button onclick="closeQuickStartModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <span class="text-xs font-heading text-gold-400 uppercase tracking-wider">Free Knowledge Capsule</span>
+                <h3 class="font-heading text-xl sm:text-2xl font-bold text-white mt-1">5 เทคนิคลับเปิดวงคุย & เปิดเวที 10 วินาทีแรก</h3>
+            </div>
+            <div class="p-6 space-y-3 text-sm text-slate-700 max-h-[65vh] overflow-y-auto">
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <strong class="font-heading text-royal-850">1. กฎ Shift Focus (เปลี่ยนโฟกัสทันที):</strong> หยุดถามว่า "ฉันจะพูดดีไหม" แล้วเปลี่ยนเป็น "วันนี้ผู้ฟังจะได้อะไรกลับไป" ความประหม่าจะลดลงทันที 70%
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <strong class="font-heading text-royal-850">2. หายใจลึก 3 ครั้ง & ยิ้มใน 5 วินาทีแรก:</strong> ปรับคลื่นสมองสู่ Alpha Wave ด้วยการหายใจลึกและสบตาผู้ฟัง 3 จุด (ซ้าย-กลาง-ขวา)
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <strong class="font-heading text-royal-850">3. สูตรเปิดการพูด 10 วินาที (ทักทาย – เจตนา – ประโยชน์):</strong> บอกให้ชัดว่าคุณตั้งใจมาแบ่งปันอะไร และผู้ฟังจะได้ผลลัพธ์อะไร
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <strong class="font-heading text-royal-850">4. ตั้งคำถามปลอดภัย (Safe Circle Check-in):</strong> เริ่มต้นด้วยคำถามที่ทุกคนตอบได้โดยไม่รู้สึกถูกตัดสิน เพื่อสร้างพื้นที่ปลอดภัย
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <strong class="font-heading text-royal-850">5. จัดระเบียบความคิดแบบ 3-Point Rule:</strong> ย่อเรื่องที่ซับซ้อนให้เหลือ 3 ประเด็นหลักเสมอ เพื่อให้จำง่ายและไม่พูดออกทะเล
+                </div>
+            </div>
+            <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
+                <button onclick="closeQuickStartModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-heading font-semibold text-slate-700">ปิดหน้าต่าง</button>
+                <button onclick="closeQuickStartModal(); openLevelModal('lv1');" class="px-5 py-2 rounded-xl bg-royal-850 text-white text-xs font-heading font-semibold">ดูหลักสูตร Level 1 เต็มรูปแบบ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: BOOKING / FA-OS REGISTRATION MODAL -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-royal-950/80 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 my-8">
+            <div class="bg-royal-900 text-white p-6 relative">
+                <button onclick="closeBookingModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <span class="text-xs font-heading text-gold-400 uppercase tracking-wider">FA-OS Portal • CAP Vision Institute</span>
+                <h3 class="font-heading text-xl font-bold text-white mt-1">สมัครเรียน / ขอรับคำปรึกษา</h3>
+            </div>
+
+            <form id="booking-form" onsubmit="submitBookingForm(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block font-heading text-xs font-semibold text-royal-850 mb-1">รายการ / หลักสูตรที่สนใจ</label>
+                    <select id="booking-quick-select" onchange="if(this.value){document.getElementById('booking-program').value=this.value;}" class="w-full mb-2 bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-heading text-slate-600 focus:outline-none focus:border-gold-500">
+                        <option value="">-- เลือกด่วน: คอร์สออนไลน์ / VIP Membership / 4+1 Levels --</option>
+                        <option value="สมัครสมาชิก FA-OS VIP Membership (฿590/เดือน)">FA-OS VIP Membership (฿590/เดือน)</option>
+                        <option value="สมัครเรียนออนไลน์: Facilitation Mastery (฿4,900)">Online Course: Facilitation Mastery (฿4,900)</option>
+                        <option value="สมัครเรียนออนไลน์: AI for Change-Makers (ฟรี ฿0)">Online Course: AI for Change-Makers (ฟรี ฿0)</option>
+                        <option value="สมัครเรียนออนไลน์: Leadership Wisdom (฿7,500)">Online Course: Leadership Wisdom (฿7,500)</option>
+                        <option value="สมัครเรียน Level 1: Speak with Confidence (4,900.-)">Workshop Level 1: Speak with Confidence (4,900.-)</option>
+                        <option value="สมัครเรียน Level 2: Professional Pitch (7,900.-)">Workshop Level 2: Professional Pitch (7,900.-)</option>
+                        <option value="สมัครเรียน Level 3: Mastery Stage MC (9,900.-)">Workshop Level 3: Mastery Stage MC (9,900.-)</option>
+                        <option value="สมัครเรียน Level 4: Signature & Branding (18,900.-)">Workshop Level 4: Signature & Branding (18,900.-)</option>
+                        <option value="สมัครเรียน Special Level: Executive Leadership (22,900.-)">Special Level: Executive Leadership (22,900.-)</option>
+                    </select>
+                    <input id="booking-program" type="text" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-royal-850 font-medium focus:outline-none focus:border-gold-500">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-heading text-xs font-semibold text-royal-850 mb-1">ชื่อ - นามสกุล *</label>
+                        <input id="booking-name" type="text" required placeholder="ระบุชื่อของคุณ" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold-500">
+                    </div>
+                    <div>
+                        <label class="block font-heading text-xs font-semibold text-royal-850 mb-1">เบอร์โทรศัพท์ / LINE ID *</label>
+                        <input id="booking-contact" type="text" required placeholder="08X-XXX-XXXX" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-heading text-xs font-semibold text-royal-850 mb-1">ประเภทผู้เรียน</label>
+                    <select id="booking-type" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold-500">
+                        <option value="บุคคลทั่วไป (Public Workshop / 1:1)">บุคคลทั่วไป (Public Workshop / 1:1 Coaching)</option>
+                        <option value="องค์กรเอกชน (In-house Training)">องค์กรเอกชน (ขอใบเสนอราคา In-house Training)</option>
+                        <option value="หน่วยงานภาครัฐ / สถาบันการศึกษา">หน่วยงานภาครัฐ / สถาบันการศึกษา</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-heading text-xs font-semibold text-royal-850 mb-1">เป้าหมายหรือโจทย์ที่อยากพัฒนาเพิ่มเติม</label>
+                    <textarea id="booking-note" rows="2" placeholder="เช่น จำนวนผู้เข้าอบรม ช่วงเวลาที่สะดวก หรือเป้าหมายการสื่อสาร..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:border-gold-500 resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-gold-500 hover:bg-gold-400 text-royal-950 font-heading font-bold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle" class="w-4 h-4"></i>
+                    <span>ยืนยันข้อมูล & สร้างใบสรุปคำขอ</span>
+                </button>
+            </form>
+
+            <!-- Ticket Confirmation View -->
+            <div id="booking-ticket" class="hidden p-6 space-y-4 bg-slate-50">
+                <div class="bg-white border-2 border-gold-500 rounded-2xl p-5 space-y-3 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                        <span class="text-xs font-heading font-bold text-gold-600">FA-OS REGISTRATION TICKET</span>
+                        <span id="ticket-id" class="text-xs font-mono text-slate-400"></span>
+                    </div>
+                    <p id="ticket-summary" class="text-sm text-royal-850 whitespace-pre-line leading-relaxed"></p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <button onclick="copyTicketText()" class="flex-1 bg-royal-850 hover:bg-royal-800 text-white font-heading text-xs font-semibold py-3 rounded-xl transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="copy" class="w-4 h-4 text-gold-400"></i> คัดลอกส่ง LINE @denmasterfa
+                    </button>
+                    <a href="tel:0932235919" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-heading text-xs font-semibold py-3 rounded-xl transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="phone" class="w-4 h-4"></i> โทรปรึกษา 093-223-5919
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- APPLICATION JAVASCRIPT -->
+    <script>
+        // 1. MASTER DATA: 4+1 LEVELS PATHWAY
+        const LEVELS_DATA = [
+            {
+                id: 'lv1',
+                badge: 'Level 1 • Foundation',
+                dmf: 'DMF: รู้สึก & สัมผัส',
+                title: 'Speak with Confidence & Flow',
+                thaiTitle: 'ระดับเริ่มต้น: ปลดล็อกความประหม่า สู่พลังการพูดอย่างเป็นธรรมชาติ',
+                target: 'ผู้เริ่มต้น คนขี้อาย พูดไม่เป็น เรียบเรียงไม่ถูก หรือตื่นเวทีทุกครั้งที่จับไมค์',
+                outcome: 'หายประหม่า กล้ายืนหน้าเวที เริ่มต้นพูดได้ใน 10 วินาที และสื่อสารด้วยความเป็นตัวเอง',
+                clo: 'ผู้เรียนสามารถปลดล็อกความกลัวการถูกตัดสิน ปรับสภาวะคลื่นสมองให้สงบ และพูดเปิดเวที 10 วินาทีแรกได้อย่างมั่นใจและเป็นธรรมชาติ',
+                priceEarly: '4,900 บาท',
+                priceStd: '6,900 บาท',
+                highlight: '10-Sec Hook • Shift Focus • Brainwave Reset',
+                modules: [
+                    { name: '1. Decoding Stage Fear', desc: 'ถอดรหัสความกลัว 4 ด้าน และปรับเสียงในหัวด้วย Self-Talk Power' },
+                    { name: '2. The 10-Second Hook', desc: 'สูตรเปิดการพูด 10 วินาทีแรก (ทักทาย – บอกเจตนา – บอกประโยชน์)' },
+                    { name: '3. Body, Voice & Presence', desc: 'การหายใจลึก 3 ครั้ง ยิ้มใน 5 วินาทีแรก สบตา 3 จุด และภาษากายเปิดกว้าง' },
+                    { name: '4. Simple Structure (3-Point Rule)', desc: 'การจัดระเบียบความคิดแบบ 3 ประเด็น ไม่ให้พูดวนหรือลืมเนื้อหา' }
+                ],
+                schedule: [
+                    { time: '09.00–09.45', step: '1. Check-in', detail: 'วงสนทนาปลอดภัย (Safe Circle) & เลือก Oracle Cards แทนความรู้สึก' },
+                    { time: '09.45–11.00', step: '2. Awareness', detail: 'สำรวจความกลัวเวที + ฝึกกฎ Shift Focus & Brainwave Reset' },
+                    { time: '11.00–12.00', step: '3. Practice (1)', detail: 'ฝึกหายใจ คุมโทนเสียง ยิ้ม 5 วินาทีแรก และวางโครง 3-Point Rule' },
+                    { time: '13.00–15.00', step: '3. Practice (2)', detail: 'ลงเวทีจริงฝึก 10-Second Hook & พูดเรื่องที่ชอบ 1 นาทีพร้อม Positive Feedback' },
+                    { time: '15.00–16.00', step: '4–5. Summary & AAR', detail: 'สรุปสมการความมั่นใจ + บันทึก AAR Card & แผนฝึกฝน 7 วัน' }
+                ]
+            },
+            {
+                id: 'lv2',
+                badge: 'Level 2 • Professional',
+                dmf: 'DMF: เห็น & สัมผัส',
+                title: 'Professional Pitch & Persuasive Connection',
+                thaiTitle: 'ระดับมืออาชีพ: นำเสนอทรงพลัง สร้างเครือข่าย และปิดดีลด้วยใจ',
+                target: 'พนักงานขาย นักการตลาด ผู้ประกอบการ หัวหน้าทีม และคนทำงานที่ต้อง Pitch งาน',
+                outcome: 'Pitch งานได้คมชัด สร้างคอนเนกชันเชิงลึก และปรับการสื่อสารให้เหมาะกับทุกบริบทธุรกิจ',
+                clo: 'ผู้เรียนสามารถวิเคราะห์จิตวิทยาผู้ฟัง ออกแบบโครงสร้างการ Pitch ธุรกิจด้วย 4P และเล่าเรื่อง StorySelling เพื่อสร้างความร่วมมือและปิดดีลได้',
+                priceEarly: '7,900 บาท',
+                priceStd: '9,900 บาท',
+                highlight: '4P Pitch • StorySelling • Who-Why-What-Obstacle',
+                modules: [
+                    { name: '1. Audience Empathy Mapping', desc: 'อ่านบริบทและความต้องการผู้ฟังด้วยกรอบ Who – Why – What – Obstacle' },
+                    { name: '2. The 4P Persuasive Pitch', desc: 'โครงสร้างโน้มน้าวใจ: Problem → Promise → Proof → Process' },
+                    { name: '3. StorySelling 5 Elements', desc: 'เล่าเรื่องจริง 5 องค์ประกอบ (ตัวละคร–ฉาก–ปัญหา–จุดเปลี่ยน–บทเรียน)' },
+                    { name: '4. Networking & Funnel Questioning', desc: 'เทคนิคตั้งคำถามเปิดพื้นที่และรับมือข้อโต้แย้งทางธุรกิจ' }
+                ],
+                schedule: [
+                    { time: '09.00–09.45', step: '1. Check-in', detail: 'Business Speed Networking แนะนำตัว 30 วินาทีแบบเน้นคุณค่า' },
+                    { time: '09.45–11.00', step: '2. Awareness', detail: 'วิเคราะห์สาเหตุที่คนฟังไม่อิน & ทำใบงาน Audience Empathy Mapping' },
+                    { time: '11.00–12.00', step: '3. Practice (1)', detail: 'ออกแบบสคริปต์ 4P Pitch Canvas & เทคนิคใช้เสียงเน้นคำ' },
+                    { time: '13.00–15.00', step: '3. Practice (2)', detail: 'StorySelling จากไพ่ภาพ & แข่ง 2-Min Pitch Challenge' },
+                    { time: '15.00–16.00', step: '4–5. Summary & AAR', detail: 'สรุป 3 พลัง (ขายได้–สอนเป็น–คนอิน) & Peer Review Start-Stay-Stop' }
+                ]
+            },
+            {
+                id: 'lv3',
+                badge: 'Level 3 • Stage MC',
+                dmf: 'DMF: สัมผัส & สอดคล้อง',
+                title: 'Mastery MC & Stage Facilitation',
+                thaiTitle: 'ระดับการเป็นพิธีกร: ศิลปะการเป็นพิธีกร นำเสวนา และคุมจังหวะเวที',
+                target: 'พิธีกรอีเวนต์ ผู้ดำเนินรายการเสวนา ผู้นำประชุม และวิทยากรกระบวนการในองค์กร',
+                outcome: 'ดำเนินรายการได้ลื่นไหล นำเสวนา-อภิปรายได้เฉียบคม รับมือสถานการณ์เฉพาะหน้าอย่างมืออาชีพ',
+                clo: 'ผู้เรียนสามารถทำหน้าที่ Stage Facilitator ควบคุมจังหวะเวที นำเสวนา-อภิปราย ฟังจับประเด็นคม และแก้ไขสถานการณ์เฉพาะหน้าได้อย่างมืออาชีพ',
+                priceEarly: '9,900 บาท',
+                priceStd: '12,900 บาท',
+                highlight: 'Stage Facilitator • Deep Listening • Crisis Handling',
+                modules: [
+                    { name: '1. Role of Stage Facilitator', desc: 'ยกระดับพิธีกรอ่านสคริปต์ สู่ผู้สร้างบรรยากาศ Good Context, Good Energy' },
+                    { name: '2. Script & Cue Management', desc: 'วางโครงสร้างลำดับพิธีการ เขียนสคริปต์เชื่อมช่วง และคุมเวลาบนเวที' },
+                    { name: '3. Panel Moderation & Deep Listening', desc: 'นำเสวนา-อภิปราย จับประเด็นคม (Key Extraction) และตั้งคำถามต่อยอด' },
+                    { name: '4. Improvisation & Crisis Handling', desc: 'แก้ปัญหาเฉพาะหน้าเมื่อคิวรวน ไมค์ดับ หรือวิทยากรพูดเกินเวลา' }
+                ],
+                schedule: [
+                    { time: '09.00–09.45', step: '1. Check-in', detail: 'Energy Check & Voice Warm-up บริหารลมหายใจและพลังเสียง' },
+                    { time: '09.45–11.00', step: '2. Awareness', detail: 'วิเคราะห์ Announcer vs. Stage Facilitator จากเวทีเสวนาระดับประเทศ' },
+                    { time: '11.00–12.00', step: '3. Practice (1)', detail: 'เขียน Cue Sheet Template & ฝึก Deep Listening + Funnel Questioning' },
+                    { time: '13.00–15.00', step: '3. Practice (2)', detail: 'Live Panel Simulation เวทีเสวนาจำลองพร้อมสุ่มการ์ดวิกฤตแก้สด' },
+                    { time: '15.00–16.00', step: '4–5. Summary & AAR', detail: 'สรุปกฎคุมเวลา-ประเด็น-พลังงาน & ประเมิน 3 มิติหลังเวที' }
+                ]
+            },
+            {
+                id: 'lv4',
+                badge: 'Level 4 • Mastery',
+                dmf: 'DMF: รู้ & สอดคล้อง',
+                title: 'Signature Communication & Personal Branding',
+                thaiTitle: 'ระดับเชี่ยวชาญเฉพาะ: สร้างเอกลักษณ์การสื่อสาร ปั้นแบรนด์ และสร้างรายได้',
+                target: 'โค้ช ที่ปรึกษา วิทยากรอาชีพ ผู้เชี่ยวชาญเฉพาะด้าน และครีเอเตอร์ (KOL)',
+                outcome: 'มีสไตล์การสื่อสารที่เป็นเอกลักษณ์ สร้างแบรนด์บุคคล และต่อยอดเป็นอาชีพ/รายได้ที่ยั่งยืน',
+                clo: 'ผู้เรียนสามารถค้นพบ Speaker DNA ออกแบบลายเซ็นการพูด แปลงประสบการณ์เป็นหลักสูตรใน Template 9 ช่อง และจัดทำ Portfolio + Rate Card พร้อมสร้างรายได้',
+                priceEarly: '18,900 บาท (รวมโค้ช 1:1)',
+                priceStd: '25,000 บาท',
+                highlight: 'Speaker DNA • Template 9 ช่อง • Portfolio & Rate Card',
+                modules: [
+                    { name: '1. Discovering My Speaker DNA', desc: 'ค้นหา 6 แก่นตัวตน (Passion–Experience–Skills–Character–Story–Impact)' },
+                    { name: '2. Psychology & Charisma', desc: 'จิตวิทยาการดึงดูดผู้ฟัง การใช้จังหวะเสียง อารมณ์ และเสน่ห์เฉพาะบุคคล' },
+                    { name: '3. Curriculum Architecture (9 ช่อง)', desc: 'แปลงประสบการณ์เป็นหลักสูตรหรือ Signature Talk ในกระดาษ 1 แผ่น' },
+                    { name: '4. Monetization & Life Mission', desc: 'ทำ Portfolio 1 หน้า, Rate Card และโมเดลสร้างรายได้ 5 ช่องทาง' }
+                ],
+                schedule: [
+                    { time: '09.00–09.45', step: '1. Check-in', detail: 'คำถามสะท้อนคิด 10 Minutes on Stage ค้นหาเรื่องเล่าแห่งชีวิต' },
+                    { time: '09.45–11.00', step: '2. Awareness', detail: 'เติมวงล้อ Speaker DNA Wheel & Pain-Point Matching Model' },
+                    { time: '11.00–12.00', step: '3. Practice (1)', detail: 'เวิร์กชอปออกแบบหลักสูตร/ทอล์กของตนเองลง Template 9 ช่อง' },
+                    { time: '13.00–15.00', step: '3. Practice (2)', detail: 'นำเสนอ Signature Talk 5 นาที + ทำ Portfolio & Rate Card Blueprint' },
+                    { time: '15.00–16.00', step: '4–5. Summary & AAR', detail: 'วางแผน Go-to-Market 30 วัน & นัดหมายโค้ชส่วนตัว 1:1' }
+                ]
+            },
+            {
+                id: 'special',
+                badge: 'Special Level • Executive',
+                dmf: 'DMF: ครบวงจรทั้ง 5 มิติ',
+                title: 'Executive Leadership Speaking',
+                thaiTitle: 'ระดับพิเศษผู้บริหารองค์กร: การพูดในภาวะผู้นำ สร้างวิสัยทัศน์และวัฒนธรรม',
+                target: 'ผู้บริหารระดับสูง (C-Level), ผู้อำนวยการฝ่าย, ผู้จัดการ และหัวหน้างาน',
+                outcome: 'จูงใจทีมงาน สั่งงานชัดเจน ขจัดความขัดแย้ง และสื่อสารวิสัยทัศน์เพื่อยกระดับภาพลักษณ์องค์กร',
+                clo: 'ผู้บริหารสามารถสื่อสารวิสัยทัศน์ด้วยโครงสร้าง 3P สั่งงานและโค้ชทีมได้อย่างมีพลัง พร้อมใช้ Meaningful Dialogue ขจัดข้อขัดแย้งเพื่อเสริมภาพลักษณ์องค์กร',
+                priceEarly: '22,900 บาท',
+                priceStd: '29,000 บาท',
+                highlight: '3P Vision • GROW Coaching • Meaningful Dialogue',
+                modules: [
+                    { name: '1. Executive Presence & Language', desc: 'ความต่างระหว่างภาษาทั่วไปกับภาษาผู้นำที่สร้างความเชื่อมั่นและภาพลักษณ์' },
+                    { name: '2. Vision & Idea Pitching (3P)', desc: 'สื่อสารวิสัยทัศน์ด้วย Point (ประเด็นชัด) – Proof (หลักฐานแน่น) – Passion (ใจ)' },
+                    { name: '3. Motivational & Coaching Talk', desc: 'ปลุกพลังทีม Morning Talk และสั่งงานด้วย GROW Coaching Model' },
+                    { name: '4. Conflict & Difficult Conversations', desc: 'แจ้งข่าวร้ายและขจัดข้อขัดแย้งข้ามสายงานด้วย Meaningful Dialogue' }
+                ],
+                schedule: [
+                    { time: '09.00–09.45', step: '1. Check-in', detail: 'Executive Safe Space Dialogue แลกเปลี่ยนโจทย์การสื่อสารผู้บริหาร' },
+                    { time: '09.45–11.00', step: '2. Awareness', detail: 'ถอดรหัสภาษาผู้นำ & ความต่างระหว่าง สั่ง – สอน – โค้ช' },
+                    { time: '11.00–12.00', step: '3. Practice (1)', detail: 'ฝึกแถลงวิสัยทัศน์และนโยบายองค์กรด้วย 3P Leadership Canvas' },
+                    { time: '13.00–15.00', step: '3. Practice (2)', detail: 'Executive Crisis Simulation จำลองแจ้งข่าวร้ายและไกล่เกลี่ยข้อขัดแย้ง' },
+                    { time: '15.00–16.00', step: '4–5. Summary & AAR', detail: 'ร่าง Statement of Meaning สำหรับสื่อสารกับทีมในสัปดาห์ถัดไป' }
+                ]
+            }
+        ];
+
+        // 2. TEMPLATE 9-BOX PRESETS
+        const CANVAS_PRESETS = {
+            lv1: [
+                'ผู้เริ่มต้นพูดในที่สาธารณะ พนักงานใหม่ หรือคนขี้อายที่ตื่นเวทีง่าย',
+                'ใจสั่น กลัวพูดผิด เริ่มต้นไม่ถูก พูดวนไปวนมาจนคนฟังไม่เข้าใจ',
+                'กล้ายืนจับไมค์ เปิดการพูดใน 10 วินาทีแรกได้มั่นใจและเป็นธรรมชาติ',
+                'กลัวถูกตัดสิน เปรียบเทียบตัวเองกับคนอื่น คิดว่าต้องสมบูรณ์แบบ',
+                '1) กฎ Shift Focus เปลี่ยนจากฉันเป็นผู้ฟัง 2) สูตรเปิด 10 วินาที 3) โครงสร้าง 3-Point Rule',
+                'วงสนทนาปลอดภัย (Safe Circle) และฝึกเปิดไมค์ 20 วินาทีหน้าห้อง',
+                'กรณีศึกษาน้องพู (จากคนขี้อาย สู่ครูสอนศิลปะเยาวชน) และน้องทีม (ช่างภาพ)',
+                'Brainwave Reset, Self-Talk Cards และ Positive Feedback Circle',
+                'บันทึกคลิปพูด 1 นาที + ใบงาน AAR (What - So What - Now What)'
+            ],
+            lv2: [
+                'ทีมขาย นักการตลาด เจ้าของธุรกิจ และหัวหน้าโครงการที่ต้อง Pitch งาน',
+                'นำเสนอสไลด์ยืดเยื้อ คนฟังไม่อิน ปิดดีลหรือขออนุมัติงบประมาณไม่ผ่าน',
+                'Pitch งานได้คมชัดใน 2 นาที เล่าเรื่องจับใจ และสร้างเครือข่ายความร่วมมือได้',
+                'กังวลข้อมูลเยอะเกินไป กลัวโดนปฏิเสธ ไม่กล้าถามเจาะลึกความต้องการลูกค้า',
+                '1) วิเคราะห์ผู้ฟัง Who-Why-What-Obstacle 2) โครงสร้าง 4P Pitch 3) StorySelling 5 องค์ประกอบ',
+                'Business Speed Networking 30 วินาที และแข่ง 2-Min Pitch Challenge',
+                'เรื่องเล่าจริงการปิดดีลลูกค้าองค์กรด้วยการเปลี่ยน Pain เป็น Promise',
+                'Audience Empathy Mapping, Oracle Cards for Storytelling & Funnel Questioning',
+                'คะแนนประเมิน 4P Pitch Score + Peer Review แบบ Start – Stay – Stop'
+            ],
+            lv3: [
+                'พิธีกรงานอีเวนต์ ผู้ดำเนินรายการเสวนา ผู้นำประชุม และวิทยากรภายในองค์กร',
+                'อ่านสคริปต์แข็งทื่อ คุมเวลาไม่อยู่ จับประเด็นวิทยากรไม่ได้ แก้ปัญหาสดไม่ทัน',
+                'เป็น Stage Facilitator ที่เชื่อมโยงคนทั้งห้อง คุมจังหวะและนำเสวนาได้อย่างมือโปร',
+                'กลัวเดดแอร์บนเวที กลัววิทยากรพูดออกทะเล หรือเกิดเหตุขัดข้องทางเทคนิค',
+                '1) บทบาท Stage Facilitator 2) การเขียน Cue Script 3) Deep Listening & จับประเด็นคม',
+                'จำลองเวทีเสวนาสด (Live Panel Simulation) และสุ่มการ์ดสถานการณ์วิกฤตแก้สด',
+                'คลิปวิเคราะห์พิธีกรเวทีเสวนาระดับประเทศที่เปลี่ยนบรรยากาศตึงเครียดให้ผ่อนคลาย',
+                'Stage Simulation, Cue Sheet Design, Deep Listening Drill & Improvisation',
+                'MC Observation Checklist + ประเมินตนเอง 3 มิติ (เนื้อหา–การสื่อสาร–การเชื่อมโยง)'
+            ],
+            lv4: [
+                'โค้ช ที่ปรึกษา วิทยากรอาชีพ ผู้เชี่ยวชาญเฉพาะด้าน และอินฟลูเอนเซอร์ (KOL)',
+                'มีความรู้และประสบการณ์สูง แต่ไม่รู้จะปั้นแบรนด์ยังไง ไม่มีหลักสูตรและเรทราคา',
+                'ค้นพบ Speaker DNA มีหลักสูตร 9 ช่อง พร้อม Portfolio และ Rate Card สร้างรายได้',
+                'คิดว่าตัวเองยังไม่เก่งที่สุด ไม่กล้าตั้งราคาค่าตัว ไม่รู้ช่องทางตลาด',
+                '1) Speaker DNA 6 มิติ 2) จิตวิทยาเสน่ห์การพูด 3) Template 9 ช่อง 4) รายได้ 5 ช่องทาง',
+                'เติมวงล้อ Speaker DNA Wheel และนำเสนอ Signature Talk 5 นาที',
+                'กรณีศึกษาเสี่ยโจ้ (พลิกวิกฤตสู่วิทยากรระดับประเทศ) และโครงสร้างเรทราคาจริง',
+                '1-on-1 Coaching, Lesson Canvas Design & Personal Brand Positioning',
+                'ใบงาน 9 ช่องสมบูรณ์ + Portfolio 1 หน้า + Rate Card พร้อมเสนอขายองค์กร'
+            ],
+            special: [
+                'ผู้บริหารระดับสูง (C-Level) ผู้อำนวยการฝ่าย และหัวหน้าทีมในองค์กร',
+                'สั่งงานแล้วทีมไม่เข้าใจ เกิดไซโลข้ามสายงาน ความขัดแย้ง และขาดแรงจูงใจ',
+                'สื่อสารวิสัยทัศน์ด้วย 3P จูงใจทีม และคลี่คลายความขัดแย้งด้วย Meaningful Dialogue',
+                'กลัวเสียภาพลักษณ์ผู้บริหาร กลัวทีมต่อต้านเวลาสื่อสารนโยบายใหม่หรือข่าวร้าย',
+                '1) ภาษาผู้นำ & Executive Presence 2) โครงสร้าง 3P Vision 3) GROW Coaching & Dialogue',
+                'จำลองการแถลงวิสัยทัศน์องค์กร และ Role-Play ไกล่เกลี่ยข้อขัดแย้งข้ามฝ่าย',
+                'เคสผู้บริหารองค์กรชั้นนำเปลี่ยนการสั่งงานแบบเดิมเป็น Purpose First & 3P',
+                'Executive Dialogue, Brainwave Tracker, GROW Simulation & Circle Talk',
+                'ร่าง Statement of Meaning + แผน Action Commitment สื่อสารทีมใน 7 วัน'
+            ]
+        };
+
+        // 3. COMMUNITY POSTS DATA
+        let COMMUNITY_POSTS = [
+            {
+                id: 1,
+                author: 'ครูเด่น มาสเตอร์ฟา (อนุสรณ์ หนองนา)',
+                role: 'Founder • CAP Vision Institute',
+                avatar: 'ด',
+                avatarBg: 'bg-royal-850 text-gold-400',
+                category: 'Flow & Mindset',
+                time: 'ปักหมุด • คลังปัญญา',
+                title: 'ทำไม “สภาวะสำคัญกว่าความรู้” เวลาคุณต้องยืนอยู่หน้าคนนับร้อย?',
+                content: 'หลายคนเตรียมสไลด์มาอย่างดี ท่องสคริปต์มาเป๊ะ แต่พอขึ้นเวทีกลับลืมหมด เพราะคลื่นสมองอยู่ในภาวะ Beta สูง (ตื่นตระหนกและกลัวถูกตัดสิน) ลองใช้กฎ Shift Focus: หยุดถามว่า "ฉันจะพูดดีไหม" แล้วถามใจตัวเองว่า "วันนี้ผู้ฟังจะได้อะไรกลับไป" เพียงเท่านี้คลื่นสมองจะลดระดับสู่ Alpha Wave และความลื่นไหล (Flow State) จะเกิดขึ้นทันทีครับ',
+                likes: 92,
+                liked: false,
+                comments: 21
+            },
+            {
+                id: 2,
+                author: 'เสี่ยโจ้ (ศิษย์เก่า Level 4)',
+                role: 'วิทยากรสร้างแรงบันดาลใจระดับประเทศ',
+                avatar: 'จ',
+                avatarBg: 'bg-gold-500 text-royal-950',
+                category: 'Speaker DNA',
+                time: '2 ชั่วโมงที่แล้ว',
+                title: 'AAR หลังใช้ Template 9 ช่อง ออกแบบทอล์กจากประสบการณ์ชีวิตจริง',
+                content: 'จากวันที่เคยติดหนี้ 44 ล้านบาท ไม่เคยคิดว่าจะมายืนบนเวทีสอนคนได้ จนได้มาทำวงล้อ Speaker DNA และเขียนแผนลง Template 9 ช่องกับครูเด่น ทำให้เห็นชัดเลยว่า "เรื่องจริงที่เราผ่านมา คือทางออกที่คนอื่นกำลังตามหา" ขอบคุณพื้นที่ปลอดภัยของชาว Facilitorium ที่คอยให้กำลังใจกันเสมอครับ',
+                likes: 68,
+                liked: false,
+                comments: 15
+            },
+            {
+                id: 3,
+                author: 'น้องทีม (ศิษย์เก่า Level 1 & 2)',
+                role: 'ช่างภาพมืออาชีพ → วิทยากรสื่อสารผ่านภาพ',
+                avatar: 'ท',
+                avatarBg: 'bg-royal-700 text-white',
+                category: 'Pitch & Storytelling',
+                time: '5 ชั่วโมงที่แล้ว',
+                title: 'จากคนทำงานหลังกล้องที่ไม่กล้าจับไมค์ สู่การปิดดีลเวิร์กชอปองค์กรแรก!',
+                content: 'เมื่อวานได้เอาสูตร 4P (Problem - Promise - Proof - Process) และเทคนิคเปิด 10 วินาทีแรกไปใช้ Pitch งานกับฝ่าย HR บริษัทเอกชน ผลคือ HR ชมว่าโครงสร้างชัดและเห็นภาพผลลัพธ์ทันที ตอบตกลงจัดอบรม 2 รุ่นเลยครับ!',
+                likes: 51,
+                liked: false,
+                comments: 9
+            },
+            {
+                id: 4,
+                author: 'คุณแพรวา (HRD & Internal Facilitator)',
+                role: 'ผู้เข้าร่วม Special Level: Executive Leadership',
+                avatar: 'พ',
+                avatarBg: 'bg-emerald-700 text-white',
+                category: 'Leadership',
+                time: '1 วันที่แล้ว',
+                title: 'นำ Meaningful Dialogue และ Deep Listening ไปใช้ในวงประชุมผู้บริหาร',
+                content: 'ปกติประชุมข้ามสายงานทีไรจะตึงเครียดและโทษกันตลอด สัปดาห์นี้ลองเปิดวงด้วย Circle Check-in สั้นๆ 5 นาที และใช้การฟังเชิงลึกแบบไม่ตัดสิน บรรยากาศเปลี่ยนไปอย่างน่าอัศจรรย์ ทีมกล้าพูดความจริงและช่วยกันหาทางออกได้ไวขึ้นมากค่ะ',
+                likes: 57,
+                liked: false,
+                comments: 12
+            }
+        ];
+
+        // 4. RENDER 4+1 LEVELS CARDS
+        function renderLevels(filter = 'all') {
+            const grid = document.getElementById('levels-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' ? LEVELS_DATA : LEVELS_DATA.filter(l => l.id === filter);
+
+            filtered.forEach(level => {
+                const isSpecial = level.id === 'special';
+                const card = document.createElement('div');
+                card.className = `rounded-[26px] p-6 flex flex-col justify-between transition-all duration-300 cursor-pointer border ${
+                    isSpecial
+                    ? 'bg-gradient-to-br from-royal-900 via-royal-850 to-royal-800 text-white border-gold-500/50 shadow-xl'
+                    : 'bg-white text-royal-850 border-slate-200/80 hover:border-gold-500 shadow-sm hover:shadow-xl'
+                }`;
+                card.onclick = () => openLevelModal(level.id);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-heading font-bold px-3 py-1 rounded-full ${
+                                isSpecial ? 'bg-gold-500 text-royal-950' : 'bg-royal-850 text-gold-400'
+                            }">${level.badge}</span>
+                            <span class="text-[11px] font-heading ${isSpecial ? 'text-gold-300' : 'text-slate-500'}">${level.dmf}</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl leading-snug ${isSpecial ? 'text-white' : 'text-royal-850'}">${level.title}</h3>
+                        <p class="text-xs sm:text-sm font-medium mt-1 ${isSpecial ? 'text-gold-300' : 'text-gold-600'}">${level.thaiTitle}</p>
+
+                        <div class="mt-4 pt-4 border-t ${isSpecial ? 'border-white/10' : 'border-slate-100'} space-y-2.5 text-xs">
+                            <div>
+                                <span class="font-heading font-semibold ${isSpecial ? 'text-slate-300' : 'text-slate-500'}">เหมาะสำหรับ: </span>
+                                <span class="${isSpecial ? 'text-slate-200' : 'text-slate-700'}">${level.target}</span>
+                            </div>
+                            <div>
+                                <span class="font-heading font-semibold ${isSpecial ? 'text-gold-400' : 'text-royal-850'}">ผลลัพธ์สำคัญ: </span>
+                                <span class="${isSpecial ? 'text-slate-200' : 'text-slate-700'}">${level.outcome}</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 flex flex-wrap gap-1.5">
+                            ${level.highlight.split('•').map(tag => `
+                                <span class="text-[11px] font-heading px-2.5 py-0.5 rounded-lg ${
+                                    isSpecial ? 'bg-white/10 text-gold-200' : 'bg-slate-100 text-slate-700'
+                                }">${tag.trim()}</span>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t ${isSpecial ? 'border-white/10' : 'border-slate-100'} flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] block ${isSpecial ? 'text-slate-400' : 'text-slate-500'}">Early Bird</span>
+                            <span class="font-heading font-bold text-base ${isSpecial ? 'text-gold-400' : 'text-royal-850'}">${level.priceEarly}</span>
+                        </div>
+                        <span class="inline-flex items-center gap-1 text-xs font-heading font-bold px-3.5 py-2 rounded-xl transition ${
+                            isSpecial ? 'bg-gold-500 text-royal-950' : 'bg-slate-100 text-royal-850 hover:bg-royal-850 hover:text-white'
+                        }">
+                            <span>แผนสอน 5 ขั้น</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function filterLevels(filter, btn) {
+            document.querySelectorAll('.level-filter-btn').forEach(b => {
+                b.classList.remove('bg-royal-850', 'text-white', 'active');
+                b.classList.add('bg-white', 'text-slate-700');
+            });
+            btn.classList.remove('bg-white', 'text-slate-700');
+            btn.classList.add('bg-royal-850', 'text-white', 'active');
+            renderLevels(filter);
+        }
+
+        // 5. AI NAVIGATOR DRAWER & DIAGNOSTIC QUIZ
+        function openAiDrawer() {
+            const drawer = document.getElementById('ai-drawer');
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeAiDrawer() {
+            const drawer = document.getElementById('ai-drawer');
+            drawer.classList.add('hidden');
+            drawer.classList.remove('flex');
+        }
+
+        const quizState = { q1: null, q2: null };
+
+        function selectQuizOption(question, value, btn) {
+            quizState[question] = value;
+            const container = document.getElementById(`quiz-${question}`);
+            container.querySelectorAll('.quiz-btn').forEach(b => {
+                b.classList.remove('border-gold-500', 'bg-gold-50', 'font-semibold', 'text-royal-850');
+                b.querySelector('.check-icon').classList.add('opacity-0');
+            });
+            btn.classList.add('border-gold-500', 'bg-gold-50', 'font-semibold', 'text-royal-850');
+            btn.querySelector('.check-icon').classList.remove('opacity-0');
+
+            evaluateQuiz();
+        }
+
+        function evaluateQuiz() {
+            const { q1, q2 } = quizState;
+            if (!q1 && !q2) return;
+
+            let recId = 'lv1';
+            const picks = [q1, q2];
+
+            if (picks.includes('exec') || picks.includes('lead')) {
+                recId = 'special';
+            } else if (picks.includes('expert') || picks.includes('brand')) {
+                recId = 'lv4';
+            } else if (picks.includes('mc') || picks.includes('stage')) {
+                recId = 'lv3';
+            } else if (picks.includes('pro') || picks.includes('pitch')) {
+                recId = 'lv2';
+            } else {
+                recId = 'lv1';
+            }
+
+            const level = LEVELS_DATA.find(l => l.id === recId);
+            document.getElementById('quiz-rec-badge').textContent = level.dmf;
+            document.getElementById('quiz-rec-title').textContent = `${level.badge}: ${level.title}`;
+            document.getElementById('quiz-rec-desc').textContent = `${level.thaiTitle} — ${level.outcome}`;
+
+            document.getElementById('quiz-jump-btn').onclick = () => {
+                closeAiDrawer();
+                openLevelModal(recId);
+            };
+
+            document.getElementById('quiz-result-box').classList.remove('hidden');
+        }
+
+        function resetQuiz() {
+            quizState.q1 = null;
+            quizState.q2 = null;
+            document.querySelectorAll('.quiz-btn').forEach(b => {
+                b.classList.remove('border-gold-500', 'bg-gold-50', 'font-semibold', 'text-royal-850');
+                b.querySelector('.check-icon').classList.add('opacity-0');
+            });
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            showToast('รีเซ็ตการประเมินเส้นทางเรียบร้อยแล้ว');
+        }
+
+        // 6. SYLLABUS MODAL LOGIC
+        function openLevelModal(levelId) {
+            const level = LEVELS_DATA.find(l => l.id === levelId);
+            if (!level) return;
+
+            document.getElementById('modal-level-badge').textContent = level.badge;
+            document.getElementById('modal-dmf-badge').textContent = level.dmf;
+            document.getElementById('modal-title').textContent = level.title;
+            document.getElementById('modal-subtitle').textContent = level.thaiTitle;
+            document.getElementById('modal-clo').textContent = level.clo;
+            document.getElementById('modal-price').textContent = `${level.priceEarly} (จากปกติ ${level.priceStd})`;
+
+            document.getElementById('modal-modules').innerHTML = level.modules.map(m => `
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <div class="font-heading font-semibold text-sm text-royal-850">${m.name}</div>
+                    <p class="text-xs text-slate-600 mt-1">${m.desc}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('modal-schedule').innerHTML = level.schedule.map(s => `
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="font-mono font-semibold text-gold-700 bg-gold-100 px-2 py-0.5 rounded">${s.time}</span>
+                        <span class="font-heading font-bold text-royal-850 w-28">${s.step}</span>
+                    </div>
+                    <div class="text-slate-700">${s.detail}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('modal-load-canvas-btn').onclick = () => {
+                closeLevelModal();
+                loadCanvasPreset(levelId);
+                document.getElementById('tools').scrollIntoView({ behavior: 'smooth' });
+            };
+
+            document.getElementById('modal-enroll-btn').onclick = () => {
+                closeLevelModal();
+                openBookingModal(`สมัครเรียน ${level.badge}: ${level.title} (${level.priceEarly})`);
+            };
+
+            const modal = document.getElementById('syllabus-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeLevelModal() {
+            const modal = document.getElementById('syllabus-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 7. QUICK START MODAL
+        function openQuickStartModal() {
+            const m = document.getElementById('quickstart-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeQuickStartModal() {
+            const m = document.getElementById('quickstart-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        // 8. TEMPLATE 9-BOX LOGIC
+        function loadCanvasPreset(presetKey) {
+            const data = CANVAS_PRESETS[presetKey];
+            if (!data) return;
+            for (let i = 1; i <= 9; i++) {
+                document.getElementById(`box-${i}`).value = data[i - 1];
+            }
+            showToast(`โหลดตัวอย่างพิมพ์เขียว 9 ช่อง (${presetKey.toUpperCase()}) เรียบร้อยแล้ว`);
+        }
+
+        function clearCanvas() {
+            for (let i = 1; i <= 9; i++) {
+                document.getElementById(`box-${i}`).value = '';
+            }
+            showToast('ล้างข้อมูลใน Template 9 ช่องแล้ว พร้อมออกแบบแผนใหม่');
+        }
+
+        function copyCanvasBlueprint() {
+            const labels = [
+                '1. WHO (กลุ่มเป้าหมาย)',
+                '2. WHY (วัตถุประสงค์/Pain)',
+                '3. WHAT (ผลลัพธ์ที่ต้องการ)',
+                '4. OBSTACLE (ตัดไฟต้นลม)',
+                '5. CONTENT (ประเด็นหลัก 3 ข้อ)',
+                '6. ACTIVITY (กิจกรรม/ส่วนร่วม)',
+                '7. EXAMPLE (เรื่องเล่า/ตัวอย่าง)',
+                '8. METHOD (รูปแบบและเครื่องมือ)',
+                '9. EVALUATION (วัดผล & AAR)'
+            ];
+            let output = '=== พิมพ์เขียว Template 9 ช่อง (THE FACILITORIUM × CAP VISION) ===\n\n';
+            for (let i = 1; i <= 9; i++) {
+                const val = document.getElementById(`box-${i}`).value.trim() || '-';
+                output += `${labels[i - 1]}:\n${val}\n\n`;
+            }
+
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = output;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('คัดลอกพิมพ์เขียว Template 9 ช่องลงคลิปบอร์ดเรียบร้อย!');
+            } catch (err) {
+                showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาลองใหม่อีกครั้ง');
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        // 9. COMMUNITY FEED LOGIC
+        let currentPostFilter = 'ทั้งหมด';
+
+        function renderCommunityPosts() {
+            const feedEl = document.getElementById('community-feed');
+            const filtered = currentPostFilter === 'ทั้งหมด'
+                ? COMMUNITY_POSTS
+                : COMMUNITY_POSTS.filter(p => p.category === currentPostFilter);
+
+            feedEl.innerHTML = filtered.map(post => `
+                <article class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm hover:border-gold-300 transition">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl ${post.avatarBg} flex items-center justify-center font-heading font-bold text-sm shrink-0">
+                                ${post.avatar}
+                            </div>
+                            <div>
+                                <div class="font-heading font-bold text-sm text-royal-850">${post.author}</div>
+                                <div class="text-xs text-slate-500">${post.role} • ${post.time}</div>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-heading font-semibold px-2.5 py-1 rounded-full bg-gold-50 text-gold-700 border border-gold-200 shrink-0">
+                            ${post.category}
+                        </span>
+                    </div>
+
+                    ${post.title ? `<h4 class="font-heading font-bold text-base text-royal-850 mt-3">${post.title}</h4>` : ''}
+                    <p class="text-sm text-slate-700 mt-2 leading-relaxed whitespace-pre-line">${post.content}</p>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                        <div class="flex items-center gap-4">
+                            <button onclick="toggleLikePost(${post.id})" class="flex items-center gap-1.5 font-heading transition ${post.liked ? 'text-gold-600 font-semibold' : 'hover:text-royal-850'}">
+                                <i data-lucide="heart" class="w-4 h-4 ${post.liked ? 'fill-gold-500 text-gold-500' : ''}"></i>
+                                <span>ส่งพลังใจ (${post.likes})</span>
+                            </button>
+                            <span class="flex items-center gap-1.5 font-heading">
+                                <i data-lucide="message-square" class="w-4 h-4"></i>
+                                <span>สะท้อนคิด (${post.comments})</span>
+                            </span>
+                        </div>
+                        <span class="text-[11px] text-slate-400">Safe Space Verified</span>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function filterPosts(category, btn) {
+            currentPostFilter = category;
+            document.querySelectorAll('.post-filter-btn').forEach(b => {
+                b.classList.remove('bg-gold-500', 'text-white', 'active');
+                b.classList.add('bg-white', 'text-slate-600');
+            });
+            btn.classList.remove('bg-white', 'text-slate-600');
+            btn.classList.add('bg-gold-500', 'text-white', 'active');
+            renderCommunityPosts();
+        }
+
+        function toggleLikePost(postId) {
+            const post = COMMUNITY_POSTS.find(p => p.id === postId);
+            if (!post) return;
+            post.liked = !post.liked;
+            post.likes += post.liked ? 1 : -1;
+            renderCommunityPosts();
+        }
+
+        function createCommunityPost() {
+            const authorInput = document.getElementById('post-author');
+            const contentInput = document.getElementById('post-content');
+            const categoryInput = document.getElementById('post-category');
+
+            const content = contentInput.value.trim();
+            if (!content) {
+                showToast('กรุณาพิมพ์ข้อความหรือบทเรียน AAR ก่อนแบ่งปันครับ');
+                return;
+            }
+
+            const author = authorInput.value.trim() || 'สมาชิก The Facilitorium';
+            COMMUNITY_POSTS.unshift({
+                id: Date.now(),
+                author: author,
+                role: 'Sanctuary Member',
+                avatar: author.charAt(0),
+                avatarBg: 'bg-royal-850 text-gold-400',
+                category: categoryInput.value,
+                time: 'เมื่อสักครู่',
+                title: '',
+                content: content,
+                likes: 1,
+                liked: true,
+                comments: 0
+            });
+
+            contentInput.value = '';
+            renderCommunityPosts();
+            showToast('แบ่งปันข้อความเข้าสู่วงสุนทรียสนทนาเรียบร้อยแล้ว!');
+        }
+
+        // 10. PRICING TAB SWITCHER
+        function switchPricingTab(tab) {
+            const b2cEl = document.getElementById('pricing-b2c');
+            const b2bEl = document.getElementById('pricing-b2b');
+            const btnB2c = document.getElementById('tab-b2c');
+            const btnB2b = document.getElementById('tab-b2b');
+
+            if (tab === 'b2c') {
+                b2cEl.classList.remove('hidden');
+                b2bEl.classList.add('hidden');
+                btnB2c.classList.add('bg-royal-850', 'text-white', 'shadow-sm');
+                btnB2c.classList.remove('text-slate-600');
+                btnB2b.classList.remove('bg-royal-850', 'text-white', 'shadow-sm');
+                btnB2b.classList.add('text-slate-600');
+            } else {
+                b2bEl.classList.remove('hidden');
+                b2cEl.classList.add('hidden');
+                btnB2b.classList.add('bg-royal-850', 'text-white', 'shadow-sm');
+                btnB2b.classList.remove('text-slate-600');
+                btnB2c.classList.remove('bg-royal-850', 'text-white', 'shadow-sm');
+                btnB2c.classList.add('text-slate-600');
+            }
+        }
+
+        // 11. BOOKING MODAL LOGIC
+        function openBookingModal(programTitle = '') {
+            const val = programTitle || 'CAP Communication Mastery Pathway (4+1 Levels)';
+            document.getElementById('booking-program').value = val;
+            const quickSelect = document.getElementById('booking-quick-select');
+            if (quickSelect) {
+                const hasMatch = Array.from(quickSelect.options).some(opt => opt.value === val);
+                quickSelect.value = hasMatch ? val : '';
+            }
+            document.getElementById('booking-form').classList.remove('hidden');
+            document.getElementById('booking-ticket').classList.add('hidden');
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitBookingForm(e) {
+            e.preventDefault();
+            const program = document.getElementById('booking-program').value;
+            const name = document.getElementById('booking-name').value;
+            const contact = document.getElementById('booking-contact').value;
+            const type = document.getElementById('booking-type').value;
+            const note = document.getElementById('booking-note').value || '-';
+
+            const ticketCode = 'FAOS-' + Math.floor(100000 + Math.random() * 900000);
+            const summaryText = `หลักสูตร/บริการ: ${program}\nชื่อผู้ติดต่อ: ${name}\nเบอร์โทร/LINE: ${contact}\nประเภท: ${type}\nรายละเอียดเพิ่มเติม: ${note}`;
+
+            document.getElementById('ticket-id').textContent = ticketCode;
+            document.getElementById('ticket-summary').textContent = summaryText;
+
+            document.getElementById('booking-form').classList.add('hidden');
+            document.getElementById('booking-ticket').classList.remove('hidden');
+            showToast('สร้างใบสรุปคำขอสำเร็จ! คัดลอกส่งให้ทีมงานผ่าน LINE @denmasterfa ได้ทันที');
+        }
+
+        function copyTicketText() {
+            const id = document.getElementById('ticket-id').textContent;
+            const text = `[${id}] สนใจติดต่อ THE FACILITORIUM × CAP Vision Institute\n` + document.getElementById('ticket-summary').textContent;
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('คัดลอกข้อมูลใบคำขอแล้ว! นำไปวางใน LINE @denmasterfa ได้เลยครับ');
+        }
+
+        // 12. MOBILE MENU & TOAST HELPER
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-royal-900 text-white border border-gold-400/50 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-heading flex items-center gap-2.5 pointer-events-auto transition-all duration-300';
+            toast.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4 text-gold-400 shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Initialize on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderLevels('all');
+            renderCommunityPosts();
+            loadCanvasPreset('lv1');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
