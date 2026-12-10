@@ -1,4 +1,4 @@
-import { Canvas9BoxData, LevelKey } from '@/types';
+import { Canvas9BoxData, LevelKey, ProgramTrack } from '@/types';
 
 export interface LevelModule {
   name: string;
@@ -30,7 +30,47 @@ export interface AcademyLevel {
   b2cHighlights: string[];
   modules: LevelModule[];
   schedule: LevelScheduleSlot[];
+  // Optional fields used by Facilitator 5-Level Track
+  capStage?: string;
+  assessment?: string;
+  certificate?: string;
+  priceELearning?: string;
+  priceELearningNum?: number;
 }
+
+export interface ProgramTrackMeta {
+  id: ProgramTrack;
+  badge: string;
+  title: string;
+  thaiTitle: string;
+  subtitle: string;
+  target: string;
+  goal: string;
+  frameworks: string[];
+}
+
+export const PROGRAM_TRACKS_META: Record<ProgramTrack, ProgramTrackMeta> = {
+  communication: {
+    id: 'communication',
+    badge: 'Track A • Communication Mastery',
+    title: 'CAP Communication Mastery Pathway',
+    thaiTitle: 'โปรแกรมการสื่อสาร 5 ระดับ',
+    subtitle: 'ปลดล็อกความประหม่า สู่การ Pitch พิธีกร แบรนด์บุคคล และภาวะผู้นำระดับผู้บริหาร',
+    target: 'นักสื่อสาร, ผู้พูด, ทีมขาย, พิธีกรอีเวนต์, Speaker/KOL และผู้บริหาร (C-Level)',
+    goal: 'พัฒนาทักษะการพูด นำเสนอ โน้มน้าว คุมเวที และสื่อสารวิสัยทัศน์ด้วย Human Skills (EQ, Deep Listening, Social Influence)',
+    frameworks: ['CAP Theory', 'DMF Framework (5 มิติ)', '5-Step Model (09.00–16.00)', 'Template 9 ช่อง', 'AAR & 7-Day Action'],
+  },
+  facilitator: {
+    id: 'facilitator',
+    badge: 'Track B • CAP Vision Academy',
+    title: 'CAP Vision Academy (Trainer & Facilitator)',
+    thaiTitle: 'โปรแกรมวิทยากรและกระบวนกร 5 ระดับ',
+    subtitle: 'เส้นทางปั้นวิทยากร OJT, Active Learning, กระบวนกรมืออาชีพ สู่ Master Facilitator & Master Leader',
+    target: 'วิทยากรใหม่/OJT, Internal Trainer, วิทยากรอิสระ/HRD/L&D, กระบวนกร/โค้ช/OD และผู้บริหาร/CEO',
+    goal: 'ออกแบบการเรียนรู้และจัดกระบวนการเปลี่ยนแปลงอย่างเป็นระบบ ด้วย CAP + DMF + ADIDS + 4D Model และ Systems Thinking',
+    frameworks: ['CAP (Confident–Action–Proactive)', 'DMF Framework', 'ADIDS 5 ขั้น', '4D Model (Discover–Design–Develop–Deliver)', 'Systems Thinking'],
+  },
+};
 
 export const CONTACT_INFO = {
   lineOA: '@denmasterfa',
@@ -39,7 +79,7 @@ export const CONTACT_INFO = {
   email: 'dencapvision@gmail.com',
 } as const;
 
-export const LEVELS_DATA: AcademyLevel[] = [
+export const COMMUNICATION_LEVELS_DATA: AcademyLevel[] = [
   {
     id: 'L1',
     levelNumber: 1,
@@ -399,3 +439,367 @@ export const B2B_PACKAGES = [
     featured: false,
   },
 ];
+
+// Backward-compatible alias for Communication Track
+export const LEVELS_DATA: AcademyLevel[] = COMMUNICATION_LEVELS_DATA;
+
+// ============================================================
+// Track B: โปรแกรมวิทยากรและกระบวนกร 5 ระดับ (CAP Vision Academy)
+// ============================================================
+
+export const FACILITATOR_LEVELS_DATA: AcademyLevel[] = [
+  {
+    id: 'L1',
+    levelNumber: 1,
+    badge: 'Level 1 • Basic Trainer',
+    capStage: 'C - Confident',
+    dmf: 'DMF: รู้สึก & สัมผัส',
+    title: 'Basic Trainer: Foundation of Flow',
+    thaiTitle: 'หลักสูตรเตรียมวิทยากร: สร้างความมั่นใจและพื้นฐานการถ่ายทอดอย่างเป็นธรรมชาติ',
+    duration: '1 Day Hybrid / E-Learning',
+    target: 'วิทยากรใหม่, พนักงาน OJT, ผู้ที่ต้องสอนงานหรือถ่ายทอดความรู้หน้าห้องเป็นครั้งแรก',
+    outcome: 'ยืนหน้าห้องได้อย่างมั่นใจ ออกแบบช่วงเปิดคลาส 10 วินาทีแรก และจัดโครงสร้างการสอนสั้น 3–10 นาทีได้ชัดเจน',
+    clo: 'ผู้เรียนสามารถปลดล็อกความประหม่าหน้าชั้นเรียน ใช้กฎ Shift Focus & 3-Point Structure เพื่อถ่ายทอด Micro-Teaching 3–10 นาทีได้อย่างมั่นใจ',
+    priceELearning: '3,900 บาท',
+    priceELearningNum: 3900,
+    priceEarly: '4,900 บาท',
+    priceStd: '6,900 บาท',
+    priceEarlyNum: 4900,
+    priceStdNum: 6900,
+    assessment: 'Micro-Teaching 3–10 นาที + Rubric 4 ด้าน',
+    certificate: 'Certificate of Basic Training',
+    highlight: 'C-Confident • Micro-Teaching • Rubric 4 ด้าน',
+    b2cHighlights: [
+      'สร้างความมั่นใจหน้าห้อง & Self-Talk Power',
+      'โครงสร้างการสอน OJT และ Micro-Teaching 3–10 นาที',
+      'ประเมินผลด้วย Rubric 4 ด้าน → Certificate of Basic Training',
+    ],
+    modules: [
+      { name: '1. Mindset of a Confident Trainer', desc: 'ปลดล็อกความกลัวหน้าห้องเรียนด้วย Brainwave Reset และ Self-Talk Power' },
+      { name: '2. 10-Second Opening & Presence', desc: 'สร้างบรรยากาศแรกพบ ภาษากายเปิดกว้าง และการใช้สายตาเชื่อมโยงผู้เรียน' },
+      { name: '3. OJT & 3-Point Teaching Flow', desc: 'จัดโครงสร้างการถ่ายทอดแบบ Tell–Show–Do เพื่อสอนงานเข้าใจง่าย' },
+      { name: '4. Micro-Teaching & Rubric Feedback', desc: 'ฝึกสอนจริง 3–10 นาที พร้อมประเมิน Rubric 4 ด้าน' },
+    ],
+    schedule: [
+      { time: '09.00–09.45', step: '1. Check-in', detail: 'Safe Circle & สำรวจบทบาทวิทยากรผ่าน Oracle Cards' },
+      { time: '09.45–11.00', step: '2. Awareness', detail: 'ปลดล็อกความกลัวหน้าห้อง + กฎ Shift Focus & Brainwave Reset' },
+      { time: '11.00–12.00', step: '3. Practice (1)', detail: 'ออกแบบ Micro-Teaching 3–10 นาทีด้วย 3-Point Structure' },
+      { time: '13.00–15.00', step: '3. Practice (2)', detail: 'ลงเวทีฝึก Micro-Teaching พร้อม Rubric 4 ด้าน & Positive Feedback' },
+      { time: '15.00–16.00', step: '4–5. Summary & AAR', detail: 'สรุปแผนพัฒนาวิทยากร OJT + AAR Card & 7-Day Action Commitment' },
+    ],
+  },
+  {
+    id: 'L2',
+    levelNumber: 2,
+    badge: 'Level 2 • Tactical Trainer',
+    capStage: 'A - Action',
+    dmf: 'DMF: เห็น & สัมผัส',
+    title: 'Tactical Trainer: Active Learning & ADIDS',
+    thaiTitle: 'หลักสูตรกระบวนยุทธวิทยากร: ออกแบบการเรียนรู้เชิงรุกด้วย ADIDS 5 ขั้น',
+    duration: '1 Day Hybrid / E-Learning',
+    target: 'Internal Trainer, วิทยากรประจำองค์กร, HR/L&D และผู้ที่ต้องการเปลี่ยนคลาสบรรยายให้ผู้เรียนมีส่วนร่วม',
+    outcome: 'ออกแบบกิจกรรม Ice Breaking, Debriefing และสอนแบบ Active Learning ด้วย ADIDS 5 ขั้นได้ครบวงจร',
+    clo: 'ผู้เรียนสามารถประยุกต์ใช้จิตวิทยาผู้ใหญ่ (Adult Learning) และโครงสร้าง ADIDS 5 ขั้น (Activity, Discussion, Input, Deepening, Synthesis) จัด Demo Class ได้จริง',
+    priceELearning: '5,900 บาท',
+    priceELearningNum: 5900,
+    priceEarly: '7,900 บาท',
+    priceStd: '9,900 บาท',
+    priceEarlyNum: 7900,
+    priceStdNum: 9900,
+    assessment: 'Demo Class (ADIDS 5 ขั้น)',
+    certificate: 'Certificate of Tactical Trainer',
+    highlight: 'A-Action • ADIDS 5 ขั้น • Ice Breaking & Debriefing',
+    b2cHighlights: [
+      'Adult Learning & ADIDS 5 ขั้น (Activity→Synthesis)',
+      'เทคนิค Ice Breaking, Debriefing & Funnel Questioning',
+      'Demo Class จริง → Certificate of Tactical Trainer',
+    ],
+    modules: [
+      { name: '1. Adult Learning & Engagement Psychology', desc: 'เข้าใจธรรมชาติผู้เรียนวัยทำงาน และวิธีกระตุ้นแรงจูงใจภายใน' },
+      { name: '2. ADIDS 5-Step Learning Design', desc: 'Activity → Discussion → Input → Deepening → Synthesis' },
+      { name: '3. Ice Breaking, 4P & StorySelling 5D', desc: 'กิจกรรมละลายพฤติกรรมที่มีเป้าหมาย + การเล่าเรื่องเชื่อมบทเรียน' },
+      { name: '4. Debriefing & Funnel Questioning', desc: 'สกัดบทเรียนจากกิจกรรมด้วยคำถามทรงพลัง และจัด Demo Class' },
+    ],
+    schedule: [
+      { time: '09.00–09.45', step: '1. Check-in', detail: 'Active Check-in & สำรวจ Pain Point ของห้องเรียนแบบบรรยาย' },
+      { time: '09.45–11.00', step: '2. Awareness', detail: 'เจาะลึก Adult Learning & โครงสร้าง ADIDS 5 ขั้น' },
+      { time: '11.00–12.00', step: '3. Practice (1)', detail: 'ออกแบบกิจกรรม Ice Breaking + Debriefing และ Funnel Questions' },
+      { time: '13.00–15.00', step: '3. Practice (2)', detail: 'Demo Class รายบุคคลตาม ADIDS 5 ขั้น พร้อม Peer Review' },
+      { time: '15.00–16.00', step: '4–5. Summary & AAR', detail: 'สรุป Toolkit กระบวนยุทธวิทยากร + Start-Stay-Stop AAR' },
+    ],
+  },
+  {
+    id: 'L3',
+    levelNumber: 3,
+    badge: 'Level 3 • Professional Trainer',
+    capStage: 'P - Proactive',
+    dmf: 'DMF: สัมผัส & สอดคล้อง',
+    title: 'Professional Trainer: Curriculum & Mastery',
+    thaiTitle: 'หลักสูตรวิทยากรมืออาชีพ: ออกแบบหลักสูตร 4D, Template 9 ช่อง & ประเมินผล',
+    duration: '1–2 Days Hybrid / E-Learning',
+    target: 'วิทยากรอิสระ, HRD / L&D Specialist, ที่ปรึกษา และผู้ที่ต้องการออกแบบหลักสูตรมาตรฐานสากล',
+    outcome: 'วิเคราะห์ TNA ออกแบบหลักสูตรด้วย 4D Model & Template 9 ช่อง รับมือผู้เรียนที่ท้าทาย และประเมินผล Kirkpatrick ได้',
+    clo: 'ผู้เรียนสามารถวิเคราะห์ TNA ออกแบบหลักสูตรครบวงจรด้วย 4D Model และ Template 9 ช่อง จัดทำ Teaching Simulation 15 นาที และ Portfolio มืออาชีพได้',
+    priceELearning: '7,900 บาท',
+    priceELearningNum: 7900,
+    priceEarly: '9,900 บาท',
+    priceStd: '12,900 บาท',
+    priceEarlyNum: 9900,
+    priceStdNum: 12900,
+    assessment: 'Teaching Simulation 15 นาที & Portfolio',
+    certificate: 'Professional Trainer Certification',
+    highlight: 'P-Proactive • TNA & 4D Model • Template 9 ช่อง • Kirkpatrick',
+    b2cHighlights: [
+      'TNA & 4D Model (Discover–Design–Develop–Deliver)',
+      'Template 9 ช่อง, Visual Thinking & Kirkpatrick Evaluation',
+      'Teaching Simulation 15 นาที → Professional Trainer Certification',
+    ],
+    modules: [
+      { name: '1. TNA & 4D Curriculum Architecture', desc: 'วิเคราะห์ความต้องการฝึกอบรม (TNA) และออกแบบหลักสูตรด้วย 4D Model' },
+      { name: '2. Template 9 ช่อง & ADIDS Integration', desc: 'วางโครงสร้างหลักสูตรใน 1 หน้า และผสาน Storytelling + Visual Thinking' },
+      { name: '3. Managing Difficult Participants', desc: 'จิตวิทยาการรับมือผู้เรียนที่เงียบ ต่อต้าน หรือท้าทายบนเวที' },
+      { name: '4. Kirkpatrick Evaluation & Simulation', desc: 'วัดผล 4 ระดับ และสอบ Teaching Simulation 15 นาที + Portfolio' },
+    ],
+    schedule: [
+      { time: '09.00–09.45', step: '1. Check-in', detail: 'Trainer Identity Check & ตั้งโจทย์หลักสูตรที่ต้องการสร้าง' },
+      { time: '09.45–11.00', step: '2. Awareness', detail: 'TNA + 4D Model + แนวคิดการวัดผล Kirkpatrick 4 ระดับ' },
+      { time: '11.00–12.00', step: '3. Practice (1)', detail: 'เวิร์กชอป Template 9 ช่อง + Visual Thinking & Difficult Learner Cases' },
+      { time: '13.00–15.00', step: '3. Practice (2)', detail: 'Teaching Simulation 15 นาทีต่อหน้าคณะกรรมการ + Rubric ประเมินผล' },
+      { time: '15.00–16.00', step: '4–5. Summary & AAR', detail: 'สรุป Portfolio วิทยากร & 7-Day Action Commitment' },
+    ],
+  },
+  {
+    id: 'L4',
+    levelNumber: 4,
+    badge: 'Level 4 • Master Facilitator',
+    capStage: 'DMF Mastery',
+    dmf: 'DMF: รู้ & สอดคล้อง',
+    title: 'Master Facilitator: Transformative Flow',
+    thaiTitle: 'หลักสูตร Master Facilitator: อำนวยกระบวนการเปลี่ยนแปลง วงสุนทรียสนทนา & Speaker DNA',
+    duration: '2 Days Hybrid + 1:1 Coaching (60 นาที)',
+    target: 'กระบวนกร, โค้ช, ที่ปรึกษา OD, วิทยากรอาวุโส และผู้นำการเปลี่ยนแปลงในองค์กร',
+    outcome: 'สร้าง Psychological Safety อ่าน Group Dynamics ใช้ Deep Listening, Circle Dialogue และค้นพบ Speaker DNA 6D',
+    clo: 'ผู้เรียนสามารถอำนวยกระบวนการเปลี่ยนแปลง (Transformative Facilitation) ด้วย Psychological Safety, Powerful Questioning, Circle Dialogue และผ่าน Showcase 5 นาที + 360° Live Rubric',
+    priceEarly: '18,900 บาท (รวมโค้ช 1:1)',
+    priceStd: '25,000 บาท',
+    priceEarlyNum: 18900,
+    priceStdNum: 25000,
+    assessment: 'Showcase 5 นาที & 360° Live Rubric',
+    certificate: 'Master Facilitator License',
+    highlight: 'DMF Mastery • Psychological Safety • Circle Dialogue • Speaker DNA 6D',
+    b2cHighlights: [
+      'Psychological Safety & Group Dynamics Mastery',
+      'Powerful Questioning, Deep Listening & Circle Dialogue',
+      'Showcase 5 นาที & 360° Live Rubric → Master Facilitator License',
+    ],
+    modules: [
+      { name: '1. Psychological Safety & Group Dynamics', desc: 'สร้างพื้นที่ปลอดภัยทางจิตใจและอ่านพลังงานกลุ่มแบบ Real-time' },
+      { name: '2. Deep Listening & Powerful Questioning', desc: 'ฟังอย่างลึกซึ้งและตั้งคำถามปลดล็อกระดับตัวตน' },
+      { name: '3. Circle Dialogue & Transformative Flow', desc: 'ออกแบบวงสุนทรียสนทนาเพื่อคลี่คลายปมและสร้างฉันทามติ' },
+      { name: '4. Speaker DNA 6D & 360° Live Showcase', desc: 'ค้นพบเอกลักษณ์กระบวนกร + Showcase 5 นาที + โค้ชชิ่ง 1:1 (60 นาที)' },
+    ],
+    schedule: [
+      { time: '09.00–09.45', step: '1. Check-in', detail: 'Circle Dialogue & Oracle Cards ค้นหาแก่นแท้ของกระบวนกร' },
+      { time: '09.45–11.00', step: '2. Awareness', detail: 'Psychological Safety, Group Dynamics & Speaker DNA 6 มิติ' },
+      { time: '11.00–12.00', step: '3. Practice (1)', detail: 'ฝึก Powerful Questioning & ดำเนินการวงสุนทรียสนทนา' },
+      { time: '13.00–15.00', step: '3. Practice (2)', detail: 'Showcase 5 นาที + ประเมิน 360° Live Rubric จากโค้ชและเพื่อนร่วมรุ่น' },
+      { time: '15.00–16.00', step: '4–5. Summary & AAR', detail: 'วางแผนเส้นทาง Master Facilitator & นัดหมายโค้ช 1:1 (60 นาที)' },
+    ],
+  },
+  {
+    id: 'L5',
+    levelNumber: 5,
+    badge: 'Level 5 • Master Leader',
+    capStage: 'Systems Thinking',
+    dmf: 'DMF: ครบวงจรทั้ง 5 มิติ',
+    title: 'Master Leader: Executive Facilitation & Strategic Alignment',
+    thaiTitle: 'หลักสูตร Master Leader: ผู้นำกระบวนกรเชิงกลยุทธ์และโครงการ 60 วัน',
+    duration: 'Executive Class (จำกัด 12 ท่าน) + 60-Day Impact Project',
+    target: 'ผู้บริหารระดับสูง, CEO, ผู้อำนวยการฝ่าย, Head of HR/OD และผู้นำการเปลี่ยนผ่านองค์กร',
+    outcome: 'ผสาน Systems Thinking, 4D Model, 3P Vision, GROW Coaching และ Meaningful Dialogue เพื่อขับเคลื่อน Strategic Impact Project 60 วัน',
+    clo: 'ผู้บริหารสามารถนำกระบวนการระดับองค์กรด้วย Systems Thinking, 3P Vision, GROW Coaching และ Meaningful Dialogue พร้อมส่งมอบ 60-Day Strategic Impact Project ได้สำเร็จ',
+    priceEarly: '35,000 บาท',
+    priceStd: '45,000 บาท',
+    priceEarlyNum: 35000,
+    priceStdNum: 45000,
+    assessment: '60-Day Strategic Impact Project',
+    certificate: 'Certified Master Leader Credentials',
+    highlight: 'Systems Thinking • 3P Vision • GROW • 60-Day Impact Project',
+    b2cHighlights: [
+      'Systems Thinking + 4D Model สำหรับผู้นำระดับองค์กร',
+      '3P Vision, GROW Coaching & Meaningful Dialogue',
+      '60-Day Strategic Impact Project → Certified Master Leader',
+    ],
+    modules: [
+      { name: '1. Systems Thinking & Executive Facilitation', desc: 'มองภาพระบบทั้งองค์กรและบทบาทผู้นำในฐานะ Chief Facilitator' },
+      { name: '2. 3P Vision & Strategic Alignment', desc: 'สื่อสารวิสัยทัศน์ (Point–Proof–Passion) เชื่อมคนทั้งองค์กรสู่เป้าหมายเดียว' },
+      { name: '3. GROW Coaching & Meaningful Dialogue', desc: 'โค้ชผู้บริหารและคลี่คลายความขัดแย้งเชิงกลยุทธ์อย่างสร้างสรรค์' },
+      { name: '4. 60-Day Strategic Impact Project', desc: 'ออกแบบและลงมือทำโครงการเปลี่ยนแปลงจริงในองค์กรตลอด 60 วัน' },
+    ],
+    schedule: [
+      { time: '09.00–09.45', step: '1. Check-in', detail: 'Executive Safe Space & โจทย์เชิงระบบขององค์กร' },
+      { time: '09.45–11.00', step: '2. Awareness', detail: 'Systems Thinking & 4D Model สำหรับการนำการเปลี่ยนแปลง' },
+      { time: '11.00–12.00', step: '3. Practice (1)', detail: 'ออกแบบ 3P Vision & วงสนทนา Meaningful Dialogue' },
+      { time: '13.00–15.00', step: '3. Practice (2)', detail: 'GROW Executive Coaching Lab & ร่าง 60-Day Strategic Impact Project' },
+      { time: '15.00–16.00', step: '4–5. Summary & AAR', detail: 'พันธสัญญาผู้นำ & แผนติดตามผล 60 วันกับ Master Coach' },
+    ],
+  },
+];
+
+export const DUAL_LEARNING_PATHS = [
+  {
+    id: 'hybrid',
+    badge: 'Path A • Hybrid Mastery',
+    title: 'Hybrid Mastery (Web App + Live Workshop + 1:1)',
+    desc: 'เรียนรู้บทเรียนล่วงหน้าผ่าน FA-OS Web App + ลงมือปฏิบัติจริงใน Live Workshop กับครูเด่น + โค้ชชิ่ง 1:1 (L4–L5)',
+    highlights: ['Live Practice & 360° Feedback', 'อุปกรณ์การ์ดและเวิร์กชอปจริง', 'เชื่อมต่อเครือข่ายวิทยากรและผู้บริหาร'],
+  },
+  {
+    id: 'elearning',
+    badge: 'Path B • 100% Self-Paced',
+    title: '100% Self-Paced E-Learning (Smart Content Locker)',
+    desc: 'เรียนออนไลน์ยืดหยุ่นได้ทุกที่ผ่าน Smart Content Locker + ส่งคลิปฝึกสอน (Video Submission) + รับ Rubric Feedback และ Automated E-Certificate',
+    highlights: ['Smart Content Locker 24/7', 'Video Submission + Rubric Feedback', 'Automated E-Certificate เมื่อผ่านเกณฑ์'],
+  },
+];
+
+export const FACILITATOR_B2C_BUNDLES = [
+  {
+    id: 'fac-all-access',
+    badge: 'Best Value • All-Access L1–L4',
+    title: 'All-Access Mastery Bundle (Level 1 – Level 4)',
+    desc: 'ครบทุกขั้นตั้งแต่ Basic Trainer → Tactical (ADIDS) → Professional (4D/9-Box) → Master Facilitator License พร้อมโค้ช 1:1',
+    price: '34,900.-',
+    originalPrice: '54,700.-',
+    bookingLabel: 'จอง All-Access Mastery Bundle (L1–L4: 34,900.-)',
+  },
+];
+
+export const FACILITATOR_SUBSCRIPTIONS = [
+  {
+    id: 'std-member',
+    name: 'Standard Member',
+    price: '990 บาท/เดือน',
+    desc: 'เข้าถึงคลังเครื่องมือ FA-OS, Template 9 ช่อง, AAR Card และบทเรียนพื้นฐานใน Learning Palace',
+    bookingLabel: 'สมัคร Web App Subscription: Standard Member (990/เดือน)',
+  },
+  {
+    id: 'pro-facilitator',
+    name: 'Pro Facilitator Member',
+    price: '4,900 บาท/เดือน',
+    desc: 'สิทธิ์เต็มระบบ FA-OS, คลัง ADIDS & 4D Templates, AI Session Designer, Community PLC และ Group Coaching รายเดือน',
+    bookingLabel: 'สมัคร Web App Subscription: Pro Facilitator Member (4,900/เดือน)',
+  },
+];
+
+export const PHYSICAL_TOOLS = [
+  {
+    id: 'selftalk-cards',
+    name: 'Self-Talk Cards',
+    price: '890 บาท',
+    desc: 'สำรับการ์ดปรับเสียงในหัวและเสริมพลังความมั่นใจก่อนขึ้นเวที',
+    bookingLabel: 'สั่งซื้อ Self-Talk Cards (890.-)',
+  },
+  {
+    id: 'oracle-cards',
+    name: 'Oracle Facilitator Cards',
+    price: '1,290 บาท',
+    desc: 'สำรับไพ่ภาพสะท้อนคิดสำหรับ Check-in, Debriefing และ Circle Dialogue',
+    bookingLabel: 'สั่งซื้อ Oracle Facilitator Cards (1,290.-)',
+  },
+  {
+    id: 'notebook-9box',
+    name: 'สมุด Template 9 ช่อง',
+    price: '590 บาท',
+    desc: 'สมุดออกแบบหลักสูตรและกระบวนการสอนพกพา พร้อมกรอบ Who-Why-What-Obstacle',
+    bookingLabel: 'สั่งซื้อสมุด Template 9 ช่อง (590.-)',
+  },
+];
+
+export const FACILITATOR_B2B_PACKAGES = [
+  {
+    id: 'fac-pkg-a',
+    badge: 'Package A • Team Booster',
+    title: 'Team Communication & Presentation Booster',
+    desc: 'ยกระดับการสื่อสารและการนำเสนอทั้งทีม พร้อมระบบติดตามผล 7-Day Action Commitment และเครื่องมือ FA-OS',
+    price: '95,000 – 120,000 บาท',
+    bookingLabel: 'ขอใบเสนอราคา Facilitator Pkg A: Team Communication & Presentation Booster',
+    featured: false,
+  },
+  {
+    id: 'fac-pkg-b',
+    badge: 'Package B • Internal Academy',
+    title: 'Internal Trainer & Facilitator Academy',
+    desc: 'ปั้นวิทยากรและกระบวนกรภายในองค์กร (ADIDS + 4D + Template 9 ช่อง) พร้อม Rubric ตรวจการสอนจริงและใบรับรอง',
+    price: '150,000 – 220,000 บาท',
+    bookingLabel: 'ขอใบเสนอราคา Facilitator Pkg B: Internal Trainer & Facilitator Academy',
+    featured: true,
+  },
+  {
+    id: 'fac-pkg-c',
+    badge: 'Package C • Annual Partner',
+    title: 'Organizational Transformation & Master Leader Partner',
+    desc: 'พันธมิตรเปลี่ยนผ่านวัฒนธรรมองค์กรรายปี (TNA + Master Facilitator + Master Leader 60-Day Impact Project + Web App องค์กร)',
+    price: '350,000 – 750,000 บาท/ปี',
+    bookingLabel: 'ขอใบเสนอราคา Facilitator Pkg C: Organizational Transformation Partner',
+    featured: false,
+  },
+];
+
+export const FACILITATOR_CANVAS_PRESETS: Record<LevelKey, Canvas9BoxData> = {
+  L1: {
+    who: 'วิทยากรใหม่ พนักงาน OJT หรือหัวหน้างานที่ต้องสอนงานหน้าห้องครั้งแรก',
+    why: 'ตื่นเวที เรียบเรียงลำดับการสอนไม่ถูก ผู้เรียนฟังแล้วไม่เข้าใจขั้นตอน',
+    what: 'สอน Micro-Teaching 3–10 นาทีได้อย่างมั่นใจ เป็นธรรมชาติ และผู้เรียนทำตามได้จริง',
+    obstacle: 'กลัวสอนผิด กลัวถูกผู้เรียนถามแล้วตอบไม่ได้ คิดว่าต้องพูดเก่งถึงจะสอนได้',
+    content: '1) Self-Talk Power 2) 10-Second Opening 3) โครงสร้างสอนงาน Tell–Show–Do (3-Point Rule)',
+    activity: 'Safe Circle เปิดใจ + ฝึกสอน Micro-Teaching 3–10 นาทีหน้าห้อง',
+    example: 'กรณีศึกษาพี่เลี้ยง OJT ที่เปลี่ยนจากอ่านคู่มือมาใช้ Tell–Show–Do จนพนักงานใหม่ทำงานเป็นใน 1 วัน',
+    method: 'Brainwave Reset, Oracle Cards Check-in และ Rubric 4 ด้าน',
+    evaluation: 'ประเมิน Micro-Teaching ด้วย Rubric 4 ด้าน → Certificate of Basic Training',
+  },
+  L2: {
+    who: 'Internal Trainer, HR/L&D และวิทยากรที่ต้องการเปลี่ยนคลาสบรรยายเป็น Active Learning',
+    why: 'ผู้เรียนนั่งเงียบ เล่นมือถือ ขาดการมีส่วนร่วม และจำเนื้อหาหลังจบคลาสไม่ได้',
+    what: 'ออกแบบคลาสด้วย ADIDS 5 ขั้น และใช้ Ice Breaking + Debriefing สร้างการเรียนรู้เชิงรุกได้',
+    obstacle: 'กังวลว่าจัดกิจกรรมแล้วคุมเวลาไม่ได้ หรือผู้ใหญ่จะไม่อยากเล่นกิจกรรม',
+    content: '1) Adult Learning Psychology 2) ADIDS 5 ขั้น 3) Ice Breaking & Debriefing 4) Funnel Questioning',
+    activity: 'จำลองจัดกิจกรรมละลายพฤติกรรม + สอบ Demo Class ตามโครงสร้าง ADIDS',
+    example: 'ตัวอย่างเปลี่ยนสไลด์บรรยาย 60 นาที เป็นวงกิจกรรม ADIDS 30 นาทีที่ได้ผลลัพธ์ลึกกว่า',
+    method: 'ADIDS Canvas, StorySelling 5D, Funnel Questioning และ Peer Review',
+    evaluation: 'Demo Class ADIDS 5 ขั้น + Start-Stay-Stop AAR → Certificate of Tactical Trainer',
+  },
+  L3: {
+    who: 'วิทยากรอิสระ, HRD/L&D Specialist และผู้ที่ต้องออกแบบหลักสูตรระดับองค์กร',
+    why: 'มีประสบการณ์สอนแต่หลักสูตรไม่เป็นระบบ วัดผล ROI/Kirkpatrick ไม่ได้ และรับมือผู้เรียนยากๆ ไม่ทัน',
+    what: 'วิเคราะห์ TNA ออกแบบหลักสูตรด้วย 4D Model + Template 9 ช่อง และสอน Simulation 15 นาทีได้มาตรฐาน',
+    obstacle: 'ติดกับดักเนื้อหาเยอะเกินไป ไม่รู้วิธีสกัด Pain Point จาก TNA หรือกลัวผู้เรียนที่ต่อต้าน',
+    content: '1) TNA & 4D Model 2) Template 9 ช่อง 3) Visual Thinking 4) Difficult Participants & Kirkpatrick',
+    activity: 'เวิร์กชอปเขียน Template 9 ช่อง + สอบ Teaching Simulation 15 นาที',
+    example: 'เคสหลักสูตร Internal Trainer ที่ออกแบบจาก TNA จริงจนวัดผล Kirkpatrick Level 3 ได้',
+    method: '4D Curriculum Blueprint, Template 9 ช่อง, Role-Play รับมือผู้เรียนท้าทาย',
+    evaluation: 'Teaching Simulation 15 นาที + Portfolio → Professional Trainer Certification',
+  },
+  L4: {
+    who: 'กระบวนกร, โค้ช, ที่ปรึกษา OD และวิทยากรอาวุโสที่ต้องการสร้าง Transformative Flow',
+    why: 'สอนความรู้ได้แต่ยังไม่เกิดการเปลี่ยนแปลงระดับ Mindset และยังหา Speaker DNA ของตัวเองไม่เจอ',
+    what: 'สร้าง Psychological Safety นำ Circle Dialogue และมี Master Facilitator Showcase เป็นเอกลักษณ์',
+    obstacle: 'เผลอเข้าไปตัดสินหรือรีบเฉลยคำตอบแทนผู้เรียน จนพื้นที่ไม่ปลอดภัยพอสำหรับการเปิดใจ',
+    content: '1) Psychological Safety 2) Group Dynamics 3) Deep Listening & Circle Dialogue 4) Speaker DNA 6D',
+    activity: 'ดำเนินการวงสุนทรียสนทนา (Circle Dialogue) + Showcase 5 นาที',
+    example: 'กรณีศึกษาการคลี่คลายปมความขัดแย้งในทีมด้วยวง Circle Dialogue และคำถามปลายเปิด',
+    method: 'Circle Dialogue, Powerful Questioning, 360° Live Rubric และ 1:1 Coaching',
+    evaluation: 'Showcase 5 นาที & 360° Live Rubric → Master Facilitator License',
+  },
+  L5: {
+    who: 'ผู้บริหารระดับสูง (CEO / C-Level), Head of HR/OD และผู้นำการเปลี่ยนผ่านองค์กร',
+    why: 'องค์กรขับเคลื่อนกลยุทธ์ไม่ไปในทิศทางเดียวกัน เกิดไซโล และขาดผู้นำที่อำนวยการเปลี่ยนแปลงเป็น',
+    what: 'ประยุกต์ Systems Thinking, 4D Model, 3P Vision และ Meaningful Dialogue ขับเคลื่อนโปรเจกต์ 60 วัน',
+    obstacle: 'วัฒนธรรมสั่งการแบบ Top-Down เดิมทำให้ทีมไม่กล้าแสดงความเห็นและไม่รับผิดชอบร่วมกัน',
+    content: '1) Systems Thinking 2) 3P Vision Alignment 3) GROW Executive Coaching 4) Meaningful Dialogue',
+    activity: 'Executive Dialogue Lab + ออกแบบ 60-Day Strategic Impact Project',
+    example: 'เคส CEO ใช้ Meaningful Dialogue และ 3P Vision ลดไซโลข้ามสายงานได้ภายใน 60 วัน',
+    method: 'Systems Mapping, GROW Coaching Simulation, 3P Canvas และ Executive Follow-up',
+    evaluation: 'ส่งมอบ 60-Day Strategic Impact Project → Certified Master Leader Credentials',
+  },
+};

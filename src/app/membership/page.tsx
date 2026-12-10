@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -9,9 +9,15 @@ import {
   B2B_PACKAGES,
   B2B_RATE_CARD,
   B2C_BUNDLES,
+  COMMUNICATION_LEVELS_DATA,
   CONTACT_INFO,
-  LEVELS_DATA,
+  FACILITATOR_B2B_PACKAGES,
+  FACILITATOR_B2C_BUNDLES,
+  FACILITATOR_LEVELS_DATA,
+  FACILITATOR_SUBSCRIPTIONS,
+  PHYSICAL_TOOLS,
 } from '@/constants/levels';
+import { ProgramTrack } from '@/types';
 import {
   CheckCircle2,
   ShieldCheck,
@@ -25,11 +31,15 @@ import {
   Phone,
   MessageCircle,
   X,
+  Mic,
+  Users,
+  Package,
 } from 'lucide-react';
 
 export default function MembershipPage() {
   const { isVIP } = useVIPStatus();
   const [pricingTab, setPricingTab] = useState<'b2c' | 'b2b'>('b2c');
+  const [activeTrack, setActiveTrack] = useState<ProgramTrack>('communication');
 
   // Instant Quotation / Enrollment Ticket Modal
   const [ticketModalOpen, setTicketModalOpen] = useState(false);
@@ -44,6 +54,20 @@ export default function MembershipPage() {
   } | null>(null);
   const [copied, setCopied] = useState(false);
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const trackParam = params.get('track');
+    const progParam = params.get('program');
+    if (trackParam === 'communication' || trackParam === 'facilitator') {
+      setActiveTrack(trackParam);
+    }
+    if (progParam) {
+      setSelectedProgram(progParam);
+      setTicketModalOpen(true);
+    }
+  }, []);
+
   const openTicketModal = (programLabel: string, defaultType?: string) => {
     setSelectedProgram(programLabel);
     if (defaultType) setLearnerType(defaultType);
@@ -57,6 +81,7 @@ export default function MembershipPage() {
     const ticketId = 'FAOS-' + Math.floor(100000 + Math.random() * 900000);
     const summary = [
       `[${ticketId}] THE FACILITORIUM × CAP Vision Institute`,
+      `เส้นทาง: ${activeTrack === 'communication' ? 'โปรแกรมการสื่อสาร 5 ระดับ' : 'โปรแกรมวิทยากรและกระบวนกร 5 ระดับ'}`,
       `รายการ/หลักสูตร: ${selectedProgram}`,
       `ชื่อผู้ติดต่อ: ${contactName}`,
       `เบอร์โทร / LINE ID: ${contactChannel}`,
@@ -77,9 +102,13 @@ export default function MembershipPage() {
     }
   };
 
+  const currentLevels =
+    activeTrack === 'communication' ? COMMUNICATION_LEVELS_DATA : FACILITATOR_LEVELS_DATA;
+  const currentB2BPackages =
+    activeTrack === 'communication' ? B2B_PACKAGES : FACILITATOR_B2B_PACKAGES;
+
   return (
     <main className="min-h-screen bg-[#F8FAFC] relative overflow-hidden">
-      {/* Background Texture Overlay */}
       <div className="fixed inset-0 sanctuary-grain z-0 opacity-[0.03] pointer-events-none"></div>
 
       <Navbar />
@@ -89,15 +118,16 @@ export default function MembershipPage() {
         <div className="max-w-4xl mx-auto text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#C59B38]/10 border border-[#C59B38]/25 text-[#C59B38] text-[10px] font-bold tracking-[0.2em] uppercase animate-fade-in">
             <Gem size={14} />
-            The Sanctuary Access &amp; Rate Card
+            The Sanctuary Access &amp; Dual-Track Rate Card
           </div>
           <h1 className="text-4xl md:text-6xl font-serif font-black text-[#0F2347] leading-tight">
             ยกระดับสู่ <br />
             <span className="gold-text-gradient">วิทยากรระดับพรีเมียม</span>
           </h1>
           <p className="text-lg sm:text-xl text-[#0F2347]/65 max-w-2xl mx-auto font-light leading-relaxed">
-            เลือกแพ็กเกจที่ตอบโจทย์ ทั้งระบบสมาชิก VIP (฿590/เดือน), หลักสูตร 5 ระดับ (B2C)
-            และบริการอบรมภายในองค์กร (Corporate B2B)
+            เลือกแพ็กเกจที่ตอบโจทย์ ทั้งระบบสมาชิก VIP (฿590/เดือน),{' '}
+            <strong>โปรแกรมการสื่อสาร 5 ระดับ</strong>,{' '}
+            <strong>โปรแกรมวิทยากร 5 ระดับ</strong> และ Corporate B2B
           </p>
         </div>
       </section>
@@ -194,9 +224,9 @@ export default function MembershipPage() {
         </div>
       </section>
 
-      {/* B2C vs Corporate B2B Rate Card Section */}
+      {/* B2C vs Corporate B2B Rate Card Section with Dual-Track Switcher */}
       <section className="py-20 px-4">
-        <div className="max-w-7xl mx-auto bg-white rounded-[28px] border border-[#0F2347]/10 shadow-sm p-6 sm:p-10 space-y-10">
+        <div className="max-w-7xl mx-auto bg-white rounded-[28px] border border-[#0F2347]/10 shadow-sm p-6 sm:p-10 space-y-8">
           <div className="text-center max-w-3xl mx-auto space-y-4">
             <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#C59B38] bg-[#C59B38]/10 px-3.5 py-1 rounded-full border border-[#C59B38]/25">
               Investment &amp; Rate Card
@@ -205,11 +235,37 @@ export default function MembershipPage() {
               แพ็กเกจการเรียนรู้และอัตราค่าบริการ
             </h2>
             <p className="text-sm sm:text-base text-[#0F2347]/65">
-              สลับดูอัตราค่าบริการสำหรับบุคคลทั่วไป (5 Levels Public &amp; Bundles) และองค์กร (Corporate B2B In-house)
+              เลือกดูอัตราค่าบริการตามเส้นทางหลักสูตรและรูปแบบการอบรม (B2C / Corporate B2B)
             </p>
 
-            {/* Toggle Switch */}
-            <div className="inline-flex bg-[#F8FAFC] p-1.5 rounded-2xl border border-[#0F2347]/10 mt-2">
+            {/* Dual Track Switcher */}
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setActiveTrack('communication')}
+                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition ${
+                  activeTrack === 'communication'
+                    ? 'bg-[#C59B38] text-[#0B1D3A] shadow-sm'
+                    : 'bg-[#F8FAFC] text-[#0F2347]/70 border border-[#0F2347]/10 hover:bg-[#0F2347]/5'
+                }`}
+              >
+                <Mic size={15} /> โปรแกรมการสื่อสาร 5 ระดับ
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTrack('facilitator')}
+                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition ${
+                  activeTrack === 'facilitator'
+                    ? 'bg-[#C59B38] text-[#0B1D3A] shadow-sm'
+                    : 'bg-[#F8FAFC] text-[#0F2347]/70 border border-[#0F2347]/10 hover:bg-[#0F2347]/5'
+                }`}
+              >
+                <Users size={15} /> โปรแกรมวิทยากร 5 ระดับ
+              </button>
+            </div>
+
+            {/* B2C vs B2B Toggle */}
+            <div className="inline-flex bg-[#F8FAFC] p-1.5 rounded-2xl border border-[#0F2347]/10">
               <button
                 type="button"
                 onClick={() => setPricingTab('b2c')}
@@ -239,12 +295,12 @@ export default function MembershipPage() {
             <div className="space-y-8">
               {/* 5 Levels Individual Cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-                {LEVELS_DATA.map((lvl) => {
+                {currentLevels.map((lvl) => {
                   const isL4 = lvl.id === 'L4';
                   const isL5 = lvl.id === 'L5';
                   return (
                     <div
-                      key={lvl.id}
+                      key={`${activeTrack}-${lvl.id}`}
                       className={`rounded-2xl p-5 flex flex-col justify-between relative ${
                         isL5
                           ? 'bg-[#0B1D3A] text-white border border-[#C59B38]/40 shadow-md'
@@ -264,19 +320,35 @@ export default function MembershipPage() {
                             isL5 ? 'text-[#C59B38]' : 'text-[#0F2347]/55'
                           }`}
                         >
-                          Level {lvl.levelNumber} • 1 Day
+                          Level {lvl.levelNumber} {lvl.capStage ? `• ${lvl.capStage}` : ''}
                         </span>
                         <h3 className="font-serif font-bold text-base mt-1 leading-snug">
                           {lvl.title}
                         </h3>
-                        <div className="mt-3 flex items-baseline gap-2">
-                          <span className="font-serif text-xl font-bold text-[#C59B38]">
-                            {lvl.priceEarly}
-                          </span>
-                          <span className="text-[11px] opacity-50 line-through">
-                            {lvl.priceStd}
-                          </span>
-                        </div>
+                        {lvl.priceELearning ? (
+                          <div className="mt-3 space-y-0.5">
+                            <div className="text-[11px] opacity-75">
+                              E-Learning: <strong>{lvl.priceELearning}</strong>
+                            </div>
+                            <div className="flex items-baseline gap-2">
+                              <span className="font-serif text-xl font-bold text-[#C59B38]">
+                                {lvl.priceEarly}
+                              </span>
+                              <span className="text-[11px] opacity-50 line-through">
+                                {lvl.priceStd}
+                              </span>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="mt-3 flex items-baseline gap-2">
+                            <span className="font-serif text-xl font-bold text-[#C59B38]">
+                              {lvl.priceEarly}
+                            </span>
+                            <span className="text-[11px] opacity-50 line-through">
+                              {lvl.priceStd}
+                            </span>
+                          </div>
+                        )}
                         <ul className="mt-4 space-y-2 text-xs">
                           {lvl.b2cHighlights.map((h, i) => (
                             <li key={i} className="flex items-start gap-1.5">
@@ -312,74 +384,174 @@ export default function MembershipPage() {
                 })}
               </div>
 
-              {/* Bundles & 1:1 Coaching */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {B2C_BUNDLES.map((b) => {
-                  const isVip = b.id === 'vip-1on1';
-                  return (
-                    <div
-                      key={b.id}
-                      className={`rounded-2xl p-6 flex flex-col justify-between ${
-                        isVip
-                          ? 'bg-[#0F2347] text-white border border-[#C59B38]/30'
-                          : 'bg-[#F8FAFC] border border-[#0F2347]/10'
-                      }`}
-                    >
-                      <div>
-                        <span
-                          className={`text-[11px] font-bold px-2.5 py-0.5 rounded-md ${
-                            isVip
-                              ? 'bg-[#C59B38]/20 text-[#C59B38]'
-                              : 'bg-white border border-[#0F2347]/10 text-[#0F2347]'
-                          }`}
-                        >
-                          {b.badge}
-                        </span>
-                        <h4 className="font-serif font-bold text-lg mt-2.5">{b.title}</h4>
-                        <p className={`text-xs mt-1.5 ${isVip ? 'text-white/75' : 'text-[#0F2347]/65'}`}>
-                          {b.desc}
-                        </p>
-                      </div>
+              {/* Track-Specific Bundles, Subscriptions & Physical Tools */}
+              {activeTrack === 'communication' ? (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  {B2C_BUNDLES.map((b) => {
+                    const isVip = b.id === 'vip-1on1';
+                    return (
                       <div
-                        className={`mt-5 pt-4 border-t flex items-center justify-between gap-3 ${
-                          isVip ? 'border-white/10' : 'border-[#0F2347]/10'
+                        key={b.id}
+                        className={`rounded-2xl p-6 flex flex-col justify-between ${
+                          isVip
+                            ? 'bg-[#0F2347] text-white border border-[#C59B38]/30'
+                            : 'bg-[#F8FAFC] border border-[#0F2347]/10'
                         }`}
                       >
                         <div>
                           <span
-                            className={`font-serif text-lg font-bold ${
-                              isVip ? 'text-[#C59B38]' : 'text-[#0F2347]'
+                            className={`text-[11px] font-bold px-2.5 py-0.5 rounded-md ${
+                              isVip
+                                ? 'bg-[#C59B38]/20 text-[#C59B38]'
+                                : 'bg-white border border-[#0F2347]/10 text-[#0F2347]'
                             }`}
                           >
-                            {b.price}
+                            {b.badge}
                           </span>
-                          {'originalPrice' in b && b.originalPrice && (
-                            <span className="text-xs opacity-50 line-through ml-1.5">
-                              {b.originalPrice}
-                            </span>
-                          )}
-                          {'subNote' in b && b.subNote && (
-                            <span className="block text-[10px] text-white/60">{b.subNote}</span>
-                          )}
+                          <h4 className="font-serif font-bold text-lg mt-2.5">{b.title}</h4>
+                          <p className={`text-xs mt-1.5 ${isVip ? 'text-white/75' : 'text-[#0F2347]/65'}`}>
+                            {b.desc}
+                          </p>
                         </div>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            openTicketModal(b.bookingLabel, 'บุคคลทั่วไป (Public Workshop / 1:1)')
-                          }
-                          className={`text-xs font-bold px-3.5 py-2 rounded-xl transition ${
-                            isVip
-                              ? 'bg-[#C59B38] text-[#0B1D3A] hover:brightness-105'
-                              : 'text-[#C59B38] hover:underline'
+                        <div
+                          className={`mt-5 pt-4 border-t flex items-center justify-between gap-3 ${
+                            isVip ? 'border-white/10' : 'border-[#0F2347]/10'
                           }`}
                         >
-                          {isVip ? 'นัดหมาย 1:1' : 'จองแพ็กเกจ →'}
-                        </button>
+                          <div>
+                            <span
+                              className={`font-serif text-lg font-bold ${
+                                isVip ? 'text-[#C59B38]' : 'text-[#0F2347]'
+                              }`}
+                            >
+                              {b.price}
+                            </span>
+                            {'originalPrice' in b && b.originalPrice && (
+                              <span className="text-xs opacity-50 line-through ml-1.5">
+                                {b.originalPrice}
+                              </span>
+                            )}
+                            {'subNote' in b && b.subNote && (
+                              <span className="block text-[10px] text-white/60">{b.subNote}</span>
+                            )}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              openTicketModal(b.bookingLabel, 'บุคคลทั่วไป (Public Workshop / 1:1)')
+                            }
+                            className={`text-xs font-bold px-3.5 py-2 rounded-xl transition ${
+                              isVip
+                                ? 'bg-[#C59B38] text-[#0B1D3A] hover:brightness-105'
+                                : 'text-[#C59B38] hover:underline'
+                            }`}
+                          >
+                            {isVip ? 'นัดหมาย 1:1' : 'จองแพ็กเกจ →'}
+                          </button>
+                        </div>
                       </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="space-y-6">
+                  {/* Facilitator All-Access Bundle + Web App Subscriptions */}
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    {FACILITATOR_B2C_BUNDLES.map((b) => (
+                      <div
+                        key={b.id}
+                        className="rounded-2xl p-6 bg-[#0F2347] text-white border-2 border-[#C59B38] flex flex-col justify-between"
+                      >
+                        <div>
+                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-[#C59B38]/20 text-[#C59B38]">
+                            {b.badge}
+                          </span>
+                          <h4 className="font-serif font-bold text-lg mt-2.5">{b.title}</h4>
+                          <p className="text-xs text-white/75 mt-1.5">{b.desc}</p>
+                        </div>
+                        <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+                          <div>
+                            <span className="font-serif text-xl font-bold text-[#C59B38]">
+                              {b.price}
+                            </span>
+                            <span className="text-xs text-white/50 line-through ml-1.5">
+                              {b.originalPrice}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => openTicketModal(b.bookingLabel)}
+                            className="text-xs font-bold px-3.5 py-2 rounded-xl bg-[#C59B38] text-[#0B1D3A] hover:brightness-105 transition"
+                          >
+                            จอง Bundle
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                    {FACILITATOR_SUBSCRIPTIONS.map((sub) => (
+                      <div
+                        key={sub.id}
+                        className="rounded-2xl p-6 bg-[#F8FAFC] border border-[#0F2347]/10 flex flex-col justify-between"
+                      >
+                        <div>
+                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-white border border-[#0F2347]/10 text-[#0F2347]">
+                            Web App Subscription
+                          </span>
+                          <h4 className="font-serif font-bold text-lg text-[#0F2347] mt-2.5">
+                            {sub.name}
+                          </h4>
+                          <p className="text-xs text-[#0F2347]/65 mt-1.5">{sub.desc}</p>
+                        </div>
+                        <div className="mt-5 pt-4 border-t border-[#0F2347]/10 flex items-center justify-between">
+                          <span className="font-serif text-lg font-bold text-[#C59B38]">
+                            {sub.price}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => openTicketModal(sub.bookingLabel)}
+                            className="text-xs font-bold text-[#0F2347] hover:text-[#C59B38]"
+                          >
+                            สมัครใช้งาน →
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Physical Tools */}
+                  <div className="rounded-2xl bg-[#F8FAFC] border border-[#0F2347]/10 p-5 space-y-4">
+                    <div className="flex items-center gap-2 text-sm font-bold text-[#0F2347]">
+                      <Package size={16} className="text-[#C59B38]" />
+                      อุปกรณ์เครื่องมือวิทยากร (Physical Tools)
                     </div>
-                  );
-                })}
-              </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      {PHYSICAL_TOOLS.map((tool) => (
+                        <div
+                          key={tool.id}
+                          className="bg-white rounded-xl p-4 border border-[#0F2347]/10 flex flex-col justify-between gap-3"
+                        >
+                          <div>
+                            <div className="flex items-center justify-between">
+                              <span className="font-bold text-sm text-[#0F2347]">{tool.name}</span>
+                              <span className="font-serif font-bold text-sm text-[#C59B38]">
+                                {tool.price}
+                              </span>
+                            </div>
+                            <p className="text-xs text-[#0F2347]/65 mt-1">{tool.desc}</p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => openTicketModal(tool.bookingLabel)}
+                            className="w-full py-2 rounded-lg bg-[#0F2347]/5 hover:bg-[#0F2347] hover:text-white text-xs font-bold text-[#0F2347] transition"
+                          >
+                            สั่งซื้ออุปกรณ์
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           ) : (
             <div className="space-y-8">
@@ -425,9 +597,9 @@ export default function MembershipPage() {
                 </div>
               </div>
 
-              {/* B2B Packages */}
+              {/* B2B Packages for activeTrack */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {B2B_PACKAGES.map((pkg) => (
+                {currentB2BPackages.map((pkg) => (
                   <div
                     key={pkg.id}
                     className={`rounded-2xl p-6 flex flex-col justify-between ${

@@ -16,14 +16,21 @@ import {
 import {
   CANVAS_9_BOX_FIELDS,
   CANVAS_PRESETS,
-  LEVELS_DATA,
+  COMMUNICATION_LEVELS_DATA,
+  FACILITATOR_CANVAS_PRESETS,
+  FACILITATOR_LEVELS_DATA,
 } from '@/constants/levels';
 import {
   deleteCanvas,
   listCanvases,
   saveCanvas,
 } from '@/lib/sanctuary-storage';
-import { Canvas9BoxData, LevelKey, TemplateCanvas } from '@/types';
+import {
+  Canvas9BoxData,
+  LevelKey,
+  ProgramTrack,
+  TemplateCanvas,
+} from '@/types';
 
 const EMPTY_CANVAS: Canvas9BoxData = {
   who: '',
@@ -39,13 +46,16 @@ const EMPTY_CANVAS: Canvas9BoxData = {
 
 interface Template9BoxBuilderProps {
   initialPreset?: LevelKey;
+  initialTrack?: ProgramTrack;
   className?: string;
 }
 
 export const Template9BoxBuilder: React.FC<Template9BoxBuilderProps> = ({
   initialPreset,
+  initialTrack = 'communication',
   className = '',
 }) => {
+  const [presetTrack, setPresetTrack] = useState<ProgramTrack>(initialTrack);
   const [activeId, setActiveId] = useState<string | undefined>(undefined);
   const [title, setTitle] = useState<string>(
     initialPreset
@@ -55,8 +65,14 @@ export const Template9BoxBuilder: React.FC<Template9BoxBuilderProps> = ({
   const [presetKey, setPresetKey] = useState<LevelKey | null>(
     initialPreset || null
   );
+
+  const initialPresetMap =
+    initialTrack === 'facilitator' ? FACILITATOR_CANVAS_PRESETS : CANVAS_PRESETS;
+
   const [canvasData, setCanvasData] = useState<Canvas9BoxData>(
-    initialPreset ? { ...CANVAS_PRESETS[initialPreset] } : { ...EMPTY_CANVAS }
+    initialPreset && initialPresetMap[initialPreset]
+      ? { ...initialPresetMap[initialPreset] }
+      : { ...EMPTY_CANVAS }
   );
   const [savedCanvases, setSavedCanvases] = useState<TemplateCanvas[]>([]);
   const [isSaving, setIsSaving] = useState(false);
@@ -74,22 +90,38 @@ export const Template9BoxBuilder: React.FC<Template9BoxBuilderProps> = ({
   }, []);
 
   useEffect(() => {
-    if (initialPreset && CANVAS_PRESETS[initialPreset]) {
+    setPresetTrack(initialTrack);
+  }, [initialTrack]);
+
+  useEffect(() => {
+    const map =
+      initialTrack === 'facilitator' ? FACILITATOR_CANVAS_PRESETS : CANVAS_PRESETS;
+    if (initialPreset && map[initialPreset]) {
       setPresetKey(initialPreset);
-      setCanvasData({ ...CANVAS_PRESETS[initialPreset] });
-      setTitle(`แผนออกแบบการสอน (${initialPreset})`);
+      setCanvasData({ ...map[initialPreset] });
+      setTitle(
+        `แผนออกแบบการสอน (${initialTrack === 'facilitator' ? 'Facilitator' : 'Comm'} ${initialPreset})`
+      );
     }
-  }, [initialPreset]);
+  }, [initialPreset, initialTrack]);
 
   const handleLoadPreset = (level: LevelKey) => {
+    const presetsMap =
+      presetTrack === 'facilitator' ? FACILITATOR_CANVAS_PRESETS : CANVAS_PRESETS;
+    const levelsList =
+      presetTrack === 'facilitator'
+        ? FACILITATOR_LEVELS_DATA
+        : COMMUNICATION_LEVELS_DATA;
+    const trackLabel = presetTrack === 'facilitator' ? 'Facilitator' : 'Comm';
+
     setActiveId(undefined);
     setPresetKey(level);
-    setCanvasData({ ...CANVAS_PRESETS[level] });
-    const levelInfo = LEVELS_DATA.find((l) => l.id === level);
+    setCanvasData({ ...presetsMap[level] });
+    const levelInfo = levelsList.find((l) => l.id === level);
     setTitle(
       levelInfo
-        ? `Canvas ${level}: ${levelInfo.title}`
-        : `Canvas ${level}`
+        ? `${trackLabel} ${level}: ${levelInfo.title}`
+        : `${trackLabel} ${level}`
     );
     setSaveMessage(null);
   };
@@ -103,7 +135,7 @@ export const Template9BoxBuilder: React.FC<Template9BoxBuilderProps> = ({
       `==================================================`,
       `THE FACILITORIUM — TEMPLATE 9 ช่อง (FA-OS)`,
       `ชื่อแผน: ${title || 'Untitled Canvas'}`,
-      presetKey ? `ระดับอ้างอิง: ${presetKey}` : '',
+      presetKey ? `ระดับอ้างอิง: ${presetTrack.toUpperCase()} · ${presetKey}` : '',
       `==================================================`,
       ``,
       `[PART 1: วิเคราะห์ผู้ฟังและบริบท (Boxes 1-4)]`,
@@ -201,7 +233,7 @@ export const Template9BoxBuilder: React.FC<Template9BoxBuilderProps> = ({
             Template 9 ช่อง Builder
           </h2>
           <p className="text-sm text-[#0B1D3A]/65">
-            ออกแบบหลักสูตร ทอล์ก หรือเวิร์กชอปให้จบครบในหน้าเดียว พร้อม Preset 5 Levels
+            ออกแบบหลักสูตร ทอล์ก หรือเวิร์กชอปให้จบครบในหน้าเดียว พร้อม Preset ทั้งโปรแกรมการสื่อสารและโปรแกรมวิทยากร 5 ระดับ
           </p>
         </div>
 
@@ -314,7 +346,7 @@ export const Template9BoxBuilder: React.FC<Template9BoxBuilderProps> = ({
         </div>
       )}
 
-      {/* Title + 5 Level Presets */}
+      {/* Title + Dual-Track Preset Switcher */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
         <div className="lg:col-span-5">
           <label className="block text-xs font-bold uppercase tracking-wider text-[#0B1D3A]/65 mb-1.5">
@@ -329,10 +361,37 @@ export const Template9BoxBuilder: React.FC<Template9BoxBuilderProps> = ({
           />
         </div>
 
-        <div className="lg:col-span-7">
-          <div className="text-xs font-bold uppercase tracking-wider text-[#0B1D3A]/65 mb-1.5">
-            โหลดตัวอย่าง 5 Levels Preset
+        <div className="lg:col-span-7 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#0B1D3A]/65">
+              โหลดตัวอย่าง 5 Levels Preset
+            </div>
+            <div className="inline-flex p-1 rounded-full bg-[#F8FAFC] border border-slate-200">
+              <button
+                type="button"
+                onClick={() => setPresetTrack('communication')}
+                className={`px-3 py-1 rounded-full text-[11px] font-bold transition ${
+                  presetTrack === 'communication'
+                    ? 'bg-[#0B1D3A] text-[#C59B38] shadow-sm'
+                    : 'text-[#0B1D3A]/70 hover:text-[#0B1D3A]'
+                }`}
+              >
+                โปรแกรมการสื่อสาร 5 ระดับ
+              </button>
+              <button
+                type="button"
+                onClick={() => setPresetTrack('facilitator')}
+                className={`px-3 py-1 rounded-full text-[11px] font-bold transition ${
+                  presetTrack === 'facilitator'
+                    ? 'bg-[#0B1D3A] text-[#C59B38] shadow-sm'
+                    : 'text-[#0B1D3A]/70 hover:text-[#0B1D3A]'
+                }`}
+              >
+                โปรแกรมวิทยากร 5 ระดับ
+              </button>
+            </div>
           </div>
+
           <div className="flex flex-wrap items-center gap-2">
             {(['L1', 'L2', 'L3', 'L4', 'L5'] as LevelKey[]).map((lvl) => (
               <button

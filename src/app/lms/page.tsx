@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { LMSNavbar } from '@/components/lms/LMSNavbar';
 import { CourseCard } from '@/components/lms/CourseCard';
@@ -9,10 +9,14 @@ import { FacilitatorChat } from '@/components/ai/FacilitatorChat';
 import { COURSES } from '@/constants/courses';
 import {
   AcademyLevel,
+  COMMUNICATION_LEVELS_DATA,
   CONTACT_INFO,
   DMF_CAP_FIVE_STEP,
-  LEVELS_DATA,
+  DUAL_LEARNING_PATHS,
+  FACILITATOR_LEVELS_DATA,
+  PROGRAM_TRACKS_META,
 } from '@/constants/levels';
+import { LevelKey, ProgramTrack } from '@/types';
 import {
   Search,
   GraduationCap,
@@ -29,13 +33,30 @@ import {
   Phone,
   MessageCircle,
   BookOpen,
+  Mic,
+  Users,
+  ShieldCheck,
 } from 'lucide-react';
 
 export default function LMSCatalog() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All Courses');
+  const [activeTrack, setActiveTrack] = useState<ProgramTrack>('communication');
   const [activeLevelFilter, setActiveLevelFilter] = useState<string>('all');
   const [selectedLevel, setSelectedLevel] = useState<AcademyLevel | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const trackParam = params.get('track');
+    const levelParam = params.get('level');
+    if (trackParam === 'communication' || trackParam === 'facilitator') {
+      setActiveTrack(trackParam);
+    }
+    if (levelParam && ['L1', 'L2', 'L3', 'L4', 'L5'].includes(levelParam)) {
+      setActiveLevelFilter(levelParam as LevelKey);
+    }
+  }, []);
 
   const courseCategories = useMemo(() => {
     const unique = Array.from(new Set(COURSES.map((c) => c.category)));
@@ -57,10 +78,14 @@ export default function LMSCatalog() {
     });
   }, [activeCategory, searchQuery]);
 
+  const currentTrackLevels =
+    activeTrack === 'communication' ? COMMUNICATION_LEVELS_DATA : FACILITATOR_LEVELS_DATA;
+  const trackMeta = PROGRAM_TRACKS_META[activeTrack];
+
   const filteredLevels = useMemo(() => {
-    if (activeLevelFilter === 'all') return LEVELS_DATA;
-    return LEVELS_DATA.filter((l) => l.id === activeLevelFilter);
-  }, [activeLevelFilter]);
+    if (activeLevelFilter === 'all') return currentTrackLevels;
+    return currentTrackLevels.filter((l) => l.id === activeLevelFilter);
+  }, [activeLevelFilter, currentTrackLevels]);
 
   return (
     <main className="min-h-screen bg-[#F8FAFC]">
@@ -74,21 +99,21 @@ export default function LMSCatalog() {
             className="w-full h-full object-cover"
             alt="Sanctuary Cover"
           />
-          <div className="absolute inset-0 bg-[#0B1D3A]/70 backdrop-blur-[2px]"></div>
+          <div className="absolute inset-0 bg-[#0B1D3A]/75 backdrop-blur-[2px]"></div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 relative z-10 text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#C59B38]/15 border border-[#C59B38]/30 text-[#C59B38] text-[10px] font-bold tracking-widest uppercase mb-6">
             <GraduationCap size={12} />
-            Knowledge Sanctuary • 5-Level Academy
+            Knowledge Sanctuary • 2 Parallel 5-Level Academies
           </div>
           <h1 className="text-4xl md:text-5xl font-serif font-black mb-4 leading-tight">
             ปลุกจิตวิญญาณ <span className="gold-text-gradient">การเรียนรู้</span> <br className="hidden md:block" />
-            สู่การเป็นวิทยากรระดับสากล
+            สู่การเป็นนักสื่อสารและวิทยากรระดับสากล
           </h1>
           <p className="text-white/75 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
-            ยกระดับกระบวนยุทธ์และเทคนิคการ Facilitation ผ่านหลักสูตร 5 ระดับและคอร์สออนไลน์
-            พร้อมโครงสร้าง DMF / CAP และแผนการสอน 5 ขั้นฉบับเต็ม
+            แยกเส้นทางชัดเจน: <strong>โปรแกรมการสื่อสาร 5 ระดับ</strong> และ{' '}
+            <strong>โปรแกรมวิทยากรและกระบวนกร 5 ระดับ</strong> พร้อมโครงสร้าง DMF / CAP / ADIDS / 4D
           </p>
         </div>
       </section>
@@ -99,7 +124,7 @@ export default function LMSCatalog() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { label: 'Active Learners', value: '4.2k+', icon: <Zap className="text-[#C59B38]" size={20} /> },
-            { label: 'Pathway Levels', value: '5 Levels', icon: <Award className="text-[#C59B38]" size={20} /> },
+            { label: 'Academy Tracks', value: '2 × 5 Levels', icon: <Award className="text-[#C59B38]" size={20} /> },
             { label: 'Avg. Course Rating', value: '4.95', icon: <Trophy className="text-[#C59B38]" size={20} /> },
             { label: 'Completion Rate', value: '82%', icon: <TrendingUp className="text-[#C59B38]" size={20} /> },
           ].map((stat, i) => (
@@ -120,19 +145,18 @@ export default function LMSCatalog() {
           ))}
         </div>
 
-        {/* Section 1: 5 Levels Pathway Showcase */}
+        {/* Section 1: 2 Parallel 5-Level Programs */}
         <section className="space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#C59B38] bg-[#C59B38]/10 px-3.5 py-1 rounded-full border border-[#C59B38]/25">
-                <Sparkles size={13} /> CAP Communication Mastery Pathway
+                <Sparkles size={13} /> {trackMeta.badge}
               </span>
               <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#0F2347] mt-3">
-                หลักสูตรพัฒนาทักษะการสื่อสารและวิทยากร 5 ระดับ
+                {trackMeta.thaiTitle} ({trackMeta.title})
               </h2>
-              <p className="text-[#0F2347]/60 mt-2 text-sm sm:text-base max-w-3xl">
-                ออกแบบจากประสบการณ์ 18 ปี กว่า 1,000 เวทีของ <strong>ครูเด่น มาสเตอร์ฟา</strong> ผสาน DMF &amp; CAP Framework
-                คลิกที่แต่ละระดับเพื่อดูแผนการสอน 5 ขั้นฉบับเต็ม (09.00–16.00 น.)
+              <p className="text-[#0F2347]/65 mt-2 text-sm sm:text-base max-w-3xl">
+                {trackMeta.subtitle}
               </p>
             </div>
             <Link
@@ -141,6 +165,107 @@ export default function LMSCatalog() {
             >
               ดูอัตราค่าบริการ B2C / B2B <ArrowRight size={16} />
             </Link>
+          </div>
+
+          {/* 2-Track Program Switcher */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTrack('communication');
+                setActiveLevelFilter('all');
+              }}
+              className={`p-5 rounded-[24px] border-2 text-left transition-all flex items-start gap-4 ${
+                activeTrack === 'communication'
+                  ? 'bg-[#0F2347] text-white border-[#C59B38] shadow-xl'
+                  : 'bg-white text-[#0F2347] border-[#0F2347]/10 hover:border-[#C59B38]/50'
+              }`}
+            >
+              <div
+                className={`p-3 rounded-2xl shrink-0 ${
+                  activeTrack === 'communication'
+                    ? 'bg-[#C59B38] text-[#0B1D3A]'
+                    : 'bg-[#0F2347]/5 text-[#0F2347]'
+                }`}
+              >
+                <Mic size={22} />
+              </div>
+              <div>
+                <div className="text-[10px] font-bold uppercase tracking-widest text-[#C59B38]">
+                  Track A • Communication Mastery
+                </div>
+                <div className="font-serif font-bold text-lg mt-0.5">
+                  โปรแกรมการสื่อสาร 5 ระดับ
+                </div>
+                <p
+                  className={`text-xs mt-1 ${
+                    activeTrack === 'communication' ? 'text-white/75' : 'text-[#0F2347]/60'
+                  }`}
+                >
+                  สำหรับนักสื่อสาร ทีมขาย พิธีกร Speaker/KOL และผู้บริหาร (CAP + DMF + 5-Step)
+                </p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTrack('facilitator');
+                setActiveLevelFilter('all');
+              }}
+              className={`p-5 rounded-[24px] border-2 text-left transition-all flex items-start gap-4 ${
+                activeTrack === 'facilitator'
+                  ? 'bg-[#0F2347] text-white border-[#C59B38] shadow-xl'
+                  : 'bg-white text-[#0F2347] border-[#0F2347]/10 hover:border-[#C59B38]/50'
+              }`}
+            >
+              <div
+                className={`p-3 rounded-2xl shrink-0 ${
+                  activeTrack === 'facilitator'
+                    ? 'bg-[#C59B38] text-[#0B1D3A]'
+                    : 'bg-[#0F2347]/5 text-[#0F2347]'
+                }`}
+              >
+                <Users size={22} />
+              </div>
+              <div>
+                <div className="text-[10px] font-bold uppercase tracking-widest text-[#C59B38]">
+                  Track B • CAP Vision Academy
+                </div>
+                <div className="font-serif font-bold text-lg mt-0.5">
+                  โปรแกรมวิทยากรและกระบวนกร 5 ระดับ
+                </div>
+                <p
+                  className={`text-xs mt-1 ${
+                    activeTrack === 'facilitator' ? 'text-white/75' : 'text-[#0F2347]/60'
+                  }`}
+                >
+                  สำหรับวิทยากรใหม่ Internal Trainer กระบวนกร และ Master Leader (ADIDS + 4D + Hybrid/E-Learning)
+                </p>
+              </div>
+            </button>
+          </div>
+
+          {/* Track Meta Overview Banner */}
+          <div className="bg-white rounded-[24px] border border-[#0F2347]/10 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div className="lg:col-span-7 space-y-2">
+              <div className="text-xs text-[#0F2347]">
+                <strong className="text-[#C59B38]">กลุ่มเป้าหมาย:</strong> {trackMeta.target}
+              </div>
+              <div className="text-xs text-[#0F2347]/80">
+                <strong className="text-[#0F2347]">เป้าหมายหลัก:</strong> {trackMeta.goal}
+              </div>
+            </div>
+            <div className="lg:col-span-5 flex flex-wrap gap-2 lg:justify-end">
+              {trackMeta.frameworks.map((fw) => (
+                <span
+                  key={fw}
+                  className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#0F2347]/5 text-[#0F2347] border border-[#0F2347]/10"
+                >
+                  {fw}
+                </span>
+              ))}
+            </div>
           </div>
 
           {/* 5-Level Filter Pills */}
@@ -156,7 +281,7 @@ export default function LMSCatalog() {
             >
               ทั้งหมด (5 ระดับ)
             </button>
-            {LEVELS_DATA.map((lvl) => (
+            {currentTrackLevels.map((lvl) => (
               <button
                 key={lvl.id}
                 type="button"
@@ -178,7 +303,7 @@ export default function LMSCatalog() {
               const isExecutive = lvl.id === 'L5';
               return (
                 <div
-                  key={lvl.id}
+                  key={`${activeTrack}-${lvl.id}`}
                   className={`rounded-[28px] p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-xl ${
                     isExecutive
                       ? 'bg-[#0B1D3A] text-white border border-[#C59B38]/40'
@@ -186,7 +311,7 @@ export default function LMSCatalog() {
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <span
                         className={`text-[11px] font-bold px-3 py-1 rounded-full ${
                           isExecutive
@@ -196,11 +321,8 @@ export default function LMSCatalog() {
                       >
                         {lvl.badge}
                       </span>
-                      <span
-                        className={`text-[11px] font-semibold ${
-                          isExecutive ? 'text-[#C59B38]' : 'text-[#C59B38]'
-                        }`}
-                      >
+                      <span className="text-[11px] font-semibold text-[#C59B38]">
+                        {lvl.capStage ? `${lvl.capStage} • ` : ''}
                         {lvl.dmf}
                       </span>
                     </div>
@@ -215,7 +337,7 @@ export default function LMSCatalog() {
                     </p>
 
                     <div
-                      className={`mt-4 flex items-center gap-3 text-[11px] font-semibold ${
+                      className={`mt-4 flex flex-wrap items-center gap-3 text-[11px] font-semibold ${
                         isExecutive ? 'text-white/70' : 'text-[#0F2347]/60'
                       }`}
                     >
@@ -226,6 +348,27 @@ export default function LMSCatalog() {
                         <Layers size={13} className="text-[#C59B38]" /> {lvl.modules.length} Modules
                       </span>
                     </div>
+
+                    {(lvl.assessment || lvl.certificate) && (
+                      <div
+                        className={`mt-3 p-3 rounded-2xl text-[11px] space-y-1 ${
+                          isExecutive
+                            ? 'bg-white/5 border border-white/10 text-white/80'
+                            : 'bg-[#F8FAFC] border border-[#0F2347]/10 text-[#0F2347]/80'
+                        }`}
+                      >
+                        {lvl.assessment && (
+                          <div>
+                            <strong className="text-[#C59B38]">Assessment:</strong> {lvl.assessment}
+                          </div>
+                        )}
+                        {lvl.certificate && (
+                          <div className="inline-flex items-center gap-1 font-bold text-emerald-600">
+                            <ShieldCheck size={13} /> {lvl.certificate}
+                          </div>
+                        )}
+                      </div>
+                    )}
 
                     <ul className="mt-4 space-y-1.5 text-xs">
                       {lvl.b2cHighlights.map((item, idx) => (
@@ -248,12 +391,25 @@ export default function LMSCatalog() {
                     }`}
                   >
                     <div>
-                      <span className="text-[10px] uppercase tracking-wider opacity-60 block">
-                        Early Bird
-                      </span>
-                      <span className="font-serif font-bold text-lg text-[#C59B38]">
-                        {lvl.priceEarly}
-                      </span>
+                      {lvl.priceELearning ? (
+                        <div className="space-y-0.5">
+                          <span className="text-[10px] opacity-65 block">
+                            E-Learning: {lvl.priceELearning}
+                          </span>
+                          <span className="font-serif font-bold text-base text-[#C59B38]">
+                            Hybrid: {lvl.priceEarly}
+                          </span>
+                        </div>
+                      ) : (
+                        <>
+                          <span className="text-[10px] uppercase tracking-wider opacity-60 block">
+                            Early Bird
+                          </span>
+                          <span className="font-serif font-bold text-lg text-[#C59B38]">
+                            {lvl.priceEarly}
+                          </span>
+                        </>
+                      )}
                     </div>
                     <button
                       type="button"
@@ -271,6 +427,31 @@ export default function LMSCatalog() {
               );
             })}
           </div>
+
+          {/* Dual Learning Paths (for Facilitator Track) */}
+          {activeTrack === 'facilitator' && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {DUAL_LEARNING_PATHS.map((path) => (
+                <div
+                  key={path.id}
+                  className="bg-white rounded-[24px] border border-[#0F2347]/10 p-6 space-y-3 shadow-sm"
+                >
+                  <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#C59B38]/15 text-[#C59B38]">
+                    {path.badge}
+                  </span>
+                  <h3 className="font-serif font-bold text-lg text-[#0F2347]">{path.title}</h3>
+                  <p className="text-xs text-[#0F2347]/70 leading-relaxed">{path.desc}</p>
+                  <ul className="space-y-1.5 pt-1">
+                    {path.highlights.map((h) => (
+                      <li key={h} className="flex items-center gap-2 text-xs text-[#0F2347]">
+                        <CheckCircle2 size={14} className="text-[#C59B38]" /> {h}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )}
 
           {/* DMF / CAP / 5-Step Methodology Strip */}
           <div className="bg-white rounded-[28px] border border-[#0F2347]/10 p-6 sm:p-8 shadow-sm space-y-6">
@@ -315,10 +496,7 @@ export default function LMSCatalog() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
               {DMF_CAP_FIVE_STEP.fiveStep.map((s) => (
-                <div
-                  key={s.step}
-                  className="p-4 rounded-2xl bg-[#0F2347] text-white space-y-1.5"
-                >
+                <div key={s.step} className="p-4 rounded-2xl bg-[#0F2347] text-white space-y-1.5">
                   <div className="flex items-center justify-between text-[10px] font-bold text-[#C59B38]">
                     <span>STEP {s.step}</span>
                     <span>{s.time}</span>
@@ -333,7 +511,6 @@ export default function LMSCatalog() {
 
         {/* Section 2: Online LMS Courses Catalog */}
         <section className="space-y-8">
-          {/* Search & Filter Component */}
           <div className="bg-white rounded-[28px] shadow-xl p-6 lg:p-8 border border-[#0F2347]/5">
             <div className="flex flex-col lg:flex-row gap-6 items-center justify-between">
               <div className="relative w-full lg:w-[55%] group">
@@ -369,7 +546,6 @@ export default function LMSCatalog() {
             </div>
           </div>
 
-          {/* Course Catalog Grid */}
           <div className="space-y-6">
             <div className="flex items-center justify-between">
               <div>
@@ -458,7 +634,8 @@ export default function LMSCatalog() {
                 <X size={18} />
               </button>
               <span className="text-xs font-bold text-[#C59B38] uppercase tracking-wider">
-                {selectedLevel.badge} • {selectedLevel.dmf}
+                {selectedLevel.badge} • {selectedLevel.capStage ? `${selectedLevel.capStage} • ` : ''}
+                {selectedLevel.dmf}
               </span>
               <h3 className="text-2xl sm:text-3xl font-serif font-bold mt-1">
                 {selectedLevel.title}
@@ -472,6 +649,20 @@ export default function LMSCatalog() {
                   Course Learning Outcome (CLO)
                 </div>
                 <p className="text-sm text-[#0F2347] leading-relaxed">{selectedLevel.clo}</p>
+                {(selectedLevel.assessment || selectedLevel.certificate) && (
+                  <div className="pt-2 border-t border-[#0F2347]/10 flex flex-wrap gap-3 text-xs">
+                    {selectedLevel.assessment && (
+                      <span>
+                        <strong>Assessment:</strong> {selectedLevel.assessment}
+                      </span>
+                    )}
+                    {selectedLevel.certificate && (
+                      <span className="text-emerald-700 font-bold">
+                        • {selectedLevel.certificate}
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -515,7 +706,11 @@ export default function LMSCatalog() {
 
               <div className="pt-4 border-t border-[#0F2347]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span className="text-xs text-[#0F2347]/50 block">อัตราค่าอบรม (Early Bird)</span>
+                  <span className="text-xs text-[#0F2347]/50 block">
+                    {selectedLevel.priceELearning
+                      ? `E-Learning: ${selectedLevel.priceELearning} | Hybrid Early Bird:`
+                      : 'อัตราค่าอบรม (Early Bird)'}
+                  </span>
                   <div className="flex items-baseline gap-2">
                     <span className="text-2xl font-serif font-bold text-[#C59B38]">
                       {selectedLevel.priceEarly}
@@ -527,13 +722,13 @@ export default function LMSCatalog() {
                 </div>
                 <div className="flex flex-wrap gap-2.5">
                   <Link
-                    href={`/tools?tab=canvas&preset=${selectedLevel.id}`}
+                    href={`/tools?track=${activeTrack}&preset=${selectedLevel.id}`}
                     className="px-4 py-3 rounded-xl border border-[#0F2347]/20 text-[#0F2347] text-xs font-bold hover:bg-[#0F2347]/5 transition"
                   >
                     โหลดเข้า Template 9 ช่อง
                   </Link>
                   <Link
-                    href={`/membership?program=${encodeURIComponent(
+                    href={`/membership?track=${activeTrack}&program=${encodeURIComponent(
                       `${selectedLevel.badge}: ${selectedLevel.title}`
                     )}`}
                     className="px-5 py-3 rounded-xl bg-[#C59B38] text-[#0B1D3A] text-xs font-bold hover:brightness-105 transition"

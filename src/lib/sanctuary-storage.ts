@@ -13,6 +13,7 @@ import {
   LevelKey,
   LevelProgress,
   LevelProgressStatus,
+  ProgramTrack,
   TemplateCanvas,
 } from '@/types';
 
@@ -721,9 +722,12 @@ export function formatAARForCommunityPost(aar: AARReflection): {
 
 const DEFAULT_LEVEL_KEYS: LevelKey[] = ['L1', 'L2', 'L3', 'L4', 'L5'];
 
-export async function listLevelProgress(): Promise<LevelProgress[]> {
+export async function listLevelProgress(
+  track: ProgramTrack = 'communication'
+): Promise<LevelProgress[]> {
   const user = await getAuthUser();
   const base: LevelProgress[] = DEFAULT_LEVEL_KEYS.map((level_key) => ({
+    program_track: track,
     level_key,
     status: 'not_started',
     progress_pct: 0,
@@ -732,14 +736,15 @@ export async function listLevelProgress(): Promise<LevelProgress[]> {
   }));
 
   if (!user) {
-    const local = readLocal<LevelProgress[]>(GUEST_KEYS.levelProgress, []);
+    const local = readLocal<LevelProgress[]>(`${GUEST_KEYS.levelProgress}_${track}`, []);
     return base.map((item) => local.find((l) => l.level_key === item.level_key) ?? item);
   }
 
   const { data, error } = await supabase
     .from('level_progress')
     .select('*')
-    .eq('user_id', user.id);
+    .eq('user_id', user.id)
+    .eq('program_track', track);
 
   if (error) {
     console.error('[sanctuary-storage] listLevelProgress error:', error.message);
@@ -751,17 +756,21 @@ export async function listLevelProgress(): Promise<LevelProgress[]> {
 }
 
 export async function upsertLevelProgress(input: {
+  program_track?: ProgramTrack;
   level_key: LevelKey;
   status: LevelProgressStatus;
   progress_pct: number;
   completed_items?: string[];
 }): Promise<LevelProgress> {
+  const track: ProgramTrack = input.program_track ?? 'communication';
   const now = new Date().toISOString();
   const user = await getAuthUser();
 
   if (!user) {
-    const existing = readLocal<LevelProgress[]>(GUEST_KEYS.levelProgress, []);
+    const storageKey = `${GUEST_KEYS.levelProgress}_${track}`;
+    const existing = readLocal<LevelProgress[]>(storageKey, []);
     const item: LevelProgress = {
+      program_track: track,
       level_key: input.level_key,
       status: input.status,
       progress_pct: input.progress_pct,
@@ -769,7 +778,7 @@ export async function upsertLevelProgress(input: {
       updated_at: now,
     };
     const next = [item, ...existing.filter((l) => l.level_key !== input.level_key)];
-    writeLocal(GUEST_KEYS.levelProgress, next);
+    writeLocal(storageKey, next);
     return item;
   }
 
@@ -778,13 +787,14 @@ export async function upsertLevelProgress(input: {
     .upsert(
       {
         user_id: user.id,
+        program_track: track,
         level_key: input.level_key,
         status: input.status,
         progress_pct: input.progress_pct,
         completed_items: input.completed_items ?? [],
         updated_at: now,
       },
-      { onConflict: 'user_id,level_key' }
+      { onConflict: 'user_id,program_track,level_key' }
     )
     .select()
     .single();

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { supabase } from '@/lib/supabase';
-import { LEVELS_DATA } from '@/constants/levels';
+import { COMMUNICATION_LEVELS_DATA, FACILITATOR_LEVELS_DATA } from '@/constants/levels';
 import {
   listAARReflections,
   listActionCommitments,
@@ -21,6 +21,7 @@ import {
   LevelKey,
   LevelProgress,
   LevelProgressStatus,
+  ProgramTrack,
   TemplateCanvas,
 } from '@/types';
 import {
@@ -55,7 +56,11 @@ export default function DashboardPage() {
   const [activities, setActivities] = useState<
     Array<{ id: string; action: string; created_at: string }>
   >([]);
-  const [levelProgress, setLevelProgress] = useState<LevelProgress[]>([]);
+  const [activeTrack, setActiveTrack] = useState<ProgramTrack>('communication');
+  const [progressByTrack, setProgressByTrack] = useState<Record<ProgramTrack, LevelProgress[]>>({
+    communication: [],
+    facilitator: [],
+  });
   const [canvases, setCanvases] = useState<TemplateCanvas[]>([]);
   const [commitments, setCommitments] = useState<ActionCommitment[]>([]);
   const [aars, setAars] = useState<AARReflection[]>([]);
@@ -74,29 +79,38 @@ export default function DashboardPage() {
       // Sync any guest 9-box canvases created before login
       await syncGuestCanvasesToSupabase().catch(() => 0);
 
-      const [{ data: user }, { data: sub }, { data: logs }, lvlProg, savedCanvases, savedCommitments, savedAars] =
-        await Promise.all([
-          supabase.from('users').select('*').eq('id', authUser.id).maybeSingle(),
-          supabase
-            .from('subscriptions')
-            .select('*')
-            .eq('user_id', authUser.id)
-            .eq('status', 'active')
-            .gt('expiry_date', new Date().toISOString())
-            .order('expiry_date', { ascending: false })
-            .limit(1)
-            .maybeSingle(),
-          supabase
-            .from('activity_logs')
-            .select('*')
-            .eq('user_id', authUser.id)
-            .order('created_at', { ascending: false })
-            .limit(4),
-          listLevelProgress(),
-          listCanvases(),
-          listActionCommitments(),
-          listAARReflections(),
-        ]);
+      const [
+        { data: user },
+        { data: sub },
+        { data: logs },
+        commProg,
+        facProg,
+        savedCanvases,
+        savedCommitments,
+        savedAars,
+      ] = await Promise.all([
+        supabase.from('users').select('*').eq('id', authUser.id).maybeSingle(),
+        supabase
+          .from('subscriptions')
+          .select('*')
+          .eq('user_id', authUser.id)
+          .eq('status', 'active')
+          .gt('expiry_date', new Date().toISOString())
+          .order('expiry_date', { ascending: false })
+          .limit(1)
+          .maybeSingle(),
+        supabase
+          .from('activity_logs')
+          .select('*')
+          .eq('user_id', authUser.id)
+          .order('created_at', { ascending: false })
+          .limit(4),
+        listLevelProgress('communication'),
+        listLevelProgress('facilitator'),
+        listCanvases(),
+        listActionCommitments(),
+        listAARReflections(),
+      ]);
 
       setUserData(
         user ?? {
@@ -110,7 +124,7 @@ export default function DashboardPage() {
       );
       setSubscription(sub);
       setActivities(logs ?? []);
-      setLevelProgress(lvlProg);
+      setProgressByTrack({ communication: commProg, facilitator: facProg });
       setCanvases(savedCanvases);
       setCommitments(savedCommitments);
       setAars(savedAars);
@@ -120,14 +134,18 @@ export default function DashboardPage() {
     fetchDashboardData();
   }, []);
 
+  const activeLevels =
+    activeTrack === 'communication' ? COMMUNICATION_LEVELS_DATA : FACILITATOR_LEVELS_DATA;
+  const levelProgress = progressByTrack[activeTrack];
+
   const overallProgress = useMemo(() => {
-    if (LEVELS_DATA.length === 0) return 0;
-    const total = LEVELS_DATA.reduce((sum, lvl) => {
+    if (activeLevels.length === 0) return 0;
+    const total = activeLevels.reduce((sum, lvl) => {
       const found = levelProgress.find((p) => p.level_key === lvl.id);
       return sum + (found?.progress_pct ?? 0);
     }, 0);
-    return Math.round(total / LEVELS_DATA.length);
-  }, [levelProgress]);
+    return Math.round(total / activeLevels.length);
+  }, [activeLevels, levelProgress]);
 
   const handleCycleLevelStatus = async (levelKey: LevelKey) => {
     const current = levelProgress.find((p) => p.level_key === levelKey);
@@ -138,15 +156,20 @@ export default function DashboardPage() {
     };
     const next = nextMap[current?.status ?? 'not_started'];
     const updated = await upsertLevelProgress({
+      program_track: activeTrack,
       level_key: levelKey,
       status: next.status,
       progress_pct: next.pct,
     });
-    setLevelProgress((prev) => {
-      const exists = prev.some((p) => p.level_key === levelKey);
-      return exists
-        ? prev.map((p) => (p.level_key === levelKey ? updated : p))
-        : [...prev, updated];
+    setProgressByTrack((prev) => {
+      const list = prev[activeTrack];
+      const exists = list.some((p) => p.level_key === levelKey);
+      return {
+        ...prev,
+        [activeTrack]: exists
+          ? list.map((p) => (p.level_key === levelKey ? updated : p))
+          : [...list, updated],
+      };
     });
   };
 
@@ -240,8 +263,33 @@ export default function DashboardPage() {
                     ></div>
                   </div>
 
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setActiveTrack('communication')}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
+                        activeTrack === 'communication'
+                          ? 'bg-[#C59B38] text-[#0B1D3A]'
+                          : 'bg-white/10 text-white/75 hover:bg-white/20'
+                      }`}
+                    >
+                      โปรแกรมการสื่อสาร 5 ระดับ
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTrack('facilitator')}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
+                        activeTrack === 'facilitator'
+                          ? 'bg-[#C59B38] text-[#0B1D3A]'
+                          : 'bg-white/10 text-white/75 hover:bg-white/20'
+                      }`}
+                    >
+                      โปรแกรมวิทยากร 5 ระดับ
+                    </button>
+                  </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
-                    {LEVELS_DATA.map((lvl) => {
+                    {activeLevels.map((lvl) => {
                       const prog = levelProgress.find((p) => p.level_key === lvl.id);
                       const status = prog?.status ?? 'not_started';
                       return (

@@ -68,7 +68,8 @@ export default function Home() {
                 </h2>
                 <p className="text-xl text-[#0F2347]/65 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
                   พื้นที่ศักดิ์สิทธิ์สำหรับการบ่มเพาะวิทยากรผู้สร้างผลกระทบ <br className="hidden md:block" />
-                  รวมฐานความรู้ หลักสูตร 5 ระดับ และเครื่องมือระดับสากลไว้ในที่เดียว
+                  รวม <strong className="font-semibold text-[#0F2347]">โปรแกรมการสื่อสาร 5 ระดับ</strong> และ{' '}
+                  <strong className="font-semibold text-[#0F2347]">โปรแกรมวิทยากร 5 ระดับ</strong> พร้อมเครื่องมือระดับสากลไว้ในที่เดียว
                 </p>
                 <div className="flex flex-wrap gap-3.5 pt-4 justify-center lg:justify-start">
                   <Link
@@ -89,7 +90,7 @@ export default function Home() {
                     href="/lms"
                     className="px-7 py-4 bg-white border border-[#0F2347]/15 text-[#0F2347] font-bold rounded-2xl hover:bg-[#0F2347]/5 transition-all"
                   >
-                    สำรวจหลักสูตร 5 ระดับ
+                    สำรวจ 2 เส้นทาง 5 ระดับ
                   </Link>
                 </div>
               </div>
@@ -133,8 +134,8 @@ export default function Home() {
                       <ShieldCheck size={20} className="text-[#C59B38]" />
                     </div>
                     <div>
-                      <h4 className="font-bold mb-1">Trusted Standards</h4>
-                      <p className="text-sm text-white/70">หลักสูตร 5 ระดับที่ผ่านการรับรองและใช้ได้จริงในระดับมืออาชีพ</p>
+                      <h4 className="font-bold mb-1">2 Parallel 5-Level Tracks</h4>
+                      <p className="text-sm text-white/70">แยกเส้นทางชัดเจน: โปรแกรมการสื่อสาร 5 ระดับ และโปรแกรมวิทยากร 5 ระดับ</p>
                     </div>
                   </div>
                 </div>
@@ -298,7 +299,9 @@ export default function Home() {
       <DiagnosticCompassModal
         isOpen={isCompassOpen}
         onClose={() => setIsCompassOpen(false)}
-        onSelectLevel={(levelId) => router.push(`/lms?level=${levelId}`)}
+        onSelectLevel={(levelId, track) =>
+          router.push(`/lms?track=${track || 'communication'}&level=${levelId}`)
+        }
       />
 
       <QuickStartModal

@@ -124,6 +124,8 @@ export interface Certificate {
 // Sanctuary FA-OS Types (5 Levels, 9-Box Canvas, AAR, Tracker)
 // ============================================================
 
+export type ProgramTrack = 'communication' | 'facilitator';
+
 export type LevelKey = 'L1' | 'L2' | 'L3' | 'L4' | 'L5';
 
 export interface Canvas9BoxData {
@@ -196,6 +198,7 @@ export type LevelProgressStatus = 'not_started' | 'in_progress' | 'completed';
 export interface LevelProgress {
   id?: string;
   user_id?: string;
+  program_track: ProgramTrack;
   level_key: LevelKey;
   status: LevelProgressStatus;
   progress_pct: number;

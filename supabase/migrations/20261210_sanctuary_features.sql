@@ -48,9 +48,14 @@ FROM public.users;
 
 GRANT SELECT ON public.public_profiles TO anon, authenticated, service_role;
 
--- Ensure authenticated users have explicit grants on user_progress
-GRANT SELECT, INSERT, UPDATE ON public.user_progress TO authenticated;
-GRANT ALL ON public.user_progress TO service_role;
+-- Ensure authenticated users have explicit grants on user_progress (if table exists)
+DO $$
+BEGIN
+  IF to_regclass('public.user_progress') IS NOT NULL THEN
+    EXECUTE 'GRANT SELECT, INSERT, UPDATE ON public.user_progress TO authenticated';
+    EXECUTE 'GRANT ALL ON public.user_progress TO service_role';
+  END IF;
+END $$;
 
 -- ============================================================
 -- 2. Saved Template 9 ช่อง Canvases
