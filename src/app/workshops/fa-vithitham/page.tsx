@@ -55,7 +55,7 @@ export default function FaVithithamWorkshopPage() {
 
   const fetchSeats = async () => {
     try {
-      const res = await fetch('/api/workshops/register?slug=fa-vithitham');
+      const res = await fetch('/api/workshops/register?slug=fa-vithitham-r2');
       if (!res.ok) return;
       const data = await res.json();
       setRemainingSeats(data.remainingSeats ?? 20);
@@ -80,8 +80,8 @@ export default function FaVithithamWorkshopPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          workshopSlug: 'fa-vithitham',
-          workshopTitle: 'หลักสูตรเชิงปฏิบัติการ Fa วิถีธรรม',
+          workshopSlug: 'fa-vithitham-r2',
+          workshopTitle: 'Fa วิถีธรรม รุ่น 2 (27 ก.พ. 2570)',
           firstName: firstName.trim(),
           lastName: lastName.trim(),
           nickname: nickname.trim(),
@@ -111,7 +111,7 @@ export default function FaVithithamWorkshopPage() {
   const handleCopyPaymentDetails = async () => {
     const code = registrationCode || 'FA-VT-PREVIEW';
     const text = [
-      `แจ้งโอนค่าลงทะเบียน Workshop "Fa วิถีธรรม" (26 ธ.ค. 2569)`,
+      `แจ้งโอนค่าลงทะเบียน Workshop "Fa วิถีธรรม" (รุ่น 2 • 27 ก.พ. 2570)`,
       `รหัสใบสมัคร: ${code}`,
       firstName ? `ชื่อ-สกุล: ${firstName} ${lastName} (${nickname})` : '',
       phone ? `เบอร์โทร: ${phone} | LINE: ${lineId}` : '',
@@ -162,7 +162,7 @@ export default function FaVithithamWorkshopPage() {
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#C59B38]/20 border border-[#C59B38]/40 text-[#C59B38] text-[11px] font-bold uppercase tracking-wider">
-                      <Sparkles size={13} /> Special Experiential Workshop
+                      <Sparkles size={13} /> THE ART OF MINDFUL SPACE HOLDING • รุ่น 2
                     </span>
                     <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
                       <Users size={13} />
@@ -173,11 +173,17 @@ export default function FaVithithamWorkshopPage() {
                   </div>
 
                   <h1 className="text-3xl sm:text-5xl font-serif font-black leading-tight">
-                    หลักสูตรเชิงปฏิบัติการ <br />
-                    <span className="text-[#C59B38]">Fa วิถีธรรม</span>
+                    <span className="text-[#C59B38]">Fa วิถีธรรม</span> <br />
+                    <span className="text-xl sm:text-2xl font-bold text-white/95 block mt-1">
+                      ศิลปะการนำพาผู้คนด้วยสติ ความสงบ และพื้นที่ปลอดภัย
+                    </span>
                   </h1>
 
-                  <blockquote className="p-4 rounded-2xl bg-white/5 border-l-4 border-[#C59B38] text-sm sm:text-base italic text-white/90 leading-relaxed">
+                  <p className="text-sm sm:text-base text-white/85 leading-relaxed">
+                    อีกหนึ่งมิติของการออกแบบและนำพาการเรียนรู้ ที่ช่วยให้ทั้ง วิทยากร ผู้ช่วยวิทยากร และทีมงานสนับสนุน ได้ร่วมกันสร้าง “พื้นที่ บรรยากาศ และประสบการณ์ที่ดี” ให้กับผู้คนได้อย่างมี อารยะ ทันสมัย และเป็นสากล — เป็นรากฐานแนวคิดสำคัญของ The Facilitorium (โรงเรียนวิทยากร) ก่อนต่อยอดสู่เส้นทาง Fa 5 ระดับ อย่างสมบูรณ์
+                  </p>
+
+                  <blockquote className="p-4 rounded-2xl bg-white/5 border-l-4 border-[#C59B38] text-sm italic text-white/90 leading-relaxed">
                     &ldquo;สภาวะสำคัญกว่าความรู้ แค่นิ่งดูก็รู้เอง — ผู้นำกระบวนการที่สงบเย็น
                     คือพื้นที่ปฏิบัติธรรมที่ดีที่สุดของผู้ร่วมงาน&rdquo;
                   </blockquote>
@@ -189,7 +195,7 @@ export default function FaVithithamWorkshopPage() {
                         <div className="text-[10px] uppercase tracking-wider text-white/55">
                           วันจัดอบรม
                         </div>
-                        <div className="text-sm font-bold">วันเสาร์ที่ 26 ธันวาคม 2569</div>
+                        <div className="text-sm font-bold">รุ่น 2 • วันเสาร์ที่ 27 กุมภาพันธ์ 2570</div>
                       </div>
                     </div>
                     <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3">
@@ -295,7 +301,7 @@ export default function FaVithithamWorkshopPage() {
               <div className="bg-[#0F2347] text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#C59B38]">
-                    Fa วิถีธรรม • {registeredCount}/{maxSeats} ท่าน
+                    Fa วิถีธรรม รุ่น 2 • 27 ก.พ. 2570 • {registeredCount}/{maxSeats} ท่าน
                   </span>
                   <h2 className="font-serif text-xl font-bold mt-0.5">
                     {step === 'form'

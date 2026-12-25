@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fa วิถีธรรม (Dharma & Mindful Facilitation) — Kru Den Master Fa (รุ่น 2)</title>
+  
+  <!-- Fonts: Prompt & Sarabun -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'canvas-cream': '#FAF7F0',
+            'canvas-light': '#F8FAFC',
+            'deep-navy': '#0B1D3A',
+            'navy-accent': '#162E54',
+            'slate-surface': '#1E293B',
+            'sanctuary-gold': '#C59B38',
+            'gold-light': '#F3D078',
+            'gold-dark': '#9A7520',
+          },
+          fontFamily: {
+            prompt: ['Prompt', 'sans-serif'],
+            sarabun: ['Sarabun', 'sans-serif'],
+          },
+          boxShadow: {
+            'zen': '0 10px 30px -10px rgba(11, 29, 58, 0.08), 0 4px 6px -2px rgba(11, 29, 58, 0.04)',
+            'zen-gold': '0 12px 35px -6px rgba(197, 155, 56, 0.35)',
+            'deep': '0 25px 60px rgba(0, 0, 0, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #07101E;
+      color: #1E293B;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-prompt {
+      font-family: 'Prompt', sans-serif;
+    }
+    .slide-stage-container {
+      aspect-ratio: 16 / 9;
+      max-height: 88vh;
+      max-width: 1560px;
+      margin: auto;
+    }
+    .slide-card {
+      display: none;
+      opacity: 0;
+      transform: scale(0.995);
+      transition: opacity 0.3s ease-in-out, transform 0.3s ease-out;
+    }
+    .slide-card.active {
+      display: flex;
+      opacity: 1;
+      transform: scale(1);
+    }
+    .slide-dark {
+      background: linear-gradient(145deg, #0B1D3A 0%, #162E54 65%, #091529 100%);
+      color: #FFFFFF;
+    }
+    .slide-cream {
+      background: #FAF7F0;
+    }
+    .slide-clean {
+      background: #F8FAFC;
+    }
+    @keyframes breathePulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      36% { transform: scale(1.3); opacity: 1; filter: drop-shadow(0 0 25px rgba(197, 155, 56, 0.5)); }
+      45% { transform: scale(1.3); opacity: 0.95; }
+      100% { transform: scale(1); opacity: 0.9; }
+    }
+    .animate-breathe {
+      animation: breathePulse 11s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(11, 29, 58, 0.05); }
+    ::-webkit-scrollbar-thumb { background: #C59B38; border-radius: 9999px; }
+
+    @media print {
+      @page {
+        size: 16in 9in landscape;
+        margin: 0;
+      }
+      html, body {
+        background-color: #FFFFFF !important;
+        color: #1E293B !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 16in !important;
+        height: auto !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      header, footer, #prep-drawer, #notes-bar {
+        display: none !important;
+      }
+      .slide-stage-container {
+        max-width: 100% !important;
+        max-height: none !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .slide-card {
+        display: flex !important;
+        opacity: 1 !important;
+        transform: none !important;
+        width: 16in !important;
+        height: 9in !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        box-sizing: border-box !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+      .slide-card:last-child {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="flex flex-col items-center justify-center min-h-screen p-2 sm:p-4 select-none">
+
+  <!-- TOP BAR -->
+  <header class="w-full max-w-[1560px] flex items-center justify-between px-4 py-2 bg-slate-900/90 text-white rounded-t-xl border-b border-white/10 text-xs sm:text-sm backdrop-blur">
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-white/10 border border-sanctuary-gold/40">
+        <img src="https://res.cloudinary.com/dmo4kq7ej/image/upload/v1784901480/den-master-fa_diwgcx.png" 
+             alt="ครูเด่น มาสเตอร์ฟา" 
+             class="w-7 h-7 rounded-full object-cover object-top border border-sanctuary-gold shadow-sm">
+        <div class="hidden sm:block leading-tight">
+          <span class="font-prompt font-semibold text-white text-[11px] block">ครูเด่น มาสเตอร์ฟา</span>
+          <span class="text-[9px] text-gold-light">ผู้อำนวยการสอน</span>
+        </div>
+      </div>
+
+      <div class="w-[1px] h-6 bg-white/20"></div>
+
+      <img src="https://res.cloudinary.com/dmo4kq7ej/image/upload/v1784901492/cap_vision_logo_rjidzq.png" 
+           alt="CAP Vision Institute" 
+           class="h-7 sm:h-8 object-contain brightness-110 drop-shadow">
+      <div class="w-[1px] h-5 bg-white/20"></div>
+      <img src="https://res.cloudinary.com/dmo4kq7ej/image/upload/v1796829539/Logo_The_Facilitorium_dpnbrh.png" 
+           alt="The Facilitorium" 
+           class="h-7 sm:h-8 object-contain brightness-110 drop-shadow">
+      
+      <span class="hidden lg:inline-block font-prompt text-xs tracking-wider text-sanctuary-gold pl-2 font-medium">
+        FA วิถีธรรม • รุ่น 2 วันเสาร์ที่ 27 กุมภาพันธ์ 2570 (20 SEATS ONLY)
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="downloadPDF()" 
+              class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-sanctuary-gold to-amber-500 hover:from-amber-400 hover:to-sanctuary-gold text-deep-navy font-prompt font-bold transition flex items-center gap-1.5 shadow-zen-gold text-xs group cursor-pointer"
+              title="ดาวน์โหลดหรือบันทึกเป็น PDF ครบทั้ง 12 สไลด์">
+        <svg class="w-4 h-4 text-deep-navy group-hover:scale-110 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        </svg>
+        <span>ดาวน์โหลด PDF</span>
+      </button>
+
+      <button onclick="togglePrep()" 
+              class="px-2.5 py-1.5 rounded-lg bg-sanctuary-gold/20 hover:bg-sanctuary-gold text-sanctuary-gold hover:text-deep-navy font-prompt font-medium transition flex items-center gap-1.5 border border-sanctuary-gold/40 text-xs cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+        <span class="hidden sm:inline">เช็กลิสต์อุปกรณ์ (P)</span>
+      </button>
+
+      <button onclick="toggleNotes()" 
+              id="btn-notes"
+              class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-prompt text-slate-200 transition flex items-center gap-1.5 border border-white/10 text-xs cursor-pointer">
+        <svg class="w-4 h-4 text-sanctuary-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+        <span class="hidden sm:inline">บทพูด (N)</span>
+      </button>
+
+      <button onclick="toggleFull()" 
+              class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-prompt text-slate-200 transition border border-white/10 cursor-pointer" 
+              title="เต็มจอ (F)">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN STAGE CONTAINER (16:9 RATIO) -->
+  <main class="slide-stage-container w-full relative bg-slate-900 shadow-2xl rounded-b-xl overflow-hidden flex flex-col justify-between border-x border-b border-white/10">
+
+    <!-- SLIDE 1: HERO COVER -->
+    <div class="slide-card slide-dark active flex-col justify-between w-full h-full p-8 sm:p-14 relative overflow-hidden" 
+         data-note="เปิดด้วยเสียงระฆังสติ 1 ครั้ง ยิ้มอย่างสงบ ต้อนรับวิทยากร ผู้ช่วย และทีมงานสนับสนุนทุกท่านเข้าสู่พื้นที่เรียนรู้ที่มีอารยะ วันนี้ไม่ใช่การจำทฤษฎี แต่คือการจูนคลื่นสภาวะจิตสู่ความตื่นรู้ร่วมกัน">
+      <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-sanctuary-gold/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-20 -top-20 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="flex justify-between items-center border-b border-white/15 pb-4 relative z-10">
+        <span class="font-prompt text-xs tracking-widest text-gold-light uppercase flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-sanctuary-gold animate-ping"></span>
+          The Art of Mindful Space Holding
+        </span>
+        <span class="px-3.5 py-1 rounded-full bg-sanctuary-gold/20 border border-sanctuary-gold/50 font-prompt text-xs text-gold-light">
+          The Facilitorium × CAP Vision Institute
+        </span>
+      </div>
+
+      <div class="grid grid-cols-12 gap-8 lg:gap-12 items-center my-auto relative z-10">
+        <div class="col-span-12 lg:col-span-7 space-y-4">
+          <div class="inline-block px-3 py-1 bg-sanctuary-gold/20 text-gold-light rounded text-xs font-prompt tracking-widest uppercase font-semibold">
+            THE ART OF MINDFUL SPACE HOLDING • รุ่น 2
+          </div>
+          <h1 class="text-4xl sm:text-6xl font-bold font-prompt text-white tracking-tight leading-tight">
+            Fa <span class="text-sanctuary-gold">วิถีธรรม</span>
+          </h1>
+          <p class="font-prompt text-xl sm:text-2xl text-gold-light font-medium leading-snug">
+            ศิลปะการนำพาผู้คนด้วยสติ ความสงบ และพื้นที่ปลอดภัย
+          </p>
+          <p class="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed font-sarabun">
+            อีกหนึ่งมิติของการออกแบบและนำพาการเรียนรู้ ที่ช่วยให้ทั้ง วิทยากร ผู้ช่วยวิทยากร และทีมงานสนับสนุน 
+            ได้ร่วมกันสร้าง “พื้นที่ บรรยากาศ และประสบการณ์ที่ดี” ให้กับผู้คนได้อย่างมี อารยะ ทันสมัย และเป็นสากล —
+            เป็นรากฐานแนวคิดสำคัญของ The Facilitorium (โรงเรียนวิทยากร) ก่อนต่อยอดสู่เส้นทาง Fa 5 ระดับ อย่างสมบูรณ์
+          </p>
+
+          <div class="pt-3 flex items-center gap-4 text-xs sm:text-sm text-slate-300 border-t border-white/15">
+            <div>
+              <span class="text-slate-400 block text-xs">นำกระบวนการโดย</span>
+              <strong class="font-prompt text-white text-base">ครูเด่น มาสเตอร์ฟา (อนุสรณ์ หนองนา)</strong>
+            </div>
+            <div class="w-[1px] h-8 bg-white/20"></div>
+            <div>
+              <span class="text-slate-400 block text-xs">กำหนดการรุ่น 2</span>
+              <span class="text-gold-light font-medium">วันเสาร์ที่ 27 กุมภาพันธ์ 2570 (09.00 – 16.00 น.)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-12 lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative group">
+            <div class="absolute -inset-2 bg-gradient-to-r from-sanctuary-gold via-amber-500 to-amber-700 rounded-3xl blur-xl opacity-50 group-hover:opacity-80 transition duration-700"></div>
+            <div class="relative w-60 h-72 sm:w-68 sm:h-84 rounded-2xl overflow-hidden border-2 border-sanctuary-gold bg-slate-900 shadow-zen-gold flex flex-col items-center justify-between">
+              <div class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-md bg-deep-navy/85 border border-sanctuary-gold/50 backdrop-blur">
+                <span class="text-[10px] font-prompt font-bold text-gold-light uppercase tracking-wider">วิทยากรหลัก</span>
+              </div>
+              <img src="https://res.cloudinary.com/dmo4kq7ej/image/upload/v1784901480/den-master-fa_diwgcx.png" 
+                   alt="ครูเด่น มาสเตอร์ฟา (อนุสรณ์ หนองนา)" 
+                   class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105">
+              <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-deep-navy via-deep-navy/85 to-transparent p-3.5 text-center z-20">
+                <span class="text-xs sm:text-sm font-prompt font-bold text-white block">ครูเด่น มาสเตอร์ฟา</span>
+                <span class="text-[11px] text-gold-light font-prompt">18+ Years • 1,000+ Stages</span>
+                <span class="text-[10px] text-slate-300 block font-sarabun">Founder, CAP Vision Institute</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center border-t border-white/15 pt-3 text-xs text-slate-400 relative z-10">
+        <span>รุ่น 2 (จำกัด 20 ท่าน) • CAP Vision Institute Proprietary Framework</span>
+        <span class="font-prompt text-sanctuary-gold">สไลด์ 01 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: CORE PHILOSOPHY -->
+    <div class="slide-card slide-cream flex-col justify-between w-full h-full p-8 sm:p-14 text-slate-800 relative" 
+         data-note="ชวนให้ทุกท่านค่อยๆ วางบทบาทภายนอกลง แล้วสังเกตว่าสภาวะใจของผู้นำส่งผลต่อบรรยากาศห้องอย่างไร เมื่อจิตผู้สอนไร้ความอยากเด่นอยากดัง พื้นที่แห่งปัญญารวมหมู่จะผุดขึ้นเอง">
+      <div class="flex justify-between items-center border-b border-amber-200/60 pb-3">
+        <span class="font-prompt text-xs font-bold tracking-widest text-sanctuary-gold uppercase">Core Philosophy • แก่นปรัชญาประจำคลาส</span>
+        <span class="text-xs text-slate-400 font-sarabun">สภาวะภายในกำหนดผลลัพธ์ภายนอก</span>
+      </div>
+
+      <div class="my-auto text-center px-6 max-w-4xl mx-auto space-y-6">
+        <div class="w-16 h-16 mx-auto rounded-full bg-sanctuary-gold/15 flex items-center justify-center text-sanctuary-gold">
+          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+        </div>
+
+        <blockquote class="font-prompt text-3xl sm:text-5xl font-bold text-deep-navy leading-snug">
+          “สภาวะสำคัญกว่าความรู้<br />
+          <span class="text-sanctuary-gold">แค่นิ่งดูก็รู้เอง</span>”
+        </blockquote>
+
+        <p class="text-base sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed font-sarabun">
+          ผู้นำกระบวนการที่สงบเย็น คือพื้นที่การเรียนรู้ที่ดีที่สุดของผู้ร่วมงาน <br>
+          ผสานศาสตร์สัปปายะ การฟังลึกซึ้ง และพลังงานบวก เพื่อการเรียนรู้ที่งดงามและตื่นรู้จากภายใน
+        </p>
+
+        <div class="grid grid-cols-3 gap-4 pt-4 max-w-xl mx-auto text-center">
+          <div class="p-3 rounded-xl bg-white shadow-zen border border-amber-100">
+            <span class="block font-prompt font-semibold text-deep-navy text-sm">1. กายตั้งตรง</span>
+            <span class="text-xs text-slate-500">ผ่อนคลาย ไม่เกร็ง</span>
+          </div>
+          <div class="p-3 rounded-xl bg-white shadow-zen border border-amber-100">
+            <span class="block font-prompt font-semibold text-deep-navy text-sm">2. ลมหายใจยาว</span>
+            <span class="text-xs text-slate-500">คืนฐานสู่ปัจจุบัน</span>
+          </div>
+          <div class="p-3 rounded-xl bg-white shadow-zen border border-amber-100">
+            <span class="block font-prompt font-semibold text-deep-navy text-sm">3. วาจาไร้ Ego</span>
+            <span class="text-xs text-slate-500">พูดเพื่อเกื้อกูล</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center border-t border-amber-200/60 pt-3 text-xs text-slate-400">
+        <span>The Facilitorium • CAP Vision Institute</span>
+        <span class="font-prompt text-sanctuary-gold">สไลด์ 02 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide-card slide-clean flex-col justify-between w-full h-full p-8 sm:p-14 text-slate-800 relative" 
+         data-note="อธิบายภาพรวมทั้งวัน 5 ขั้นตอน ให้ผู้เรียนเห็นจังหวะการเรียนรู้ที่ค่อยๆ พาจากฐานใจไปสู่การลงมือฝึกจริง">
+      <div>
+        <div class="font-prompt text-xs font-bold tracking-widest text-sanctuary-gold uppercase">5-Step Learning Journey</div>
+        <h2 class="text-2xl sm:text-3xl font-bold font-prompt text-deep-navy mt-1">เส้นทางการเรียนรู้ตลอด 1 วันเต็ม (09.00 – 16.00 น.)</h2>
+        <p class="text-xs sm:text-sm text-slate-500 font-sarabun mt-1">ออกแบบอย่างประณีตเพื่อการปรับสภาวะจิตและการนำไปใช้จริงในองค์กร</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-3.5 my-auto">
+        <div class="bg-deep-navy text-white rounded-2xl p-4 sm:p-5 flex flex-col justify-between h-56 shadow-zen border-t-4 border-sanctuary-gold">
+          <span class="font-prompt text-xs text-gold-light font-bold">STEP 1 • 09.00–10.00</span>
+          <div>
+            <div class="font-prompt font-bold text-base sm:text-lg mb-1">Check-in &amp; Grounding</div>
+            <p class="text-xs text-slate-300 leading-relaxed font-sarabun">กลับสู่ฐานใจ &amp; Safe Circle ด้วย Oracle Cards และ 18 วินาที Alpha Reset</p>
+          </div>
+          <span class="inline-block px-2 py-0.5 bg-white/10 text-gold-light rounded text-[11px] font-prompt w-fit">Safe Space</span>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between h-56 shadow-zen border-t-4 border-slate-400">
+          <span class="font-prompt text-xs text-slate-400 font-semibold">STEP 2 • 10.00–11.30</span>
+          <div>
+            <div class="font-prompt font-bold text-base sm:text-lg text-deep-navy mb-1">Awareness &amp; Lens</div>
+            <p class="text-xs text-slate-600 leading-relaxed font-sarabun">เข้าใจสภาวะใจและบทบาทเกื้อกูล 2 มิติ + กลไก 3 ระลอกคลื่นแห่งความสงบ</p>
+          </div>
+          <span class="inline-block px-2 py-0.5 bg-slate-100 text-deep-navy rounded text-[11px] font-prompt w-fit">สัปปายะ 4</span>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between h-56 shadow-zen border-t-4 border-sanctuary-gold">
+          <span class="font-prompt text-xs text-sanctuary-gold font-bold">STEP 3 • 11.30–13.30</span>
+          <div>
+            <div class="font-prompt font-bold text-base sm:text-lg text-deep-navy mb-1">Deep Listening</div>
+            <p class="text-xs text-slate-600 leading-relaxed font-sarabun">ฟังลึกซึ้งไร้การตัดสิน &amp; พลังแห่งความเงียบ (3-Step Noble Silence) + พักมื้อกลางวันอย่างสงบรู้ตัว (Mindful Lunch)</p>
+          </div>
+          <span class="inline-block px-2 py-0.5 bg-amber-50 text-sanctuary-gold rounded text-[11px] font-prompt w-fit">ความเงียบศักดิ์สิทธิ์</span>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between h-56 shadow-zen border-t-4 border-slate-400">
+          <span class="font-prompt text-xs text-slate-400 font-semibold">STEP 4 • 13.30–15.15</span>
+          <div>
+            <div class="font-prompt font-bold text-base sm:text-lg text-deep-navy mb-1">Stage Simulation</div>
+            <p class="text-xs text-slate-600 leading-relaxed font-sarabun">จำลองการนำพาอย่างมีอารยะ ใช้ Fa Script รับมือข้อท้าทาย + Dharma Flow Canvas</p>
+          </div>
+          <span class="inline-block px-2 py-0.5 bg-slate-100 text-deep-navy rounded text-[11px] font-prompt w-fit">Simulation Lab</span>
+        </div>
+
+        <div class="bg-canvas-cream border-2 border-sanctuary-gold rounded-2xl p-4 sm:p-5 flex flex-col justify-between h-56 shadow-zen">
+          <span class="font-prompt text-xs text-sanctuary-gold font-bold">STEP 5 • 15.15–16.00</span>
+          <div>
+            <div class="font-prompt font-bold text-base sm:text-lg text-deep-navy mb-1">AAR &amp; Commit</div>
+            <p class="text-xs text-slate-600 leading-relaxed font-sarabun">ตกผลึกปัญญา (What - So What - Now What) &amp; ปณิธาน 7 วันสู่ชีวิตจริง</p>
+          </div>
+          <span class="inline-block px-2 py-0.5 bg-sanctuary-gold text-deep-navy rounded text-[11px] font-prompt font-bold w-fit">การนำไปใช้จริง</span>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center border-t border-slate-200 pt-3 text-xs text-slate-400">
+        <span>Fa วิถีธรรม • Agenda &amp; Learning Journey</span>
+        <span class="font-prompt text-sanctuary-gold">สไลด์ 03 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide-card slide-cream flex-col justify-between w-full h-full p-8 sm:p-14 text-slate-800 relative" 
+         data-note="แนะนำรหัสจำภาษาไทย 'ลองทำ → ลองคุย → เติมของ → ลองเชื่อม → สรุปใช้' คู่กับ 'แอค – ดิส – อิน – ดิป – ซิน' เพื่อให้ผู้เรียนนำไปใช้ออกแบบกิจกรรมได้ทันที">
+      <div>
+        <div class="font-prompt text-xs font-bold tracking-widest text-sanctuary-gold uppercase">Keynote Takeaway • A-D-I-D-S Framework</div>
+        <h2 class="text-2xl sm:text-3xl font-bold font-prompt text-deep-navy mt-1">5 จังหวะออกแบบการเรียนรู้ระดับตื่นรู้</h2>
+        <p class="text-xs sm:text-sm text-slate-500 font-sarabun mt-1">เครื่องยนต์การออกแบบประสบการณ์การเรียนรู้ประจำ CAP Vision Institute</p>
+      </div>
+
+      <div class="space-y-4 my-auto">
+        <div class="bg-white border-2 border-sanctuary-gold/60 rounded-2xl p-6 text-center shadow-sm">
+          <div class="font-prompt text-2xl sm:text-3xl lg:text-4xl font-bold text-deep-navy tracking-wide">
+            “ลองทำ → ลองคุย → เติมของ → ลองเชื่อม → สรุปใช้”
+          </div>
+        </div>
+
+        <div class="bg-deep-navy text-white rounded-2xl p-5 text-center shadow-md border-l-4 border-sanctuary-gold">
+          <div class="font-prompt text-xl sm:text-2xl font-bold text-white tracking-widest">
+            “แอค – ดิส – อิน – ดิป – ซิน” <span class="text-base font-normal text-gold-light">(A – D – I – D – S)</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-xs text-center font-sarabun">
+          <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
+            <strong class="text-deep-navy block font-prompt text-sm">A • Activity</strong>
+            <span class="text-slate-500">สร้างประสบการณ์ร่วม ให้ได้สัมผัสจริง</span>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
+            <strong class="text-deep-navy block font-prompt text-sm">D • Discussion</strong>
+            <span class="text-slate-500">สะท้อนความรู้สึกจริง วางหน้ากากพูดคุย</span>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
+            <strong class="text-deep-navy block font-prompt text-sm">I • Input</strong>
+            <span class="text-slate-500">เติมหลักการสำคัญ ไม่ยัดเยียดแต่พอดี</span>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
+            <strong class="text-deep-navy block font-prompt text-sm">D • Deepening</strong>
+            <span class="text-slate-500">เชื่อมสู่ชีวิตจริง ตกผลึกมุมมองใหม่</span>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
+            <strong class="text-deep-navy block font-prompt text-sm">S • Synthesis</strong>
+            <span class="text-slate-500">วางแผนนำไปใช้ต่อ เกิดพันธสัญญา</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center border-t border-amber-200/60 pt-3 text-xs text-slate-400">
+        <span>The Facilitorium Learning Architecture</span>
+        <span class="font-prompt text-sanctuary-gold">สไลด์ 04 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 5 -->
+    <div class="slide-card slide-cream flex-col justify-between w-full h-full p-8 sm:p-14 text-slate-800 relative overflow-hidden" 
+         data-note="พาผู้เรียนทำจริง 3 รอบ ตีระฆังสติ 1 ครั้งก่อนเริ่ม และตี 1 ครั้งเมื่อจบ เพื่อให้ทุกคนได้สัมผัสคลื่นสมองที่สงบตื่นตัว">
+      <div>
+        <div class="font-prompt text-xs font-bold tracking-widest text-sanctuary-gold uppercase">Step 1 • Grounding Exercise</div>
+        <h2 class="text-2xl sm:text-3xl font-bold font-prompt text-deep-navy mt-1">Brainwave Reset: 18 วินาทีสู่ความสงบตื่นตัว (Alpha State)</h2>
+        <p class="text-xs sm:text-sm text-slate-500 font-sarabun mt-1">เทคนิคการปรับสรีรวิทยาเพื่อคืนความสงบตื่นตัวให้แก่ระบบประสาทอัตโนมัติก่อนเริ่มกระบวนการ</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center my-auto">
+        <div class="md:col-span-5 flex flex-col items-center justify-center">
+          <div class="relative flex items-center justify-center">
+            <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-gradient-to-tr from-sanctuary-gold/40 to-amber-200 border-2 border-sanctuary-gold flex items-center justify-center animate-breathe shadow-zen-gold">
+              <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-white flex flex-col items-center justify-center text-center p-3 shadow-inner">
+                <span class="text-xs font-prompt uppercase text-sanctuary-gold font-bold tracking-widest">RHYTHM</span>
+                <span class="text-2xl sm:text-3xl font-prompt font-bold text-deep-navy">4 - 1 - 6</span>
+                <span class="text-[11px] text-slate-400 mt-0.5">3 รอบ = 18 วินาที</span>
+              </div>
+            </div>
+            <div class="absolute w-64 h-64 rounded-full border border-dashed border-sanctuary-gold/30 pointer-events-none animate-spin" style="animation-duration: 40s;"></div>
+          </div>
+          <span class="mt-3 text-xs font-prompt text-slate-500 tracking-wider text-center">
+            *มองดูวงกลมที่ขยายตัว แล้วหายใจไปตามจังหวะพร้อมกัน*
+          </span>
+        </div>
+
+        <div class="md:col-span-7 space-y-3 font-sarabun">
+          <div class="p-3.5 rounded-xl bg-white border-l-4 border-deep-navy shadow-zen flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-slate-100 text-deep-navy font-prompt font-bold flex items-center justify-center shrink-0 text-xs">4</span>
+            <div>
+              <h4 class="text-sm font-prompt font-semibold text-deep-navy">หายใจเข้าลึกช้าๆ (4 วินาที)</h4>
+              <p class="text-xs text-slate-500 mt-0.5">เติมออกซิเจนให้เต็มปอด กะบังลมขยาย สัมผัสความโปร่งเบาในอก</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border-l-4 border-sanctuary-gold shadow-zen flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-amber-50 text-sanctuary-gold font-prompt font-bold flex items-center justify-center shrink-0 text-xs">1</span>
+            <div>
+              <h4 class="text-sm font-prompt font-semibold text-deep-navy">พักรู้ตัวเบาๆ นิ่งดูสภาวะ (1 วินาที)</h4>
+              <p class="text-xs text-slate-500 mt-0.5">สร้างช่องว่าง (Space) ระหว่างความคิด เพื่อหยุดคลื่นความฟุ้งซ่าน</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border-l-4 border-deep-navy shadow-zen flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-slate-100 text-deep-navy font-prompt font-bold flex items-center justify-center shrink-0 text-xs">6</span>
+            <div>
+              <h4 class="text-sm font-prompt font-semibold text-deep-navy">ผ่อนออกยาวๆ ทางปาก (6 วินาที)</h4>
+              <p class="text-xs text-slate-500 mt-0.5">กระตุ้น Vagus Nerve ดึงระบบประสาทเข้าสู่ Parasympathetic (ความสงบ ผ่อนคลาย มั่นคง)</p>
+            </div>
+          </div>
+
+          <div class="p-2.5 rounded-lg bg-deep-navy text-white text-xs flex items-center gap-2">
+            <span class="text-gold-light font-bold">💡 Fa Insight:</span>
+            <span>ทำต่อเนื่อง 3 รอบเพื่อรีเซ็ตคลื่นสมองสู่ Alpha State ก่อนพูดคำแรกบนเวที</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center border-t border-amber-200/60 pt-3 text-xs text-slate-400">
+        <span>Step 1: Grounding &amp; Energy Alignment</span>
+        <span class="font-prompt text-sanctuary-gold">สไลด์ 05 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 6 -->
+    <div class="slide-card slide-clean flex-col justify-between w-full h-full p-8 sm:p-14 text-slate-800 relative" 
+         data-note="อธิบายสัปปายะ 4 อย่างเป็นรูปธรรม: การกิน การพูด การฟัง และการอยู่ ด้วยความสบายใจ เพื่อเปิดประตูใจผู้เรียนก่อนเริ่มแบ่งปัน Oracle Cards">
+      <div>
+        <div class="font-prompt text-xs font-bold tracking-widest text-sanctuary-gold uppercase">Step 1 • Safe Circle &amp; Oracle Cards</div>
+        <h2 class="text-2xl sm:text-3xl font-bold font-prompt text-deep-navy mt-1">พันธสัญญาสัปปายะ 4 &amp; วงสนทนาปลอดภัย</h2>
+        <p class="text-xs sm:text-sm text-slate-500 font-sarabun mt-1">สร้างฐานความไว้วางใจด้วยบริบทเกื้อกูล: <strong>กิน • พูด • ฟัง • อยู่ ด้วยความสบายใจ</strong></p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 my-auto items-stretch font-sarabun">
+        <div class="md:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-zen space-y-3">
+          <div class="font-prompt font-bold text-sm text-deep-navy flex items-center gap-2 border-b border-slate-100 pb-2">
+            <span class="w-6 h-6 rounded-full bg-sanctuary-gold/20 text-sanctuary-gold font-bold flex items-center justify-center text-xs">4</span>
+            <span>สัปปายะ 4 (กิน • พูด • ฟัง • อยู่ ด้วยความสบายใจ)</span>
+          </div>
+          
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="p-2.5 rounded-xl bg-amber-50/50 border border-amber-200/60">
+              <strong class="font-prompt text-deep-navy block text-xs mb-0.5">🍃 1. กิน (อาหารสัปปายะ)</strong>
+              <span class="text-slate-600 leading-relaxed">สบายท้อง มีสติรู้รส พอดีคำ ไม่แน่นอึดอัด เกื้อกูลต่อความตื่นรู้</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-amber-50/50 border border-amber-200/60">
+              <strong class="font-prompt text-deep-navy block text-xs mb-0.5">💬 2. พูด (วาจาสัปปายะ)</strong>
+              <span class="text-slate-600 leading-relaxed">สบายหู พูดเท่าที่จำเป็น ปิยวาจา จริงใจ ไร้การโอ้อวดหรือเสียดสี</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-amber-50/50 border border-amber-200/60">
+              <strong class="font-prompt text-deep-navy block text-xs mb-0.5">👂 3. ฟัง (โสตสัปปายะ)</strong>
+              <span class="text-slate-600 leading-relaxed">สบายใจ ฟังอย่างลึกซึ้ง ไม่แทรก ไม่ด่วนตัดสิน โอบรับทุกเสียง</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-amber-50/50 border border-amber-200/60">
+              <strong class="font-prompt text-deep-navy block text-xs mb-0.5">🏡 4. อยู่ (บริบทสัปปายะ)</strong>
+              <span class="text-slate-600 leading-relaxed">สบายกาย พื้นที่โปร่ง โล่ง จัดวงกลมไร้โต๊ะขวาง ปลอดภัยไร้คุกคาม</span>
+            </div>
+          </div>
+
+          <div class="pt-1 text-[11px] text-slate-500 italic">
+            *เมื่อกิน-พูด-ฟัง-อยู่ สัปปายะ ใจของผู้เรียนจะคลายความระแวงและเข้าสู่สภาวะเรียนรู้ได้ลึกที่สุด*
+          </div>
+        </div>
+
+        <div class="md:col-span-6 flex flex-col justify-between space-y-3">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-zen">
+            <div class="font-prompt font-bold text-xs text-deep-navy flex items-center gap-1.5 mb-2">
+              <svg class="w-4 h-4 text-sanctuary-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+              กติกาใจ 3 ข้อแห่งพื้นที่ปลอดภัย
+            </div>
+            <div class="space-y-1.5 text-xs text-slate-600">
+              <p><strong>1. พูดเท่าที่จำเป็น:</strong> สื่อสารจากความรู้สึกจริง ด้วยความสุภาพและจริงใจ</p>
+              <p><strong>2. ฟังอย่างเปิดกว้าง (Non-judgment):</strong> ไม่แทรก ไม่สั่งสอน ไม่เร่งด่วนตัดสิน</p>
+              <p><strong>3. รักษาความลับ 100%:</strong> เรื่องราวในวงนี้จะปลอดภัยและอยู่แค่ในห้องนี้</p>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-br from-deep-navy to-slate-900 text-white rounded-2xl p-4 shadow-zen flex-1 flex flex-col justify-between">
+            <div>
+              <div class="font-prompt text-[11px] font-bold text-gold-light uppercase mb-1">คำถามเปิดวงสนทนา (Oracle Check-in)</div>
+              <p class="font-prompt text-sm sm:text-base leading-relaxed text-white">
+                “มองภาพการ์ดในมือ แล้วลองฟังเสียงในใจ: <br>
+                <span class="text-gold-light">‘สภาวะใจของฉันตอนนี้เป็นอย่างไร และบรรยากาศดีๆ ที่ฉันอยากร่วมสร้างในวันนี้คืออะไร?’</span>”
+              </p>
+            </div>
+            <div class="pt-2 border-t border-white/15 flex items-center justify-between text-[11px] text-slate-400 mt-2">
+              <span>⏱️ เวลาต่อท่าน: 60–90 วินาที</span>
+              <span class="text-sanctuary-gold">อุปกรณ์: Oracle Cards 20–30 ใบ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center border-t border-slate-200 pt-3 text-xs text-slate-400">
+        <span>Step 1: Safe Circle &amp; Oracle Cards</span>
+        <span class="font-prompt text-sanctuary-gold">สไลด์ 06 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 7 -->
+    <div class="slide-card slide-clean flex-col justify-between w-full h-full p-8 sm:p-14 text-slate-800 relative" 
+         data-note="ย้ำว่าทั้งสองด้านมีคุณค่าและต้องส่งเสริมกัน Fa วิถีธรรมไม่ได้มาปฏิเสธเนื้อหาหรือเป้าหมาย แต่เข้ามาเติมเต็มมิติที่สอง">
+      <div>
+        <div class="font-prompt text-xs font-bold tracking-widest text-sanctuary-gold uppercase">Step 2 • Expanding Our Perspective</div>
+        <h2 class="text-2xl sm:text-3xl font-bold font-prompt text-deep-navy mt-1">2 มิติของการนำพาการเรียนรู้ที่ส่งเสริมกัน</h2>
+        <p class="text-xs sm:text-sm text-slate-500 font-sarabun mt-1">ผสานความแม่นยำของเนื้อหาเข้ากับความประณีตของสภาวะจิต</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto font-sarabun">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-zen">
+          <span class="px-3 py-1 rounded-full bg-slate-100 font-prompt text-xs font-semibold text-slate-600">มิติที่ 1 • เป้าหมายและเนื้อหา (Content &amp; Goal)</span>
+          <h3 class="font-prompt text-xl sm:text-2xl font-bold text-deep-navy mt-3 mb-2">การถ่ายทอดความรู้เพื่อเป้าหมาย</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            มุ่งเน้นความถูกต้องของเนื้อหา โครงสร้างที่ชัดเจน เวลาที่แม่นยำ และการบรรลุวัตถุประสงค์การเรียนรู้ขององค์กรตามหลักสูตร
+          </p>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-400">
+            🎯 จุดเน้น: ตัวความรู้, เครื่องมือ, ผลสัมฤทธิ์
+          </div>
+        </div>
+
+        <div class="bg-canvas-cream border-2 border-sanctuary-gold rounded-2xl p-6 sm:p-7 shadow-zen">
+          <span class="px-3 py-1 rounded-full bg-deep-navy font-prompt text-xs font-semibold text-gold-light">มิติที่ 2 • Fa วิถีธรรม (Context &amp; Being)</span>
+          <h3 class="font-prompt text-xl sm:text-2xl font-bold text-deep-navy mt-3 mb-2">การโอบอุ้มพื้นที่อย่างมีอารยะ</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            มุ่งเน้นการดูแลสภาวะใจ บรรยากาศสัปปายะ การฟังอย่างลึกซึ้ง และความร่วมมือของวิทยากร ผู้ช่วย และทีมสนับสนุน เพื่อการตื่นรู้จากข้างใน
+          </p>
+          <div class="mt-4 pt-3 border-t border-amber-200/60 text-xs text-sanctuary-gold font-medium">
+            ✨ จุดเน้น: สภาวะใจ, บรรยากาศ, การเติบโตภายใน
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center border-t border-slate-200 pt-3 text-xs text-slate-400">
+        <span>Step 2: Awareness &amp; Lens</span>
+        <span class="font-prompt text-sanctuary-gold">สไลด์ 07 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 8 -->
+    <div class="slide-card slide-cream flex-col justify-between w-full h-full p-8 sm:p-14 text-slate-800 relative" 
+         data-note="อธิบายว่าความสงบเริ่มจากจุดเล็กๆ ในใจผู้นำ แล้วค่อยๆ แผ่ออกไปสู่บริบทแวดล้อมและผู้ร่วมงาน">
+      <div>
+        <div class="font-prompt text-xs font-bold tracking-widest text-sanctuary-gold uppercase">Core Mechanism • พลวัตพลังงาน</div>
+        <h2 class="text-2xl sm:text-3xl font-bold font-prompt text-deep-navy mt-1">กลไก “3 ระลอกคลื่นแห่งความสงบ” (3 Ripples of Calm)</h2>
+        <p class="text-xs sm:text-sm text-slate-500 font-sarabun mt-1">หลักการถ่ายทอดสภาวะ (State Transmission) จากแกนในของ Fa สู่ห้องอบรมทั้งหมด</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-auto font-sarabun">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-zen text-center flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-full bg-deep-navy text-gold-light font-prompt font-bold text-xl flex items-center justify-center mx-auto mb-3">1</div>
+            <span class="text-xs font-prompt text-sanctuary-gold font-semibold uppercase tracking-wider">ระลอกที่ 1</span>
+            <h3 class="font-prompt font-bold text-lg text-deep-navy mt-1 mb-2">ระลอกในตน (Inner Calm)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>"1 มี: สติสัมปชัญญะ"</strong><br>
+              รู้ทันลมหายใจและความอยาก-กลัวในใจตนเอง ร่างกายผ่อนคลาย เมื่อผู้นำนิ่ง ห้องจะไม่แกว่ง
+            </p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-100 text-xs text-slate-400">
+            🎯 ตัวชี้วัด: ไม่รู้สึกถูกคุกคามจากคำถาม
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border-2 border-sanctuary-gold shadow-zen text-center flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-full bg-sanctuary-gold text-deep-navy font-prompt font-bold text-xl flex items-center justify-center mx-auto mb-3">2</div>
+            <span class="text-xs font-prompt text-sanctuary-gold font-semibold uppercase tracking-wider">ระลอกที่ 2</span>
+            <h3 class="font-prompt font-bold text-lg text-deep-navy mt-1 mb-2">ระลอกบรรยากาศ (Context)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>"สัปปายะ 4: กิน พูด ฟัง อยู่"</strong><br>
+              จัดวางสิ่งแวดล้อมเกื้อกูล ไร้ความกดดัน เพราะ <em>Good Context สร้าง Good Energy</em>
+            </p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-100 text-xs text-slate-400">
+            🎯 ตัวชี้วัด: ห้องสัมผัสได้ถึงความโปร่งเบา
+          </div>
+        </div>
+
+        <div class="bg-deep-navy text-white rounded-2xl p-5 sm:p-6 shadow-md text-center flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-full bg-white/15 text-gold-light font-prompt font-bold text-xl flex items-center justify-center mx-auto mb-3">3</div>
+            <span class="text-xs font-prompt text-gold-light font-semibold uppercase tracking-wider">ระลอกที่ 3</span>
+            <h3 class="font-prompt font-bold text-lg text-gold-light mt-1 mb-2">ระลอกผู้ร่วมงาน (Connection)</h3>
+            <p class="text-xs text-slate-200 leading-relaxed">
+              <strong>"2 เป็น: พื้นที่ปลอดภัย &amp; กัลยาณมิตร"</strong><br>
+              ส่งต่อพื้นที่ปลอดภัย ทำให้ผู้เรียนเปิดใจ ยอมรับความเห็นต่าง และเกิดปัญญารวมหมู่
+            </p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-white/15 text-xs text-slate-400">
+            🎯 ตัวชี้วัด: เกิด Collective Insight
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center border-t border-amber-200/60 pt-3 text-xs text-slate-400">
+        <span>Fa วิถีธรรม • Core Mechanism</span>
+        <span class="font-prompt text-sanctuary-gold">สไลด์ 08 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 9 -->
+    <div class="slide-card slide-clean flex-col justify-between w-full h-full p-8 sm:p-14 text-slate-800 relative" 
+         data-note="ชวนจับคู่ฝึกฟังคนละ 2 นาที โดยเน้นการสะท้อนความรู้สึกและความต้องการจริง ไม่รีบให้คำแนะนำ">
+      <div>
+        <div class="font-prompt text-xs font-bold tracking-widest text-sanctuary-gold uppercase">Step 3 • Practice Drill</div>
+        <h2 class="text-2xl sm:text-3xl font-bold font-prompt text-deep-navy mt-1">Deep Listening &amp; Noble Silence (ความเงียบศักดิ์สิทธิ์)</h2>
+        <p class="text-xs sm:text-sm text-slate-500 font-sarabun mt-1">เปลี่ยนความเงียบจาก 'ความอึดอัด' ให้กลายเป็น 'ของขวัญแห่งการใคร่ครวญ'</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto font-sarabun">
+        <div class="bg-canvas-cream border border-sanctuary-gold/40 rounded-2xl p-6 shadow-zen space-y-3">
+          <div class="flex justify-between items-center border-b border-amber-200 pb-2">
+            <div class="font-prompt font-bold text-base text-deep-navy">1. จับคู่ฟังอย่างลึกซึ้ง (Pair Listening)</div>
+            <span class="text-xs text-sanctuary-gold font-prompt font-bold">⏱️ คนละ 2 นาที</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            ผู้พูดเล่าเรื่องท้าทายในงาน ผู้ฟังฟังด้วยใจที่เปิดกว้าง สบตาอย่างอ่อนโยน โดย<strong>ไม่พูดแทรกและไม่รีบแก้ปัญหา</strong> เมื่อจบให้สะท้อนเฉพาะ <strong>“ความรู้สึกและความต้องการจริง”</strong> ที่ได้ยิน
+          </p>
+          <p class="text-[11px] text-slate-400 italic">"เพียงแค่มีคนรับฟังเราอย่างแท้จริง บาดแผลทางใจก็เริ่มเยียวยาแล้ว"</p>
+        </div>
+
+        <div class="bg-deep-navy text-white rounded-2xl p-6 shadow-zen space-y-3">
+          <div class="flex justify-between items-center border-b border-white/15 pb-2">
+            <div class="font-prompt font-bold text-base text-gold-light">2. พลังแห่งความเงียบ (Noble Silence)</div>
+            <span class="text-xs text-slate-300 font-prompt">3-Step Entry</span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+            <li class="flex items-start gap-2">
+              <span class="text-sanctuary-gold font-bold">1.</span>
+              <span><strong>เปลี่ยนคำสั่ง:</strong> เลิกใช้คำว่า <em>"ทุกคนเงียบๆ หน่อย"</em> → เชิญชวน <em>"มอบของขวัญแห่งความเงียบ 30 วินาทีนี้ให้แก่ใจเราเอง"</em></span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-sanctuary-gold font-bold">2.</span>
+              <span><strong>เคาะระฆังสติ:</strong> ใช้เสียง Singing Bowl กังวานดึงจิตกลับสู่ลมหายใจ</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-sanctuary-gold font-bold">3.</span>
+              <span><strong>The 3-Sec Pause:</strong> ก่อนตอบทุกคำถาม หยุดนิ่ง 3 วินาทีเพื่อตัดวงจรปฏิกิริยาอัตโนมัติ</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center border-t border-slate-200 pt-3 text-xs text-slate-400">
+        <span>Step 3: Deep Listening &amp; Silence</span>
+        <span class="font-prompt text-sanctuary-gold">สไลด์ 09 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 10 -->
+    <div class="slide-card slide-dark flex-col justify-between w-full h-full p-8 sm:p-14 text-white relative" 
+         data-note="กดปุ่มสลับบนสไลด์ให้ผู้เรียนเห็นความแตกต่างของการสื่อสารตามความคุ้นชิน (Habitual/Ego) กับทางเลือกแห่งสติและปิยวาจา (Fa Way)">
+      <div class="flex justify-between items-start border-b border-white/15 pb-3">
+        <div>
+          <div class="font-prompt text-xs font-bold tracking-widest text-gold-light uppercase">Interactive Toolkit • ฝึกเปลี่ยนภาษาจิต</div>
+          <h2 class="text-2xl sm:text-3xl font-bold font-prompt text-white mt-1">Mindful Script Switcher</h2>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="switchScript('habit')" id="btn-habit" class="px-4 py-1.5 rounded-xl font-prompt text-xs font-bold bg-white/15 text-white hover:bg-white/25 transition cursor-pointer">
+            🔴 การสื่อสารตามความคุ้นชิน (Ego)
+          </button>
+          <button onclick="switchScript('fa')" id="btn-fa" class="px-4 py-1.5 rounded-xl font-prompt text-xs font-bold bg-sanctuary-gold text-deep-navy shadow-zen-gold transition cursor-pointer">
+            ✨ ทางเลือกแห่งสติและปิยวาจา (Fa Way)
+          </button>
+        </div>
+      </div>
+
+      <div class="my-auto bg-white/5 border border-white/15 rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto w-full shadow-2xl">
+        <div class="font-prompt text-xs text-gold-light mb-2">
+          สถานการณ์จำลอง: ผู้เข้าร่วมอบรมกล่าวขึ้นกลางห้องว่า <span class="text-rose-300 font-semibold">“แนวทางนี้อาจจะปรับใช้กับทีมผมยากครับ”</span>
+        </div>
+        <div class="p-4 sm:p-5 rounded-xl bg-deep-navy/80 border-l-4 border-sanctuary-gold my-3">
+          <p id="script-display" class="font-prompt text-xl sm:text-2xl text-white leading-relaxed">
+            [หยุดหายใจ 1 จังหวะ + ยิ้มรับอย่างสงบ] “ขอบคุณมากเลยครับที่แบ่งปันมุมมองจากหน้างานตรงๆ... ผมสัมผัสได้เลยว่าคุณแคร์บริบทของคนในทีมคุณมากๆ อยากชวนฟังเพิ่มอีกนิดครับว่า บริบทไหนที่ทีมคุณกำลังเจอความท้าทายมากที่สุด?”
+          </p>
+        </div>
+        <div id="script-note" class="text-xs sm:text-sm text-gold-light font-sarabun">
+          💡 ผลลัพธ์: ผู้เรียนรู้สึกได้รับเกียรติและถูกรับฟังอย่างแท้จริง กำแพงต่อต้านละลาย กลายเป็นการร่วมสำรวจหาทางออกด้วยปัญญารวมหมู่
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center border-t border-white/15 pt-3 text-xs text-slate-400">
+        <span>*คลิกปุ่มด้านบนเพื่อสลับดูมุมมองและบทพูดเปรียบเทียบ*</span>
+        <span class="font-prompt text-sanctuary-gold">สไลด์ 10 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 11 -->
+    <div class="slide-card slide-clean flex-col justify-between w-full h-full p-8 sm:p-14 text-slate-800 relative" 
+         data-note="ให้แต่ละกลุ่มวางแผนบทบาทของวิทยากร ผู้ช่วย และทีมสนับสนุน โดยใช้ใบงาน Dharma Flow Canvas ก่อนลงเวทีจำลอง">
+      <div>
+        <div class="font-prompt text-xs font-bold tracking-widest text-sanctuary-gold uppercase">Step 4 • Mindful Stage &amp; Team Simulation</div>
+        <h2 class="text-2xl sm:text-3xl font-bold font-prompt text-deep-navy mt-1">Dharma Flow Canvas: 3 จังหวะการทำงานร่วมกัน</h2>
+        <p class="text-xs sm:text-sm text-slate-500 font-sarabun mt-1">การประสานพลังระหว่างวิทยากร ผู้ช่วย และทีมสนับสนุนอย่างสอดคล้อง</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-auto font-sarabun">
+        <div class="bg-canvas-cream border border-sanctuary-gold/40 rounded-2xl p-5 sm:p-6 shadow-zen flex flex-col justify-between">
+          <div>
+            <div class="font-prompt text-xs font-bold text-sanctuary-gold uppercase tracking-wider">PHASE 1</div>
+            <div class="font-prompt text-lg sm:text-xl font-bold text-deep-navy my-1.5">1. PREPARE &amp; GROUND</div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              ดูแลความพร้อมของพื้นที่ แสง เสียง และเชิญชวนผู้เรียนเข้าสู่สภาวะพร้อมรับด้วยความเงียบสงบ
+            </p>
+          </div>
+          <div class="mt-4 pt-2 border-t border-amber-200/60 text-xs text-slate-500">
+            จังหวะ: <strong>ผ่อนช้า (Grounded)</strong>
+          </div>
+        </div>
+
+        <div class="bg-canvas-cream border border-sanctuary-gold/40 rounded-2xl p-5 sm:p-6 shadow-zen flex flex-col justify-between">
+          <div>
+            <div class="font-prompt text-xs font-bold text-sanctuary-gold uppercase tracking-wider">PHASE 2</div>
+            <div class="font-prompt text-lg sm:text-xl font-bold text-deep-navy my-1.5">2. HOLD THE SPACE</div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              ทีมสนับสนุนช่วยประคองบรรยากาศสัปปายะ สังเกตพลังงานห้องอย่างเงียบเชียบ นุ่มนวล และเกื้อกูล
+            </p>
+          </div>
+          <div class="mt-4 pt-2 border-t border-amber-200/60 text-xs text-slate-500">
+            จังหวะ: <strong>เร่งสลับผ่อน (Mindful Flow)</strong>
+          </div>
+        </div>
+
+        <div class="bg-canvas-cream border border-sanctuary-gold/40 rounded-2xl p-5 sm:p-6 shadow-zen flex flex-col justify-between">
+          <div>
+            <div class="font-prompt text-xs font-bold text-sanctuary-gold uppercase tracking-wider">PHASE 3</div>
+            <div class="font-prompt text-lg sm:text-xl font-bold text-deep-navy my-1.5">3. HARVEST &amp; SILENCE</div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              ชวนสะท้อนคิดผ่านคำถามปลายเปิด เพื่อให้ผู้เรียนตกผลึกประสบการณ์ของตนเองก่อนสรุปจบ
+            </p>
+          </div>
+          <div class="mt-4 pt-2 border-t border-amber-200/60 text-xs text-slate-500">
+            จังหวะ: <strong>หยุดนิ่ง (Noble Silence)</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center border-t border-slate-200 pt-3 text-xs text-slate-400">
+        <span>Step 4: Mindful Stage Simulation</span>
+        <span class="font-prompt text-sanctuary-gold">สไลด์ 11 / 12</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 12 -->
+    <div class="slide-card slide-dark flex-col justify-between w-full h-full p-8 sm:p-14 text-white relative overflow-hidden" 
+         data-note="ให้ทุกคนเขียน AAR Card และปณิธาน 7 วัน แนะนำเส้นทางต่อยอดสู่ Fa 5 ระดับ ของ The Facilitorium แล้วปิดวงด้วยระฆังสติ 3 ครั้ง">
+      <div class="flex justify-between items-center border-b border-white/15 pb-3">
+        <span class="font-prompt text-xs font-bold tracking-widest text-gold-light uppercase">Step 5 • Synthesis, AAR &amp; Next Pathway</span>
+        <span class="text-xs text-slate-400 font-sarabun">15.15 – 16.00 น.</span>
+      </div>
+
+      <div class="my-auto text-center space-y-5">
+        <h2 class="text-2xl sm:text-4xl font-bold font-prompt text-white leading-snug">
+          “สติของผู้นำ + พื้นที่ปลอดภัย + วาจาที่งดงาม <br />
+          <span class="text-sanctuary-gold">= ประสบการณ์การเรียนรู้ที่มีอารยะและตื่นรู้”</span>
+        </h2>
+
+        <div class="max-w-4xl mx-auto pt-2">
+          <span class="text-xs font-prompt text-gold-light uppercase tracking-widest block mb-2">The Facilitorium • Fa 5-Level Pathway</span>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs font-sarabun">
+            <div class="bg-white/10 border border-white/15 rounded-xl p-3">
+              <strong class="text-gold-light block font-prompt">Level 1</strong>
+              Foundation Facilitator (Basic Trainer)
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-xl p-3">
+              <strong class="text-gold-light block font-prompt">Level 2</strong>
+              Process &amp; Activity Designer
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-xl p-3">
+              <strong class="text-gold-light block font-prompt">Level 3</strong>
+              Transformative &amp; Dialogue
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-xl p-3">
+              <strong class="text-gold-light block font-prompt">Level 4</strong>
+              Master System Architect
+            </div>
+            <div class="bg-sanctuary-gold text-deep-navy rounded-xl p-3 font-bold col-span-2 sm:col-span-1 shadow-zen-gold">
+              <strong class="block font-prompt">Level 5</strong>
+              Master Fa / Thought Leader
+            </div>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto font-sarabun">
+          📝 บันทึก AAR (What – So What – Now What) และยึดมั่นในปณิธานฝึกสติ 7 วันข้างหน้า
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row justify-between items-center border-t border-white/15 pt-3 text-xs text-slate-300 gap-2">
+        <div class="flex items-center gap-3">
+          <img src="https://res.cloudinary.com/dmo4kq7ej/image/upload/v1784901492/cap_vision_logo_rjidzq.png" 
+               alt="CAP Vision Logo" class="h-6 object-contain brightness-110">
+          <div class="w-[1px] h-4 bg-white/20"></div>
+          <img src="https://res.cloudinary.com/dmo4kq7ej/image/upload/v1796829539/Logo_The_Facilitorium_dpnbrh.png" 
+               alt="The Facilitorium Logo" class="h-6 object-contain brightness-110">
+          <span class="text-slate-300 font-prompt text-[11px] hidden md:inline">The Facilitorium × CAP Vision Institute</span>
+        </div>
+        <div class="text-center sm:text-right font-prompt text-xs">
+          <span class="text-gold-light font-medium">โทร 093-223-5919 | LINE: @denmasterfa</span>
+          <span class="text-slate-400 block text-[11px]">facilitorium.denmasterfa.com • capvisionpartner.com</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- BOTTOM BAR -->
+  <footer class="w-full max-w-[1560px] flex items-center justify-between px-4 py-2.5 bg-slate-900 text-white rounded-b-xl border-t border-white/10 text-xs mt-1">
+    <div class="flex items-center gap-2">
+      <span class="font-prompt text-slate-400">สไลด์:</span>
+      <span id="slide-counter" class="font-prompt font-bold text-sanctuary-gold text-sm sm:text-base">1 / 12</span>
+      <span id="slide-name" class="hidden sm:inline-block text-slate-400 text-xs pl-3 border-l border-white/15 truncate max-w-xs md:max-w-md font-sarabun">
+        1. Fa วิถีธรรม (Cover)
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="prevSlide()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-prompt text-xs transition flex items-center gap-1 cursor-pointer">
+        <span>← ก่อนหน้า</span>
+      </button>
+
+      <div id="slide-dots" class="hidden lg:flex items-center gap-1.5 px-2"></div>
+
+      <button onclick="nextSlide()" class="px-3.5 py-1.5 rounded-lg bg-sanctuary-gold hover:bg-amber-500 text-deep-navy font-prompt font-bold text-xs transition flex items-center gap-1 shadow-zen-gold cursor-pointer">
+        <span>ถัดไป →</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- COLLAPSIBLE PRESENTER NOTES BAR (N) -->
+  <div id="notes-bar" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 w-[92%] max-w-4xl bg-slate-900/95 border border-sanctuary-gold text-white p-4 rounded-xl shadow-2xl text-xs sm:text-sm z-40 backdrop-blur transition-all">
+    <div class="flex items-center justify-between pb-1.5 border-b border-white/10 mb-2">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-sanctuary-gold animate-pulse"></span>
+        <span class="font-prompt font-bold text-gold-light text-xs uppercase tracking-wider">บทพูดวิทยากร (Presenter Cue):</span>
+      </div>
+      <button onclick="toggleNotes()" class="text-slate-400 hover:text-white text-xs cursor-pointer">✕ ปิด (N)</button>
+    </div>
+    <p id="notes-text" class="text-slate-200 font-sarabun leading-relaxed max-h-28 overflow-y-auto pr-1"></p>
+  </div>
+
+  <!-- CHECKLIST DRAWER & MODAL (P) -->
+  <div id="prep-drawer" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl max-h-[88vh] overflow-y-auto border-2 border-sanctuary-gold">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-sanctuary-gold/20 text-sanctuary-gold flex items-center justify-center font-bold">✓</div>
+          <div>
+            <h3 class="font-prompt font-bold text-base sm:text-lg text-deep-navy">เช็กลิสต์อุปกรณ์ &amp; เอกสาร (Fa วิถีธรรม)</h3>
+            <p class="text-xs text-sanctuary-gold font-sarabun">ตรวจความพร้อมก่อนเริ่ม 09.00 น. | สำหรับ 20 ที่นั่ง</p>
+          </div>
+        </div>
+        <button onclick="togglePrep()" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-prompt text-xs cursor-pointer">✕ ปิด (Esc)</button>
+      </div>
+
+      <div class="space-y-4 text-xs sm:text-sm font-sarabun">
+        <div>
+          <h4 class="font-prompt font-bold text-deep-navy text-xs uppercase tracking-wider mb-2 text-sanctuary-gold">1. เสียงและบรรยากาศสัปปายะ</h4>
+          <div class="space-y-2 pl-3">
+            <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" class="w-4 h-4 rounded text-sanctuary-gold focus:ring-sanctuary-gold" /> <span><strong>ระฆังสติ / Singing Bowl</strong> (1–2 ชุด พร้อมไม้เคาะหุ้มผ้า)</span></label>
+            <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" class="w-4 h-4 rounded text-sanctuary-gold focus:ring-sanctuary-gold" /> <span><strong>ไมโครโฟนไร้สาย</strong> (2 ตัว สำหรับวิทยากรและช่วงจำลองเวที)</span></label>
+            <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" class="w-4 h-4 rounded text-sanctuary-gold focus:ring-sanctuary-gold" /> <span><strong>ลำโพงเปิดเสียงคลื่น Alpha/Theta</strong> สำหรับเปิดคลอเบาๆ</span></label>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-prompt font-bold text-deep-navy text-xs uppercase tracking-wider mb-2 text-sanctuary-gold">2. เครื่องมือและสื่อการจัดกระบวนการ</h4>
+          <div class="space-y-2 pl-3">
+            <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" class="w-4 h-4 rounded text-sanctuary-gold focus:ring-sanctuary-gold" /> <span><strong>การ์ดภาพ Oracle Cards</strong> (2 สำรับ / 20–30 ใบ สำหรับ Check-in)</span></label>
+            <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" class="w-4 h-4 rounded text-sanctuary-gold focus:ring-sanctuary-gold" /> <span><strong>การ์ด Self-Talk Cards &amp; Script Cards</strong> (4 ชุดสำหรับกลุ่มย่อย)</span></label>
+            <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" class="w-4 h-4 rounded text-sanctuary-gold focus:ring-sanctuary-gold" /> <span><strong>ใบงาน Dharma Flow Canvas (A3)</strong> (4–5 แผ่น)</span></label>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-prompt font-bold text-deep-navy text-xs uppercase tracking-wider mb-2 text-sanctuary-gold">3. เอกสารผู้เรียนและการจัดห้อง</h4>
+          <div class="space-y-2 pl-3">
+            <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" class="w-4 h-4 rounded text-sanctuary-gold focus:ring-sanctuary-gold" /> <span><strong>คู่มือ Participant Workbook</strong> (20 เล่ม)</span></label>
+            <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" class="w-4 h-4 rounded text-sanctuary-gold focus:ring-sanctuary-gold" /> <span><strong>การ์ด AAR &amp; ปณิธาน 7 วัน</strong> (20 แผ่น)</span></label>
+            <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" class="w-4 h-4 rounded text-sanctuary-gold focus:ring-sanctuary-gold" /> <span><strong>เก้าอี้ 20 ตัวจัดเรียงแบบวงกลม</strong> (เปิดโล่งไม่มีโต๊ะขวางตรงกลาง) + Flipchart 1 ชุด</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 pt-3 border-t border-slate-200 flex justify-between items-center text-xs">
+        <span class="text-slate-400 font-sarabun">*ระบบจำการติ๊กแบบ Real-time บนเบราว์เซอร์*</span>
+        <button onclick="togglePrep()" class="px-4 py-1.5 bg-deep-navy text-white font-prompt font-semibold rounded-lg hover:bg-slate-800 transition cursor-pointer">
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT ENGINE -->
+  <script>
+    const slides = document.querySelectorAll('.slide-card');
+    const totalSlides = slides.length;
+    let current = 0;
+
+    const slideNames = [
+      "1. Fa วิถีธรรม (Cover)",
+      "2. Core Philosophy",
+      "3. 5-Step Learning Journey",
+      "4. Keynote: ADIDS Framework",
+      "5. Step 1: Brainwave Reset 4-1-6",
+      "6. Step 1: Safe Circle & สัปปายะ 4",
+      "7. Step 2: 2 Dimensions of Facilitation",
+      "8. Core Mechanism: 3 Ripples of Calm",
+      "9. Step 3: Deep Listening & Silence",
+      "10. Mindful Script Switcher",
+      "11. Step 4: Dharma Flow Canvas",
+      "12. Step 5: Summary, AAR & Pathway"
+    ];
+
+    const dotsContainer = document.getElementById('slide-dots');
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.className = `w-2 h-2 rounded-full transition-all cursor-pointer ${idx === 0 ? 'w-5 bg-sanctuary-gold' : 'bg-white/30 hover:bg-white/60'}`;
+      dot.title = slideNames[idx];
+      dot.onclick = () => goToSlide(idx);
+      dotsContainer.appendChild(dot);
+    });
+
+    function updateSlide() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      document.getElementById('slide-counter').textContent = `${current + 1} / ${totalSlides}`;
+      document.getElementById('slide-name').textContent = slideNames[current];
+      document.getElementById('notes-text').textContent = slides[current].getAttribute('data-note') || 'ไม่มีบทพูดเพิ่มเติม';
+
+      const dots = dotsContainer.querySelectorAll('button');
+      dots.forEach((d, idx) => {
+        if (idx === current) {
+          d.className = 'w-5 h-2 rounded-full bg-sanctuary-gold transition-all cursor-pointer';
+        } else {
+          d.className = 'w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all cursor-pointer';
+        }
+      });
+    }
+
+    function nextSlide() { if (current < totalSlides - 1) { current++; updateSlide(); } }
+    function prevSlide() { if (current > 0) { current--; updateSlide(); } }
+    function goToSlide(idx) { if (idx >= 0 && idx < totalSlides) { current = idx; updateSlide(); } }
+
+    function toggleNotes() { 
+      const bar = document.getElementById('notes-bar');
+      const btn = document.getElementById('btn-notes');
+      bar.classList.toggle('hidden');
+      btn.classList.toggle('bg-white/30');
+    }
+
+    function togglePrep() { document.getElementById('prep-drawer').classList.toggle('hidden'); }
+
+    function toggleFull() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => console.warn(err));
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    function downloadPDF() {
+      const prepDrawer = document.getElementById('prep-drawer');
+      if (!prepDrawer.classList.contains('hidden')) prepDrawer.classList.add('hidden');
+      const notesBar = document.getElementById('notes-bar');
+      if (!notesBar.classList.contains('hidden')) notesBar.classList.add('hidden');
+      setTimeout(() => { window.print(); }, 150);
+    }
+
+    function switchScript(mode) {
+      const display = document.getElementById('script-display');
+      const note = document.getElementById('script-note');
+      const bHabit = document.getElementById('btn-habit');
+      const bFa = document.getElementById('btn-fa');
+
+      if (mode === 'habit') {
+        display.textContent = '“ที่คุณบอกว่าใช้ยาก เพราะทีมคุณยังไม่ได้ลองเปิดใจทำตามขั้นตอนจริงๆ หรือเปล่าครับ? ทฤษฎีนี้บริษัทระดับโลกเขาใช้กันสำเร็จมาหมดแล้วนะ!”';
+        note.innerHTML = '⚠️ <strong>ข้อสังเกต (Ego):</strong> เป็นการตอบสนองแบบปกป้องตนเอง (Defensive) ทำให้ผู้เรียนปิดใจทันที ห้องอบรมจะเกิดความกดดันและไม่ปลอดภัย';
+        bHabit.className = 'px-4 py-1.5 rounded-xl font-prompt text-xs font-bold bg-rose-600 text-white shadow-md cursor-pointer';
+        bFa.className = 'px-4 py-1.5 rounded-xl font-prompt text-xs font-bold bg-white/15 text-white hover:bg-white/25 cursor-pointer';
+      } else {
+        display.textContent = '[หยุดหายใจ 1 จังหวะ + ยิ้มรับอย่างสงบ] “ขอบคุณมากเลยครับที่แบ่งปันมุมมองจากหน้างานตรงๆ... ผมสัมผัสได้เลยว่าคุณแคร์บริบทของคนในทีมคุณมากๆ อยากชวนฟังเพิ่มอีกนิดครับว่า บริบทไหนที่ทีมคุณกำลังเจอความท้าทายมากที่สุด?”';
+        note.innerHTML = '💡 <strong>ผลลัพธ์ (Fa Way):</strong> ผู้เรียนรู้สึกได้รับเกียรติและถูกรับฟังอย่างแท้จริง กำแพงต่อต้านละลาย กลายเป็นการร่วมสำรวจหาทางออกด้วยปัญญารวมหมู่';
+        bFa.className = 'px-4 py-1.5 rounded-xl font-prompt text-xs font-bold bg-sanctuary-gold text-deep-navy shadow-zen-gold cursor-pointer';
+        bHabit.className = 'px-4 py-1.5 rounded-xl font-prompt text-xs font-bold bg-white/15 text-white hover:bg-white/25 cursor-pointer';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (['input', 'textarea'].includes(document.activeElement.tagName.toLowerCase())) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') { e.preventDefault(); downloadPDF(); return; }
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+      if (e.key.toLowerCase() === 'n') toggleNotes();
+      if (e.key.toLowerCase() === 'p') togglePrep();
+      if (e.key.toLowerCase() === 'f') toggleFull();
+      if (e.key === 'Escape') {
+        document.getElementById('prep-drawer').classList.add('hidden');
+        document.getElementById('notes-bar').classList.add('hidden');
+      }
+    });
+
+    updateSlide();
+  </script>
+</body>
+</html>

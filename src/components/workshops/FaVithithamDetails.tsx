@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import {
   Sparkles,
   CheckCircle2,
@@ -13,6 +14,10 @@ import {
   Award,
   ExternalLink,
   GraduationCap,
+  Layers,
+  FileText,
+  Download,
+  Eye,
 } from 'lucide-react';
 import { FA_VITHITHAM_DATA, LearningPillar } from '@/data/faVithithamData';
 
@@ -46,13 +51,16 @@ export const FaVithithamDetails: React.FC<FaVithithamDetailsProps> = ({
         <div className="relative z-10 space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C59B38]/20 text-[#C59B38] text-xs font-bold uppercase tracking-widest">
             <Compass className="w-3.5 h-3.5" />
-            Core Philosophy · Fa วิถีธรรม
+            {FA_VITHITHAM_DATA.ideologyBadge} • {FA_VITHITHAM_DATA.cohort}
           </div>
 
           <blockquote className="text-xl md:text-2xl font-serif font-bold leading-relaxed text-[#FAF7F0]">
             {FA_VITHITHAM_DATA.philosophy.quote}
           </blockquote>
-          <p className="text-sm md:text-base text-white/75 leading-relaxed max-w-3xl font-sans">
+          <p className="text-sm md:text-base text-white/85 leading-relaxed max-w-3xl font-sans">
+            {FA_VITHITHAM_DATA.ideologyCopy}
+          </p>
+          <p className="text-xs md:text-sm text-white/65 leading-relaxed max-w-3xl font-sans">
             {FA_VITHITHAM_DATA.philosophy.subQuote}
           </p>
 
@@ -278,7 +286,138 @@ export const FaVithithamDetails: React.FC<FaVithithamDetailsProps> = ({
         </div>
       </section>
 
-      {/* 6. Lead Master Facilitator Profile */}
+      {/* 6. Pathway Connection: Fa วิถีธรรม -> Fa 5 ระดับ */}
+      <section className="rounded-[28px] bg-white border border-slate-200/90 p-6 md:p-8 shadow-sm space-y-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C59B38]/15 text-[#9A7520] text-[11px] font-bold uppercase tracking-widest">
+              <Layers className="w-3.5 h-3.5" />
+              Pathway Integration · The Facilitorium / FA-OS
+            </div>
+            <h2 className="text-2xl font-serif font-bold text-[#0B1D3A]">
+              โครงสร้างการเชื่อมโยง: “Fa วิถีธรรม” → สู่โปรแกรม Fa 5 ระดับ
+            </h2>
+            <p className="text-sm text-[#0B1D3A]/65">
+              วางรากฐานสภาวะและพื้นที่ปลอดภัยก่อนต่อยอดสู่ความเป็นวิทยากรและกระบวนกร 5 ระดับอย่างสมบูรณ์
+            </p>
+          </div>
+          <Link
+            href="/lms?track=facilitator"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0B1D3A] text-[#C59B38] text-xs font-bold hover:bg-[#0F2347] transition shrink-0 self-start"
+          >
+            ดูหลักสูตร Fa 5 ระดับทั้งหมด
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {FA_VITHITHAM_DATA.pathwayConnection.map((row) => (
+            <div
+              key={row.stage}
+              className={`rounded-2xl p-5 border flex flex-col justify-between space-y-3 ${
+                row.isGateway
+                  ? 'bg-[#0B1D3A] text-white border-[#C59B38]/60 shadow-sm'
+                  : 'bg-[#F8FAFC] text-[#0B1D3A] border-slate-200/80'
+              }`}
+            >
+              <div className="space-y-2">
+                <span
+                  className={`inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${
+                    row.isGateway
+                      ? 'bg-[#C59B38] text-[#0B1D3A]'
+                      : 'bg-[#0B1D3A]/10 text-[#0B1D3A]'
+                  }`}
+                >
+                  {row.stage}
+                </span>
+                <h3
+                  className={`text-base font-serif font-bold ${
+                    row.isGateway ? 'text-[#C59B38]' : 'text-[#0B1D3A]'
+                  }`}
+                >
+                  {row.title}
+                </h3>
+                <p
+                  className={`text-xs leading-relaxed ${
+                    row.isGateway ? 'text-white/85' : 'text-[#0B1D3A]/75'
+                  }`}
+                >
+                  {row.description}
+                </p>
+              </div>
+              <Link
+                href="/lms?track=facilitator"
+                className={`inline-flex items-center gap-1.5 text-xs font-bold pt-1 ${
+                  row.isGateway
+                    ? 'text-[#FAF7F0] hover:text-[#C59B38]'
+                    : 'text-[#9A7520] hover:text-[#0B1D3A]'
+                } transition`}
+              >
+                สำรวจเส้นทาง <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 7. Downloadable Learning Materials (2 Sets) */}
+      <section className="rounded-[28px] bg-[#FAF7F0] border border-[#C59B38]/40 p-6 md:p-8 shadow-sm space-y-6">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B1D3A] text-[#C59B38] text-[11px] font-bold uppercase tracking-widest">
+            <FileText className="w-3.5 h-3.5" />
+            Learning Resources · Free Materials
+          </div>
+          <h2 className="text-2xl font-serif font-bold text-[#0B1D3A]">
+            เอกสารประกอบการเรียนรู้สำหรับดาวน์โหลด (2 ชุด)
+          </h2>
+          <p className="text-sm text-[#0B1D3A]/70">
+            เปิดดูผ่านเบราว์เซอร์เพื่อสั่งพิมพ์เป็น PDF หรือดาวน์โหลดเก็บไว้ใช้ประกอบการฝึกปฏิบัติได้ทันที
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {FA_VITHITHAM_DATA.downloadMaterials.map((mat) => (
+            <div
+              key={mat.filename}
+              className="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-5"
+            >
+              <div className="space-y-2">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#C59B38]/15 text-[#9A7520] text-[11px] font-bold">
+                  {mat.badge}
+                </span>
+                <h3 className="text-lg font-serif font-bold text-[#0B1D3A]">
+                  {mat.title}
+                </h3>
+                <p className="text-xs text-[#0B1D3A]/75 leading-relaxed">
+                  {mat.subtitle}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <a
+                  href={mat.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#0B1D3A] text-[#C59B38] text-xs font-bold hover:bg-[#0F2347] transition"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  เปิดดู / พิมพ์ PDF
+                </a>
+                <a
+                  href={mat.href}
+                  download={mat.filename}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[#0B1D3A] text-[#0B1D3A] text-xs font-bold hover:bg-[#0B1D3A]/5 transition"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  ดาวน์โหลดไฟล์
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 8. Lead Master Facilitator Profile */}
       <section className="rounded-[28px] bg-[#0B1D3A] text-white p-6 md:p-8 border border-[#C59B38]/30 shadow-sm">
         <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-start">
           <img

@@ -152,7 +152,7 @@ export default function LMSCatalog() {
               <Sparkles size={12} /> Special Experiential Workshop
             </span>
             <h2 className="text-xl sm:text-2xl font-serif font-bold">
-              เปิดรับสมัครรุ่นพิเศษ: หลักสูตรเชิงปฏิบัติการ Fa วิถีธรรม (26 ธ.ค. 2569 • จำกัด 20 ท่าน • 999 บาท)
+              เปิดรับสมัครรุ่นพิเศษ: หลักสูตรเชิงปฏิบัติการ Fa วิถีธรรม (รุ่น 2 • 27 ก.พ. 2570 • จำกัด 20 ท่าน • 999 บาท)
             </h2>
             <p className="text-xs sm:text-sm text-white/75">
               &ldquo;สภาวะสำคัญกว่าความรู้ แค่นิ่งดูก็รู้เอง&rdquo; — นำกระบวนการโดย ครูเด่น มาสเตอร์ฟา (อนุสรณ์ หนองนา)

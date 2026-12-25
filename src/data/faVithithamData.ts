@@ -31,7 +31,27 @@ export interface ScheduleStep {
   detail: string;
 }
 
+export interface PathwayConnectionItem {
+  stage: string;
+  title: string;
+  description: string;
+  isGateway?: boolean;
+}
+
+export interface DownloadMaterialItem {
+  title: string;
+  subtitle: string;
+  href: string;
+  filename: string;
+  badge: string;
+}
+
 export const FA_VITHITHAM_DATA = {
+  cohort: 'รุ่น 2',
+  date: 'วันเสาร์ที่ 27 กุมภาพันธ์ 2570',
+  ideologyBadge: 'THE ART OF MINDFUL SPACE HOLDING',
+  ideologyCopy:
+    'อีกหนึ่งมิติของการออกแบบและนำพาการเรียนรู้ ที่ช่วยให้ทั้ง วิทยากร ผู้ช่วยวิทยากร และทีมงานสนับสนุน ได้ร่วมกันสร้าง “พื้นที่ บรรยากาศ และประสบการณ์ที่ดี” ให้กับผู้คนได้อย่างมี อารยะ ทันสมัย และเป็นสากล — เป็นรากฐานแนวคิดสำคัญของ The Facilitorium (โรงเรียนวิทยากร) ก่อนต่อยอดสู่เส้นทาง Fa 5 ระดับ อย่างสมบูรณ์',
   philosophy: {
     quote:
       '“สภาวะสำคัญกว่าความรู้ แค่นิ่งดูก็รู้เอง — ผู้นำกระบวนการที่สงบเย็น คือพื้นที่ปฏิบัติธรรมที่ดีที่สุดของผู้ร่วมงาน”',
@@ -182,11 +202,69 @@ export const FA_VITHITHAM_DATA = {
     },
   ] as ScheduleStep[],
   pricing: {
-    date: 'วันเสาร์ที่ 26 ธันวาคม 2569',
+    cohort: 'รุ่น 2',
+    date: 'วันเสาร์ที่ 27 กุมภาพันธ์ 2570',
     time: '09.00–16.00 น.',
     fee: '999 บาท',
     maxSeats: 20,
   },
+  pathwayConnection: [
+    {
+      stage: 'Gateway / อุดมการณ์',
+      title: 'Fa วิถีธรรม (The Art of Mindful Space Holding)',
+      description:
+        '“สภาวะสำคัญกว่าความรู้” — วางรากฐานการร่วมสร้าง พื้นที่ + บรรยากาศ + ประสบการณ์ที่ดีอย่างมีอารยะ สำหรับวิทยากร ผู้ช่วย และทีมสนับสนุน',
+      isGateway: true,
+    },
+    {
+      stage: 'Level 1',
+      title: 'Foundation Facilitator (Basic Trainer)',
+      description:
+        'ฝึกความมั่นใจบนเวที ปรับสภาวะภายใน (Brainwave Reset) และเปิดวงสนทนาอย่างสุภาพและปลอดภัย',
+    },
+    {
+      stage: 'Level 2',
+      title: 'Process & Activity Designer (Tactical Trainer)',
+      description:
+        'ออกแบบกิจกรรม ADIDS / Flow Learning และ Template 9 ช่อง ให้สนุก ลื่นไหล และเคารพจังหวะผู้เรียน',
+    },
+    {
+      stage: 'Level 3',
+      title: 'Transformative & Dialogue Facilitator',
+      description:
+        'ใช้การฟังลึก (Deep Listening) คำถามทรงพลัง และ Noble Silence เพื่อโอบอุ้มความเห็นต่างอย่างมีอารยะ',
+    },
+    {
+      stage: 'Level 4',
+      title: 'Master Curriculum & System Architect',
+      description:
+        'ออกแบบหลักสูตรระดับองค์กรทั้งระบบ ผสานจิตวิทยาและวัฒนธรรมพื้นที่ปลอดภัย (Happy Workplace)',
+    },
+    {
+      stage: 'Level 5',
+      title: 'Master Fa / Thought Leader (Executive Special)',
+      description:
+        'สร้าง Framework ของตัวเอง เป็นที่ปรึกษาผู้บริหาร และส่งต่ออุดมการณ์ของ The Facilitorium สู่สังคม',
+    },
+  ] as PathwayConnectionItem[],
+  downloadMaterials: [
+    {
+      title: 'คู่มือฝึกปฏิบัติหลักสูตร Fa วิถีธรรม (Participant Workbook)',
+      subtitle:
+        'สมุดคู่มือผู้เรียน 5 หน้า A4 — สัปปายะ 4, ADIDS, Dharma Flow Canvas, AAR & การ์ดตัดใช้งานจริง',
+      href: '/downloads/fa-vithitham-workbook.html',
+      filename: 'Fa-Vithitham-Workbook.html',
+      badge: '5 หน้า A4 • PDF/Print',
+    },
+    {
+      title: 'สไลด์ประกอบการสอนหลักสูตร Fa วิถีธรรม (12 Slides)',
+      subtitle:
+        'สไลด์ 16:9 Interactive + บทพูดวิทยากร + Mindful Script Switcher + เช็กลิสต์อุปกรณ์',
+      href: '/downloads/fa-vithitham-slides.html',
+      filename: 'Fa-Vithitham-Slides.html',
+      badge: '12 Slides • Interactive/PDF',
+    },
+  ] as DownloadMaterialItem[],
   instructor: {
     name: 'ครูเด่น มาสเตอร์ฟา (อนุสรณ์ หนองนา)',
     role: 'Master Facilitator & นักออกแบบการเรียนรู้เพื่อการเปลี่ยนแปลง',
