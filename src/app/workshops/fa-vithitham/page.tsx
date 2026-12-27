@@ -7,6 +7,7 @@ import { Footer } from '@/components/layout/Footer';
 import { FaVithithamDetails } from '@/components/workshops/FaVithithamDetails';
 import { FaVithithamR2Poster } from '@/components/workshops/FaVithithamR2Poster';
 import { FaVithithamGen1Gallery } from '@/components/workshops/FaVithithamGen1Gallery';
+import { FaVithithamGen1Reviews } from '@/components/workshops/FaVithithamGen1Reviews';
 import {
   Sparkles,
   Calendar,
@@ -534,6 +535,9 @@ export default function FaVithithamWorkshopPage() {
 
           {/* Cohort 1 Real Photo Gallery (13 Photos) */}
           <FaVithithamGen1Gallery />
+
+          {/* Cohort 1 Participant Reviews (6 Voices) */}
+          <FaVithithamGen1Reviews />
 
           {/* Interactive 6-Section Workshop Details */}
           <FaVithithamDetails
