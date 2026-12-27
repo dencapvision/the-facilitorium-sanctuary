@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { FaVithithamDetails } from '@/components/workshops/FaVithithamDetails';
+import { FaVithithamR2Poster } from '@/components/workshops/FaVithithamR2Poster';
 import {
   Sparkles,
   Calendar,
@@ -150,11 +151,7 @@ export default function FaVithithamWorkshopPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12">
               {/* Official Poster */}
               <div className="lg:col-span-5 bg-[#0F2347] flex items-center justify-center p-6 sm:p-8">
-                <img
-                  src="/images/fa-vithitham-poster.jpg"
-                  alt="หลักสูตรเชิงปฏิบัติการ Fa วิถีธรรม"
-                  className="w-full max-w-md rounded-2xl shadow-2xl border-2 border-[#C59B38]/40 object-cover"
-                />
+                <FaVithithamR2Poster />
               </div>
 
               {/* Hero Copy */}
@@ -193,9 +190,12 @@ export default function FaVithithamWorkshopPage() {
                       <Calendar className="text-[#C59B38] shrink-0" size={20} />
                       <div>
                         <div className="text-[10px] uppercase tracking-wider text-white/55">
-                          วันจัดอบรม
+                          วันจัดอบรม &amp; สถานที่
                         </div>
-                        <div className="text-sm font-bold">รุ่น 2 • วันเสาร์ที่ 27 กุมภาพันธ์ 2570</div>
+                        <div className="text-sm font-bold">รุ่น 2 • วันเสาร์ที่ 27 กุมภาพันธ์ 2570 (09.00–16.00 น.)</div>
+                        <div className="text-[11px] text-white/75 mt-0.5">
+                          HOW - House Of Wisdom ม.ธรรมศาสตร์ ศูนย์รังสิต
+                        </div>
                       </div>
                     </div>
                     <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3">

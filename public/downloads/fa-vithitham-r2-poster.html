@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fa วิถีธรรม — รุ่นที่ 2 | The Facilitorium × CAP Vision Institute</title>
+
+  <!-- Google Fonts: Prompt & Sarabun -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0B1D3A',
+              light: '#132C54',
+              dark: '#071327',
+            },
+            gold: {
+              DEFAULT: '#C59B38',
+              light: '#F3D078',
+              soft: '#E8D5A3',
+            },
+            cream: {
+              DEFAULT: '#FAF7F0',
+              warm: '#F5EFE2',
+            },
+          },
+          fontFamily: {
+            prompt: ['Prompt', 'sans-serif'],
+            sarabun: ['Sarabun', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #CBD5E1;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    h1, h2, h3, .font-prompt {
+      font-family: 'Prompt', sans-serif;
+    }
+
+    /* Fixed 3:4 Poster Canvas */
+    .poster-canvas {
+      width: 840px;
+      height: 1120px;
+      background-color: #FAF7F0;
+      box-shadow: 0 25px 60px -15px rgba(11, 29, 58, 0.4);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .hero-glow {
+      background: radial-gradient(circle at 50% 40%, rgba(243, 208, 120, 0.14) 0%, rgba(11, 29, 58, 0) 68%);
+    }
+
+    .gold-gradient-bg {
+      background: linear-gradient(90deg, #B88B28 0%, #DFBA5A 50%, #B88B28 100%);
+    }
+
+    .ribbon-clip {
+      clip-path: polygon(0% 0%, 100% 0%, 96.5% 50%, 100% 100%, 0% 100%, 3.5% 50%);
+    }
+
+    .badge-chamfer {
+      clip-path: polygon(6% 0%, 94% 0%, 100% 50%, 94% 100%, 6% 100%, 0% 50%);
+    }
+
+    @media screen and (max-width: 880px) {
+      .poster-wrapper {
+        overflow-x: auto;
+        padding: 12px;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .poster-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        min-height: 100vh !important;
+      }
+      .poster-canvas {
+        width: 210mm !important;
+        height: 280mm !important;
+        box-shadow: none !important;
+        margin: 0 auto !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-6 px-4 flex flex-col items-center gap-6">
+
+  <!-- CONTROL PANEL (Hidden automatically when printing) -->
+  <aside class="no-print w-full max-w-[840px] bg-white rounded-2xl shadow-lg border border-slate-200 p-5">
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+      <div>
+        <h2 class="font-prompt font-bold text-navy text-lg flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-gold"></span>
+          แผงควบคุมโปสเตอร์ (ไม่แสดงตอนสั่งพิมพ์)
+        </h2>
+        <p class="text-xs text-slate-500 mt-0.5">ปรับเปลี่ยนลิงก์รูปภาพได้แบบ Real-time จากนั้นกดปุ่มพิมพ์หรือบันทึกเป็น PDF</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="resetDefaultImages()" class="px-3.5 py-2 rounded-lg text-xs font-prompt font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+          คืนค่าภาพเริ่มต้น
+        </button>
+        <button onclick="window.print()" class="px-4 py-2 rounded-lg text-xs font-prompt font-semibold bg-navy hover:bg-navy-light text-gold-light shadow-sm transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+          </svg>
+          พิมพ์ / บันทึกเป็น PDF
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-4 text-xs">
+      <div>
+        <label class="block font-prompt font-medium text-slate-700 mb-1">ภาพวิทยากร (ครูเด่น มาสเตอร์ฟา)</label>
+        <input type="url" data-img-key="kruDenPortrait" class="url-input w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:border-navy text-slate-700" />
+      </div>
+      <div>
+        <label class="block font-prompt font-medium text-slate-700 mb-1">ภาพหลักซ้าย (วงสนทนาใต้ร่มไม้)</label>
+        <input type="url" data-img-key="workshopMain" class="url-input w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:border-navy text-slate-700" />
+      </div>
+      <div>
+        <label class="block font-prompt font-medium text-slate-700 mb-1">ภาพประกอบ 1 (ขวาบนซ้าย)</label>
+        <input type="url" data-img-key="workshopSub1" class="url-input w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:border-navy text-slate-700" />
+      </div>
+      <div>
+        <label class="block font-prompt font-medium text-slate-700 mb-1">ภาพประกอบ 2 (ขวาบนขวา)</label>
+        <input type="url" data-img-key="workshopSub2" class="url-input w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:border-navy text-slate-700" />
+      </div>
+      <div>
+        <label class="block font-prompt font-medium text-slate-700 mb-1">ภาพประกอบ 3 (ขวาล่างซ้าย)</label>
+        <input type="url" data-img-key="workshopSub3" class="url-input w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:border-navy text-slate-700" />
+      </div>
+      <div>
+        <label class="block font-prompt font-medium text-slate-700 mb-1">ภาพประกอบ 4 (ขวาล่างขวา)</label>
+        <input type="url" data-img-key="workshopSub4" class="url-input w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:border-navy text-slate-700" />
+      </div>
+      <div>
+        <label class="block font-prompt font-medium text-slate-700 mb-1">QR Code สมัครเรียน</label>
+        <input type="url" data-img-key="qrRegister" class="url-input w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:border-navy text-slate-700" />
+      </div>
+    </div>
+  </aside>
+
+  <!-- 3:4 POSTER CANVAS -->
+  <div class="poster-wrapper">
+    <main id="poster" class="poster-canvas">
+
+      <!-- OUTER ARCHITECTURAL DOUBLE GOLD FRAME (SVG Overlay) -->
+      <svg class="pointer-events-none absolute inset-0 w-full h-full z-30" viewBox="0 0 840 1120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 38 16 H 802 L 824 38 V 1082 L 802 1104 H 38 L 16 1082 V 38 Z" stroke="#C59B38" stroke-width="1.5" stroke-opacity="0.85"/>
+        <path d="M 48 26 H 792 L 814 48 V 1072 L 792 1094 H 48 L 26 1072 V 48 Z" stroke="#C59B38" stroke-width="1" stroke-opacity="0.55"/>
+      </svg>
+
+      <!-- 1 & 2. HERO BANNER + CENTERED WHITE LOGO PILL -->
+      <section class="bg-navy relative px-10 pb-9 text-center shrink-0">
+        <div class="hero-glow absolute inset-0 pointer-events-none"></div>
+
+        <!-- Centered White Co-Branding Pill -->
+        <div class="relative z-20 mx-auto w-fit bg-white rounded-b-2xl px-8 py-2.5 shadow-lg flex items-center justify-center gap-4 mb-5 border-x border-b border-gold/30">
+          <img id="img-logoFacilitorium" src="" alt="The Facilitorium Logo" class="h-10 w-auto object-contain" />
+          <span class="text-slate-400 font-prompt font-light text-lg select-none">×</span>
+          <img id="img-logoCapVision" src="" alt="CAP Vision Institute Logo" class="h-9 w-auto object-contain" />
+        </div>
+
+        <!-- Hero Typography -->
+        <div class="relative z-10 flex flex-col items-center">
+          <div class="flex items-center justify-center gap-3 w-full max-w-lg mb-3">
+            <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-gold-light/70"></span>
+            <span class="font-prompt text-[13px] font-medium tracking-[0.14em] text-gold-light uppercase whitespace-nowrap">
+              THE ART OF MINDFUL SPACE HOLDING
+            </span>
+            <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-gold-light/70"></span>
+          </div>
+
+          <div class="gold-gradient-bg px-6 py-1 rounded-full shadow-sm mb-3">
+            <p class="font-prompt text-[14px] font-bold text-navy tracking-wide">
+              ผ่านพ้นอย่างงดงามจากรุ่นที่ 1 • เตรียมพบกับ
+            </p>
+          </div>
+
+          <h1 class="font-prompt font-extrabold text-[68px] leading-[1.05] tracking-tight text-white drop-shadow-sm mb-2">
+            Fa วิถีธรรม
+          </h1>
+
+          <p class="font-prompt font-semibold text-[21px] text-white/95 tracking-wide">
+            ศิลปะการนำพาผู้คนด้วยสติ ความสงบ และพื้นที่ปลอดภัย
+          </p>
+        </div>
+
+        <!-- Overlapping Gold Ribbon Badge: เปิดรับสมัคร รุ่นที่ 2 -->
+        <div class="absolute left-1/2 -translate-x-1/2 -bottom-[19px] z-20">
+          <div class="gold-gradient-bg badge-chamfer px-9 py-1.5 shadow-md">
+            <span class="font-prompt font-bold text-[19px] text-navy tracking-wide whitespace-nowrap">
+              เปิดรับสมัคร รุ่นที่ 2
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. DATE & SCARCITY STRIP -->
+      <section class="bg-cream pt-7 pb-3.5 px-10 text-center shrink-0">
+        <p class="font-prompt font-bold text-[21px] text-navy leading-snug">
+          วันเสาร์ที่ 27 กุมภาพันธ์ 2570 <span class="text-gold mx-1.5">|</span> เวลา 09.00 – 16.00 น.
+        </p>
+        <p class="font-prompt font-medium text-[15.5px] text-navy/85 mt-0.5">
+          รับจำนวนจำกัดเพียง 20 ท่าน
+        </p>
+      </section>
+
+      <!-- 4. PHOTO COLLAGE -->
+      <section class="relative shrink-0">
+        <div class="grid grid-cols-12 h-[266px] border-y-2 border-gold/80 bg-gold/80 gap-[2px]">
+          <div class="col-span-6 overflow-hidden bg-navy/10">
+            <img id="img-workshopMain" src="" alt="บรรยากาศวงสนทนาใต้ร่มไม้ รุ่นที่ 1" class="w-full h-full object-cover object-center" />
+          </div>
+
+          <div class="col-span-6 grid grid-cols-2 grid-rows-2 gap-[2px] bg-gold/80 h-full">
+            <div class="overflow-hidden bg-navy/10">
+              <img id="img-workshopSub1" src="" alt="ภาพบรรยากาศ Fa วิถีธรรม รุ่นที่ 1" class="w-full h-full object-cover object-center" />
+            </div>
+            <div class="overflow-hidden bg-navy/10">
+              <img id="img-workshopSub2" src="" alt="ภาพบรรยากาศ Fa วิถีธรรม รุ่นที่ 1" class="w-full h-full object-cover object-center" />
+            </div>
+            <div class="overflow-hidden bg-navy/10">
+              <img id="img-workshopSub3" src="" alt="ภาพบรรยากาศ Fa วิถีธรรม รุ่นที่ 1" class="w-full h-full object-cover object-center" />
+            </div>
+            <div class="overflow-hidden bg-navy/10">
+              <img id="img-workshopSub4" src="" alt="ภาพบรรยากาศ Fa วิถีธรรม รุ่นที่ 1" class="w-full h-full object-cover object-center" />
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute left-1/2 -translate-x-1/2 -bottom-3.5 z-20">
+          <div class="bg-navy px-6 py-1 rounded-full border border-gold/60 shadow-md">
+            <p class="font-prompt text-[13px] font-medium text-gold-light whitespace-nowrap">
+              ภาพบรรยากาศจริงจาก รุ่นที่ 1 ณ บ้านมิถุนา
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CORE PHILOSOPHY & ADIDS RIBBON -->
+      <section class="bg-cream px-12 pt-7 pb-5 shrink-0">
+        <div class="relative rounded-2xl border border-gold/70 bg-cream-warm/50 px-6 pt-4 pb-6 text-center shadow-sm">
+          <p class="font-prompt font-bold text-[22px] text-navy leading-snug mb-1.5">
+            “สภาวะสำคัญกว่าความรู้ แค่นิ่งดูก็รู้เอง”
+          </p>
+          <p class="font-sarabun text-[15px] text-navy/90 leading-relaxed max-w-2xl mx-auto">
+            อีกหนึ่งมิติของการนำพาการเรียนรู้ ที่ช่วยให้วิทยากร ผู้ช่วยวิทยากร และทีมงานสนับสนุน<br />
+            ได้ร่วมกันสร้าง <strong class="font-semibold text-navy">‘พื้นที่ บรรยากาศ และประสบการณ์ที่ดี’</strong> ให้กับผู้คนได้อย่างมีอารยะ
+          </p>
+
+          <div class="absolute left-1/2 -translate-x-1/2 -bottom-4 z-20 w-[78%]">
+            <div class="gold-gradient-bg ribbon-clip py-1.5 px-8 shadow-md flex items-center justify-center gap-2.5">
+              <span class="font-prompt font-bold text-[15px] text-navy">ลองทำ</span>
+              <span class="text-navy font-bold">→</span>
+              <span class="font-prompt font-bold text-[15px] text-navy">ลองคุย</span>
+              <span class="text-navy font-bold">→</span>
+              <span class="font-prompt font-bold text-[15px] text-navy">เติมของ</span>
+              <span class="text-navy font-bold">→</span>
+              <span class="font-prompt font-bold text-[15px] text-navy">ลองเชื่อม</span>
+              <span class="text-navy font-bold">→</span>
+              <span class="font-prompt font-bold text-[15px] text-navy">สรุปใช้</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. INSTRUCTOR PROFILE STRIP -->
+      <section class="bg-cream px-12 pt-3 pb-3.5 flex-1 flex items-center justify-center shrink-0">
+        <div class="flex items-center gap-4">
+          <div class="w-[68px] h-[68px] rounded-full p-[2px] bg-gradient-to-br from-gold-light to-gold shrink-0 shadow">
+            <img id="img-kruDenPortrait" src="" alt="ครูเด่น มาสเตอร์ฟา (อนุสรณ์ หนองนา)" class="w-full h-full rounded-full object-cover object-top bg-navy" />
+          </div>
+          <div>
+            <h3 class="font-prompt font-bold text-[16.5px] text-navy leading-snug">
+              นำกระบวนการโดย: ครูเด่น มาสเตอร์ฟา (อนุสรณ์ หนองนา)
+            </h3>
+            <p class="font-sarabun text-[14px] text-navy/85 mt-0.5">
+              ผู้อำนวยการสถาบัน CAP Vision Institute &amp; The Facilitorium | ประสบการณ์ 18+ ปี | 1,000+ เวที
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FOOTER BAR -->
+      <footer class="bg-navy text-white px-11 pt-4 pb-5 mt-auto shrink-0 relative z-20">
+        <div class="grid grid-cols-12 gap-3 items-center">
+          <div class="col-span-5 pr-2 border-r border-white/15">
+            <p class="font-prompt text-[12px] font-semibold text-gold-light mb-1">สถานที่จัดเวิร์คช็อป:</p>
+            <div class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-gold-light shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+              </svg>
+              <div>
+                <p class="font-prompt font-bold text-[14.5px] text-white leading-tight">HOW - House Of Wisdom</p>
+                <p class="font-prompt font-medium text-[12.5px] text-gold-soft leading-snug mt-0.5">
+                  มหาวิทยาลัยธรรมศาสตร์ ศูนย์รังสิต
+                </p>
+                <p class="font-sarabun text-[11.5px] text-slate-300 leading-snug mt-0.5">
+                  99 หมู่ที่ 18 คลองหนึ่ง อ.คลองหลวง ปทุมธานี 12120
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-5 pl-2">
+            <p class="font-prompt text-[12px] font-semibold text-gold-light mb-1">
+              สำรองที่นั่งและสอบถามเพิ่มเติม:
+            </p>
+            <div class="font-sarabun text-[13px] text-white space-y-1">
+              <p class="flex items-center gap-1.5 flex-wrap">
+                <svg class="w-3.5 h-3.5 text-gold-light shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                </svg>
+                <span>โทร: 093-223-5919</span>
+              </p>
+              <p class="flex items-center gap-1.5">
+                <span class="inline-flex items-center justify-center px-1 py-0.2 rounded bg-gold-light text-navy font-prompt font-bold text-[9px] leading-tight">LINE</span>
+                <span>LINE: @denmasterfa</span>
+              </p>
+              <p class="flex items-center gap-1.5 text-[11.5px] text-slate-200">
+                <svg class="w-3.5 h-3.5 text-gold-light shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                </svg>
+                <span class="truncate">facilitorium.denmasterfa.com/workshops/fa-vithitham</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="col-span-2 flex flex-col items-center justify-center">
+            <div class="bg-white p-1.5 rounded-lg shadow-md">
+              <img id="img-qrRegister" src="" alt="QR Code สมัครหลักสูตร Fa วิถีธรรม" class="w-[68px] h-[68px] object-contain" />
+            </div>
+            <span class="gold-gradient-bg px-2.5 py-0.5 rounded font-prompt font-bold text-[10px] text-navy mt-1.5 whitespace-nowrap">
+              สแกนเพื่อสมัคร
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-2.5 text-center">
+          <p class="font-prompt text-[11.5px] text-slate-200 tracking-wide">
+            The Facilitorium — โรงเรียนวิทยากรและผู้นำกระบวนการเรียนรู้
+          </p>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- IMAGE CONFIGURATION SCRIPT -->
+  <script>
+    const DEFAULT_IMAGE_URLS = {
+      logoFacilitorium: "https://res.cloudinary.com/dmo4kq7ej/image/upload/v1796829539/Logo_The_Facilitorium_dpnbrh.png",
+      logoCapVision: "https://res.cloudinary.com/dmo4kq7ej/image/upload/v1784901492/cap_vision_logo_rjidzq.png",
+      kruDenPortrait: "https://res.cloudinary.com/dmo4kq7ej/image/upload/v1784901480/den-master-fa_diwgcx.png",
+      workshopMain: "https://res.cloudinary.com/dmo4kq7ej/image/upload/v1798373622/LINE_ALBUM_Fa_%E0%B8%A7%E0%B8%B4%E0%B8%96%E0%B8%B5%E0%B8%98%E0%B8%A3%E0%B8%A3%E0%B8%A1_%E0%B8%A3%E0%B8%B8%E0%B9%88%E0%B8%99%E0%B9%81%E0%B8%A3%E0%B8%81_261227_1_rho5i2.jpg",
+      workshopSub1: "https://res.cloudinary.com/dmo4kq7ej/image/upload/v1798373622/LINE_ALBUM_Fa_%E0%B8%A7%E0%B8%B4%E0%B8%96%E0%B8%B5%E0%B8%98%E0%B8%A3%E0%B8%A3%E0%B8%A1_%E0%B8%A3%E0%B8%B8%E0%B9%88%E0%B8%99%E0%B9%81%E0%B8%A3%E0%B8%81_261227_32_nuhhyh.jpg",
+      workshopSub2: "https://res.cloudinary.com/dmo4kq7ej/image/upload/v1798373621/LINE_ALBUM_Fa_%E0%B8%A7%E0%B8%B4%E0%B8%96%E0%B8%B5%E0%B8%98%E0%B8%A3%E0%B8%A3%E0%B8%A1_%E0%B8%A3%E0%B8%B8%E0%B9%88%E0%B8%99%E0%B9%81%E0%B8%A3%E0%B8%81_261227_7_npmwqv.jpg",
+      workshopSub3: "https://res.cloudinary.com/dmo4kq7ej/image/upload/v1798373622/LINE_ALBUM_Fa_%E0%B8%A7%E0%B8%B4%E0%B8%96%E0%B8%B5%E0%B8%98%E0%B8%A3%E0%B8%A3%E0%B8%A1_%E0%B8%A3%E0%B8%B8%E0%B9%88%E0%B8%99%E0%B9%81%E0%B8%A3%E0%B8%81_261227_17_obpwps.jpg",
+      workshopSub4: "https://res.cloudinary.com/dmo4kq7ej/image/upload/v1798373622/LINE_ALBUM_Fa_%E0%B8%A7%E0%B8%B4%E0%B8%96%E0%B8%B5%E0%B8%98%E0%B8%A3%E0%B8%A3%E0%B8%A1_%E0%B8%A3%E0%B8%B8%E0%B9%88%E0%B8%99%E0%B9%81%E0%B8%A3%E0%B8%81_261227_14_d8onv3.jpg",
+      qrRegister: "https://res.cloudinary.com/dmo4kq7ej/image/upload/v1798373902/qrcode_facilitorium.denmasterfa.com_lepwde.png"
+    };
+
+    const IMAGE_URLS = { ...DEFAULT_IMAGE_URLS };
+
+    function applyImages() {
+      Object.keys(IMAGE_URLS).forEach((key) => {
+        const imgEl = document.getElementById(`img-${key}`);
+        if (imgEl && IMAGE_URLS[key]) {
+          imgEl.src = IMAGE_URLS[key];
+        }
+        const inputEl = document.querySelector(`.url-input[data-img-key="${key}"]`);
+        if (inputEl && document.activeElement !== inputEl) {
+          inputEl.value = IMAGE_URLS[key];
+        }
+      });
+    }
+
+    function resetDefaultImages() {
+      Object.assign(IMAGE_URLS, DEFAULT_IMAGE_URLS);
+      applyImages();
+    }
+
+    document.querySelectorAll('.url-input').forEach((input) => {
+      input.addEventListener('input', (e) => {
+        const key = e.target.getAttribute('data-img-key');
+        const val = e.target.value.trim();
+        if (key && val) {
+          IMAGE_URLS[key] = val;
+          const imgEl = document.getElementById(`img-${key}`);
+          if (imgEl) imgEl.src = val;
+        }
+      });
+    });
+
+    applyImages();
+  </script>
+</body>
+</html>
